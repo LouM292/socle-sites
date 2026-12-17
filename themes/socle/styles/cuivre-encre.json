@@ -5,13 +5,118 @@
   "settings": {
     "color": {
       "palette": [
-        { "slug": "base", "name": "Fond", "color": "#fbf8f4" },
-        { "slug": "base-2", "name": "Fond secondaire", "color": "#efe7dd" },
-        { "slug": "contrast", "name": "Texte", "color": "#14213d" },
-        { "slug": "muted", "name": "Texte discret", "color": "#4a5368" },
-        { "slug": "accent", "name": "Accent", "color": "#9a4a1c" },
-        { "slug": "accent-contrast", "name": "Texte sur accent", "color": "#ffffff" }
+        { "slug": "base", "name": "Fond (bleu nuit)", "color": "#0e1a2b" },
+        { "slug": "base-2", "name": "Fond secondaire", "color": "#14243a" },
+        { "slug": "contrast", "name": "Texte", "color": "#e8ecf2" },
+        { "slug": "muted", "name": "Texte discret", "color": "#b9c5d6" },
+        { "slug": "accent", "name": "Accent (cuivre)", "color": "#c9834f" },
+        { "slug": "accent-contrast", "name": "Texte sur accent", "color": "#0e1a2b" }
       ]
+    },
+    "custom": {
+      "filet": "#2c4160",
+      "accentClair": "#e3a577"
+    },
+    "typography": {
+      "fontFamilies": [
+        {
+          "slug": "texte",
+          "name": "Texte (Source Sans 3)",
+          "fontFamily": "\"Source Sans 3\", system-ui, -apple-system, \"Segoe UI\", Roboto, Arial, sans-serif",
+          "fontFace": [
+            {
+              "fontFamily": "Source Sans 3",
+              "fontStyle": "normal",
+              "fontWeight": "200 900",
+              "fontDisplay": "swap",
+              "src": [ "file:./assets/fonts/source-sans-3.woff2" ]
+            }
+          ]
+        },
+        {
+          "slug": "titres",
+          "name": "Titres (Archivo)",
+          "fontFamily": "Archivo, system-ui, -apple-system, \"Segoe UI\", Roboto, Arial, sans-serif",
+          "fontFace": [
+            {
+              "fontFamily": "Archivo",
+              "fontStyle": "normal",
+              "fontWeight": "100 900",
+              "fontStretch": "62% 125%",
+              "fontDisplay": "swap",
+              "src": [ "file:./assets/fonts/archivo.woff2" ]
+            }
+          ]
+        },
+        {
+          "slug": "technique",
+          "name": "Étiquettes (IBM Plex Mono)",
+          "fontFamily": "\"IBM Plex Mono\", ui-monospace, Consolas, monospace",
+          "fontFace": [
+            {
+              "fontFamily": "IBM Plex Mono",
+              "fontStyle": "normal",
+              "fontWeight": "500",
+              "fontDisplay": "swap",
+              "src": [ "file:./assets/fonts/ibm-plex-mono-500.woff2" ]
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "styles": {
+    "css": "h1,h2,h3,h4,.wp-block-site-title{font-stretch:112%}.socle-entete{border-bottom:1px solid var(--wp--custom--filet)}.socle-pied{border-top:1px solid var(--wp--preset--color--accent)}.socle-accroche{background-image:linear-gradient(color-mix(in srgb,var(--wp--custom--filet) 55%,transparent) 1px,transparent 1px),linear-gradient(90deg,color-mix(in srgb,var(--wp--custom--filet) 55%,transparent) 1px,transparent 1px);background-size:32px 32px}body .socle-bandeau-demo{background:var(--wp--preset--color--accent);color:var(--wp--preset--color--accent-contrast)}.has-technique-font-family{font-size:.75rem;letter-spacing:.12em;text-transform:uppercase}",
+    "typography": {
+      "fontFamily": "var:preset|font-family|texte",
+      "lineHeight": "1.6"
+    },
+    "elements": {
+      "heading": {
+        "typography": {
+          "fontFamily": "var:preset|font-family|titres",
+          "fontWeight": "800",
+          "lineHeight": "1.05",
+          "letterSpacing": "-0.01em"
+        }
+      },
+      "link": {
+        "color": { "text": "var(--wp--custom--accent-clair)" },
+        ":hover": { "color": { "text": "var:preset|color|contrast" } }
+      },
+      "button": {
+        "border": { "radius": "0" },
+        "typography": { "fontWeight": "700" },
+        "color": { "background": "var:preset|color|accent", "text": "var:preset|color|accent-contrast" },
+        ":hover": { "color": { "background": "var(--wp--custom--accent-clair)" } }
+      }
+    },
+    "blocks": {
+      "core/site-title": {
+        "typography": {
+          "fontFamily": "var:preset|font-family|titres",
+          "fontWeight": "800",
+          "textTransform": "uppercase",
+          "letterSpacing": "0.04em"
+        },
+        "elements": {
+          "link": {
+            "color": { "text": "var:preset|color|contrast" },
+            "typography": { "textDecoration": "none" }
+          }
+        }
+      },
+      "core/button": {
+        "variations": {
+          "outline": {
+            "border": { "color": "var:preset|color|accent", "width": "1px", "style": "solid" },
+            "color": { "background": "transparent", "text": "var(--wp--custom--accent-clair)" }
+          }
+        }
+      },
+      "core/separator": {
+        "color": { "text": "var(--wp--custom--filet)" }
+      }
     }
   }
 }

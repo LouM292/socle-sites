@@ -28,9 +28,9 @@ Jalon de l'étape 2 : le site s'affiche en local et les 10 tests passent.
 - Mode démo : bandeau « Site de démonstration » et exclusion des moteurs de recherche.
 - Données structurées « entreprise locale » (type ajustable par le filtre `socle_type_schema`).
 - Sécurité : édition de fichiers désactivée, XML-RPC coupé, mises à jour automatiques forcées.
-- Deux identités de départ : « Cuivre et encre » et « Clair et net ».
+- Deux identités de départ : « Cuivre et encre » (charte complète de la démo : bleu nuit et cuivre, polices Archivo, Source Sans 3 et IBM Plex Mono hébergées dans le thème) et « Clair et net » (couleurs seulement).
 - Une section : « Accroche ».
 
 ## Ce qui reste à faire (étapes suivantes)
 
-Polices auto-hébergées, 15 à 20 sections, formulaire de devis maison, carte de zone en SVG, pages légales, contenus de démonstration.
+15 à 20 sections, formulaire de devis maison, carte de zone en SVG, pages légales, contenus de démonstration.

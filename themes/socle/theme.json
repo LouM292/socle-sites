@@ -35,6 +35,11 @@
           "slug": "titres",
           "name": "Titres",
           "fontFamily": "system-ui, -apple-system, \"Segoe UI\", Roboto, \"Helvetica Neue\", Arial, sans-serif"
+        },
+        {
+          "slug": "technique",
+          "name": "Étiquettes",
+          "fontFamily": "ui-monospace, Consolas, \"Liberation Mono\", monospace"
         }
       ],
       "fontSizes": [
