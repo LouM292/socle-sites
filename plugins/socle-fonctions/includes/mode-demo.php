@@ -55,3 +55,19 @@ add_action(
 		);
 	}
 );
+
+// Sur la démo, le formulaire fonctionne vraiment : on prévient que personne ne viendra dépanner.
+add_filter(
+	'render_block_socle/devis',
+	static function ( $html ) {
+		if ( ! socle_mode_demo() ) {
+			return $html;
+		}
+		$avis = sprintf(
+			'<p class="socle-devis__demo"><strong>%s</strong> %s</p>',
+			esc_html__( 'Démonstration :', 'socle-fonctions' ),
+			esc_html__( 'ce formulaire fonctionne, mais l’entreprise est fictive. Aucun artisan ne recevra votre demande : n’y mettez pas de vraies coordonnées.', 'socle-fonctions' )
+		);
+		return preg_replace( '/(<div[^>]*id="socle-devis"[^>]*>)/', '$1' . $avis, $html, 1 );
+	}
+);

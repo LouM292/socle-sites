@@ -1,0 +1,26 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "socle/devis",
+	"title": "Formulaire de devis",
+	"category": "widgets",
+	"icon": "feedback",
+	"description": "Formulaire de demande de devis qualifiant : les demandes sont gardées dans le site et envoyées par e-mail.",
+	"keywords": [ "devis", "contact", "formulaire" ],
+	"textdomain": "socle-fonctions",
+	"attributes": {
+		"types": { "type": "string", "default": "" },
+		"communes": { "type": "string", "default": "" },
+		"delaiReponse": { "type": "string", "default": "" },
+		"messageMerci": { "type": "string", "default": "" }
+	},
+	"supports": {
+		"html": false,
+		"multiple": false,
+		"reusable": false,
+		"align": [ "wide" ]
+	},
+	"editorScript": "file:./editor.js",
+	"style": "file:./style.css",
+	"render": "file:./render.php"
+}

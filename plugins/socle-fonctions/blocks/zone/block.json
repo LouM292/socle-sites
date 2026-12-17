@@ -1,0 +1,23 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "socle/zone",
+	"title": "Carte de zone d’intervention",
+	"category": "widgets",
+	"icon": "location-alt",
+	"description": "Carte dessinée (sans Google Maps) : communes desservies et rayon d’intervention autour de la commune principale.",
+	"keywords": [ "carte", "zone", "communes" ],
+	"textdomain": "socle-fonctions",
+	"attributes": {
+		"communes": { "type": "string", "default": "" },
+		"rayon": { "type": "number", "default": 20 },
+		"afficherListe": { "type": "boolean", "default": true }
+	},
+	"supports": {
+		"html": false,
+		"align": [ "wide" ]
+	},
+	"editorScript": "file:./editor.js",
+	"style": "file:./style.css",
+	"render": "file:./render.php"
+}

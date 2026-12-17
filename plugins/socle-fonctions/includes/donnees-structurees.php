@@ -16,8 +16,8 @@ add_action(
 
 		$donnees = array(
 			'@context'   => 'https://schema.org',
-			// Type adaptable par site via le filtre socle_type_schema (ex. Plumber, HVACBusiness).
-			'@type'      => apply_filters( 'socle_type_schema', 'LocalBusiness' ),
+			// Type adaptable par site : option socle_type_schema ou filtre du même nom (ex. Plumber, HVACBusiness).
+			'@type'      => apply_filters( 'socle_type_schema', get_option( 'socle_type_schema', 'LocalBusiness' ) ),
 			'name'       => socle_info( 'nom' ),
 			'url'        => home_url( '/' ),
 			'telephone'  => socle_info( 'telephone' ),
