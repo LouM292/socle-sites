@@ -1,0 +1,17 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/theme.json",
+  "version": 3,
+  "title": "Clair et net",
+  "settings": {
+    "color": {
+      "palette": [
+        { "slug": "base", "name": "Fond", "color": "#ffffff" },
+        { "slug": "base-2", "name": "Fond secondaire", "color": "#f2f6f9" },
+        { "slug": "contrast", "name": "Texte", "color": "#16202a" },
+        { "slug": "muted", "name": "Texte discret", "color": "#4d5a66" },
+        { "slug": "accent", "name": "Accent", "color": "#0a7a5c" },
+        { "slug": "accent-contrast", "name": "Texte sur accent", "color": "#ffffff" }
+      ]
+    }
+  }
+}

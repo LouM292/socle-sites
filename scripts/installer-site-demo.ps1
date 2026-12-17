@@ -1,0 +1,48 @@
+# Branche le theme et l'extension du depot sur un site WordPress Studio,
+# puis remplit la fiche de demonstration.
+#
+# Utilisation (PowerShell, depuis le dossier du depot) :
+#   .\scripts\installer-site-demo.ps1
+#   .\scripts\installer-site-demo.ps1 -Site "$env:USERPROFILE\Studio\demo-plombier"
+#   .\scripts\installer-site-demo.ps1 -Copie   # copie au lieu de lien, si le lien ne marche pas
+#
+# Prerequis : le site existe deja dans Studio, et la commande "studio" fonctionne.
+
+param(
+    [string]$Site = "$env:USERPROFILE\Studio\demo-plombier",
+    [switch]$Copie
+)
+
+$ErrorActionPreference = 'Stop'
+$Depot = Split-Path -Parent $PSScriptRoot
+
+if (-not (Test-Path "$Site\wp-content")) {
+    throw "Site Studio introuvable : $Site (creez-le d'abord dans Studio)."
+}
+
+$Liens = @(
+    @{ Source = "$Depot\themes\socle";            Cible = "$Site\wp-content\themes\socle" },
+    @{ Source = "$Depot\plugins\socle-fonctions"; Cible = "$Site\wp-content\plugins\socle-fonctions" }
+)
+
+foreach ($l in $Liens) {
+    if (Test-Path $l.Cible) {
+        $item = Get-Item $l.Cible -Force
+        if ($item.LinkType) { $item.Delete() } else { Remove-Item $l.Cible -Recurse -Force }
+    }
+    if ($Copie) {
+        robocopy $l.Source $l.Cible /MIR /NFL /NDL /NJH /NJS | Out-Null
+        Write-Host "Copie : $($l.Cible)"
+    } else {
+        New-Item -ItemType Junction -Path $l.Cible -Target $l.Source | Out-Null
+        Write-Host "Lien  : $($l.Cible) -> $($l.Source)"
+    }
+}
+
+studio wp --path $Site theme activate socle
+studio wp --path $Site plugin activate socle-fonctions
+studio wp --path $Site socle remplir-demo
+studio wp --path $Site rewrite structure '/%postname%/'
+
+Write-Host ""
+Write-Host "Termine. Verifiez le site dans Studio, puis lancez : npm test"

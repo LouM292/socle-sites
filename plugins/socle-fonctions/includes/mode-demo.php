@@ -1,0 +1,57 @@
+<?php
+/**
+ * Mode démonstration : bandeau visible et site exclu des moteurs de recherche.
+ * Activé par l'option socle_demo (commande : wp socle remplir-demo).
+ *
+ * @package Socle
+ */
+
+defined( 'ABSPATH' ) || exit;
+
+/**
+ * Le mode démo est-il actif ?
+ *
+ * @return bool
+ */
+function socle_mode_demo() {
+	return (bool) get_option( 'socle_demo', false );
+}
+
+add_action(
+	'wp_body_open',
+	static function () {
+		if ( ! socle_mode_demo() ) {
+			return;
+		}
+		printf(
+			'<div class="socle-bandeau-demo" role="note">%s</div>',
+			esc_html__( 'Site de démonstration : entreprise, avis et réalisations fictifs.', 'socle-fonctions' )
+		);
+	}
+);
+
+add_filter(
+	'wp_robots',
+	static function ( $robots ) {
+		if ( socle_mode_demo() ) {
+			$robots['noindex']  = true;
+			$robots['nofollow'] = true;
+		}
+		return $robots;
+	}
+);
+
+add_action(
+	'wp_enqueue_scripts',
+	static function () {
+		if ( ! socle_mode_demo() ) {
+			return;
+		}
+		wp_register_style( 'socle-demo', false, array(), SOCLE_FONCTIONS_VERSION );
+		wp_enqueue_style( 'socle-demo' );
+		wp_add_inline_style(
+			'socle-demo',
+			'.socle-bandeau-demo{background:#111;color:#fff;text-align:center;font-size:.875rem;padding:.4rem 1rem}'
+		);
+	}
+);

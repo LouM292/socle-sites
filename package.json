@@ -1,0 +1,13 @@
+{
+  "name": "socle",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Socle commun des sites vitrines : thème parent, extension et tests.",
+  "scripts": {
+    "test": "playwright test",
+    "test:rapport": "playwright show-report"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.57.0"
+  }
+}

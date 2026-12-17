@@ -1,0 +1,44 @@
+<!-- wp:group {"tagName":"footer","align":"full","className":"socle-pied","backgroundColor":"base-2","style":{"spacing":{"padding":{"top":"var:preset|spacing|50","bottom":"var:preset|spacing|40"}}},"layout":{"type":"constrained"}} -->
+<footer class="wp-block-group alignfull socle-pied has-base-2-background-color has-background" style="padding-top:var(--wp--preset--spacing--50);padding-bottom:var(--wp--preset--spacing--40)">
+	<!-- wp:columns {"align":"wide"} -->
+	<div class="wp-block-columns alignwide">
+		<!-- wp:column -->
+		<div class="wp-block-column">
+			<!-- wp:paragraph {"className":"socle-nom","style":{"typography":{"fontWeight":"700"}},"metadata":{"bindings":{"content":{"source":"socle/infos","args":{"key":"nom"}}}}} -->
+			<p class="socle-nom" style="font-weight:700">Nom de l’entreprise</p>
+			<!-- /wp:paragraph -->
+			<!-- wp:paragraph {"metadata":{"bindings":{"content":{"source":"socle/infos","args":{"key":"adresse_complete"}}}}} -->
+			<p>Adresse</p>
+			<!-- /wp:paragraph -->
+			<!-- wp:paragraph {"className":"socle-telephone","metadata":{"bindings":{"content":{"source":"socle/infos","args":{"key":"telephone"}}}}} -->
+			<p class="socle-telephone">Téléphone</p>
+			<!-- /wp:paragraph -->
+		</div>
+		<!-- /wp:column -->
+		<!-- wp:column -->
+		<div class="wp-block-column">
+			<!-- wp:heading {"level":2,"fontSize":"medium"} -->
+			<h2 class="wp-block-heading has-medium-font-size">Horaires</h2>
+			<!-- /wp:heading -->
+			<!-- wp:paragraph {"className":"socle-horaires","metadata":{"bindings":{"content":{"source":"socle/infos","args":{"key":"horaires"}}}}} -->
+			<p class="socle-horaires">Horaires</p>
+			<!-- /wp:paragraph -->
+		</div>
+		<!-- /wp:column -->
+		<!-- wp:column -->
+		<div class="wp-block-column">
+			<!-- wp:heading {"level":2,"fontSize":"medium"} -->
+			<h2 class="wp-block-heading has-medium-font-size">Zone d’intervention</h2>
+			<!-- /wp:heading -->
+			<!-- wp:paragraph {"metadata":{"bindings":{"content":{"source":"socle/infos","args":{"key":"zone"}}}}} -->
+			<p>Zone</p>
+			<!-- /wp:paragraph -->
+		</div>
+		<!-- /wp:column -->
+	</div>
+	<!-- /wp:columns -->
+	<!-- wp:paragraph {"align":"wide","textColor":"muted","fontSize":"small"} -->
+	<p class="alignwide has-muted-color has-text-color has-small-font-size"><a href="/mentions-legales/">Mentions légales</a> · <a href="/confidentialite/">Confidentialité</a></p>
+	<!-- /wp:paragraph -->
+</footer>
+<!-- /wp:group -->

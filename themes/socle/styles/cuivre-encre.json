@@ -1,0 +1,17 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/theme.json",
+  "version": 3,
+  "title": "Cuivre et encre",
+  "settings": {
+    "color": {
+      "palette": [
+        { "slug": "base", "name": "Fond", "color": "#fbf8f4" },
+        { "slug": "base-2", "name": "Fond secondaire", "color": "#efe7dd" },
+        { "slug": "contrast", "name": "Texte", "color": "#14213d" },
+        { "slug": "muted", "name": "Texte discret", "color": "#4a5368" },
+        { "slug": "accent", "name": "Accent", "color": "#9a4a1c" },
+        { "slug": "accent-contrast", "name": "Texte sur accent", "color": "#ffffff" }
+      ]
+    }
+  }
+}
