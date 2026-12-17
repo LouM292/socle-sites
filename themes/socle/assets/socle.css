@@ -1,0 +1,136 @@
+/*
+ * Socle : mise en page des sections, commune à toutes les identités.
+ * Les couleurs et polices viennent de theme.json et des identités (styles/*.json).
+ */
+
+/* Étiquettes (petites capitales techniques). */
+.is-style-etiquette {
+	font-family: var(--wp--preset--font-family--technique);
+	font-size: .75rem;
+	letter-spacing: .12em;
+	text-transform: uppercase;
+	color: var(--wp--custom--etiquette, var(--wp--preset--color--accent));
+}
+
+/* Sections claires et bandeau d'accent. */
+.is-style-section-claire {
+	background-color: var(--wp--custom--claire--fond);
+	color: var(--wp--custom--claire--texte);
+	--wp--custom--etiquette: var(--wp--custom--claire--accent);
+	--wp--custom--filet: var(--wp--custom--claire--filet);
+}
+.is-style-section-claire a:where(:not(.wp-element-button)) { color: var(--wp--custom--claire--accent); }
+.is-style-section-claire .has-muted-color { color: var(--wp--custom--claire--discret) !important; }
+.is-style-section-claire .wp-block-button:not(.is-style-outline) .wp-element-button { background: var(--wp--custom--claire--texte); color: var(--wp--custom--claire--fond); }
+.is-style-section-claire .is-style-outline .wp-element-button { border-color: currentColor; color: var(--wp--custom--claire--texte); }
+.is-style-section-accent {
+	background-color: var(--wp--preset--color--accent);
+	color: var(--wp--preset--color--accent-contrast);
+	--wp--custom--etiquette: var(--wp--preset--color--accent-contrast);
+}
+.is-style-section-accent a:where(:not(.wp-element-button)) { color: inherit; }
+.is-style-section-accent .wp-block-button:not(.is-style-outline) .wp-element-button { background: var(--wp--preset--color--accent-contrast); color: var(--wp--preset--color--accent); }
+.is-style-section-accent .is-style-outline .wp-element-button { border: 2px solid currentColor; color: inherit; background: transparent; }
+
+/* En-tête de section : titre à gauche, étiquette ou lien à droite, filet dessous. */
+.socle-entete-section {
+	border-bottom: 1px solid var(--wp--custom--filet);
+	padding-bottom: var(--wp--preset--spacing--30);
+	margin-bottom: var(--wp--preset--spacing--40);
+}
+.socle-entete-section > * { margin-block: 0; }
+
+/* Cartes séparées par des filets (prestations, étapes). */
+.socle-cartes { gap: 0 !important; }
+.socle-cartes > .wp-block-column { padding: var(--wp--preset--spacing--40) var(--wp--preset--spacing--40) var(--wp--preset--spacing--40) 0; border-bottom: 1px solid var(--wp--custom--filet); }
+.socle-cartes > .wp-block-column + .wp-block-column { padding-left: var(--wp--preset--spacing--40); }
+@media (min-width: 782px) {
+	.socle-cartes > .wp-block-column + .wp-block-column { border-left: 1px solid var(--wp--custom--filet); }
+}
+@media (max-width: 781px) {
+	.socle-cartes > .wp-block-column + .wp-block-column { padding-left: 0; }
+}
+.socle-cartes h3 { margin-block: .5rem .5rem; }
+
+/* Liste à coches (engagements, atouts). */
+.is-style-coches { list-style: none; padding-left: 0; }
+.is-style-coches li { position: relative; padding-left: 1.75rem; margin-bottom: .6rem; }
+.is-style-coches li::before {
+	content: ""; position: absolute; left: 0; top: .45em; width: .8rem; height: .45rem;
+	border-left: 2px solid var(--wp--custom--etiquette, var(--wp--preset--color--accent));
+	border-bottom: 2px solid var(--wp--custom--etiquette, var(--wp--preset--color--accent));
+	transform: rotate(-45deg);
+}
+
+/* Engagements : 4 colonnes de texte court. */
+.socle-engagements p { margin: 0; }
+.socle-engagements strong { display: block; }
+
+/* Accroche : badge posé sur l'illustration. */
+.socle-illustration { position: relative; }
+.socle-illustration img { display: block; width: 100%; height: auto; }
+.socle-badge {
+	position: absolute; left: 0; bottom: 0; margin: 0 !important;
+	background: var(--wp--preset--color--base); border: 1px solid var(--wp--preset--color--accent);
+	padding: .75rem 1rem; line-height: 1.25;
+}
+.socle-badge strong { display: block; font-family: var(--wp--preset--font-family--titres); font-size: 1.25rem; }
+
+/* Avis clients. */
+.socle-avis .wp-block-quote { border: 0; border-top: 1px solid var(--wp--preset--color--accent); padding: var(--wp--preset--spacing--30) 0 0; margin: 0; font-size: 1.125rem; }
+.socle-avis .wp-block-quote cite { display: block; margin-top: .75rem; font-size: .95rem; font-style: normal; color: var(--wp--preset--color--muted); }
+
+/* Cartes de réalisations (boucle de requête). */
+.socle-realisations .wp-block-post-featured-image img { aspect-ratio: 4 / 3; object-fit: cover; width: 100%; }
+.socle-realisations .wp-block-post-excerpt { margin-top: var(--wp--preset--spacing--30); }
+.socle-realisations .wp-block-post-excerpt__excerpt { margin: 0; }
+.socle-realisations .wp-block-post-title { margin-top: .5rem; font-size: 1.25rem; font-family: var(--wp--preset--font-family--texte); font-weight: 600; letter-spacing: 0; line-height: 1.35; }
+.socle-realisations .wp-block-post-title a { color: inherit; text-decoration: none; }
+.socle-realisations .wp-block-post-title a:hover, .socle-realisations .wp-block-post-title a:focus-visible { text-decoration: underline; }
+
+/* Questions fréquentes. */
+.socle-faq .wp-block-details { border-bottom: 1px solid var(--wp--custom--filet); padding-block: var(--wp--preset--spacing--30); }
+.socle-faq .wp-block-details summary { font-weight: 700; cursor: pointer; min-height: 44px; display: flex; align-items: center; }
+.socle-faq .wp-block-details > :not(summary) { margin-top: .75rem; }
+
+/* Coordonnées. */
+.socle-coordonnees p { margin: 0; }
+.socle-coordonnees .wp-block-heading { margin-bottom: .25rem; }
+
+/* Fil d'Ariane simple. */
+.socle-fil { font-size: .875rem; }
+
+/* Liens d'évitement et focus clavier bien visibles. */
+:where(a, button, summary, input, select, textarea):focus-visible { outline: 2px solid var(--wp--preset--color--accent); outline-offset: 3px; }
+
+/* Barre d'action fixe sur mobile : Appeler / Devis. */
+.wp-block-buttons.socle-barre-mobile { display: none; }
+@media (max-width: 781px) {
+	.wp-block-buttons.socle-barre-mobile {
+		display: flex; flex-wrap: nowrap; position: fixed; left: 0; right: 0; bottom: 0; z-index: 50; gap: .5rem !important; margin: 0 !important;
+		background: var(--wp--preset--color--base); border-top: 1px solid var(--wp--custom--filet);
+		padding: .5rem calc(.5rem + env(safe-area-inset-right)) calc(.5rem + env(safe-area-inset-bottom)) calc(.5rem + env(safe-area-inset-left));
+	}
+	.socle-barre-mobile .wp-block-button { flex: 1 1 0; margin: 0; }
+	.socle-barre-mobile .wp-element-button { display: flex; justify-content: center; align-items: center; width: 100%; min-height: 48px; box-sizing: border-box; }
+	body { padding-bottom: 72px; }
+	/* L'en-tête garde seulement le nom et le menu : l'appel est dans la barre du bas. */
+	.socle-entete .socle-appel, .socle-entete .wp-block-site-tagline { display: none; }
+}
+
+/* Animations discrètes, coupées si le téléphone demande de réduire les animations. */
+@media (prefers-reduced-motion: no-preference) {
+	.wp-element-button { transition: background-color .15s ease, color .15s ease; }
+}
+
+.socle-badge strong { text-transform: none; letter-spacing: 0; color: var(--wp--preset--color--contrast); margin-top: .2rem; }
+.socle-illustration img { aspect-ratio: 4 / 5; object-fit: cover; }
+
+/* Lignes de lecture confortables dans les en-têtes de page. */
+.socle-accroche h1 { max-width: 22ch; }
+.socle-accroche .has-large-font-size { max-width: 40rem; }
+
+/* Sur petit écran, l'illustration de l'accroche est masquée : le message et les boutons d'abord. */
+@media (max-width: 599px) {
+	.socle-accroche .socle-illustration { display: none; }
+}
