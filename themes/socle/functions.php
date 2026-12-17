@@ -10,17 +10,80 @@ defined( 'ABSPATH' ) || exit;
 add_action(
 	'after_setup_theme',
 	static function () {
-		add_editor_style( 'assets/editeur.css' );
+		add_editor_style( array( 'assets/socle.css', 'assets/editeur.css' ) );
 	}
 );
 
-// Catégorie de compositions propre au socle, en tête de la liste.
+// Feuille de style des sections (mise en page commune à toutes les identités).
+add_action(
+	'wp_enqueue_scripts',
+	static function () {
+		$version = wp_get_theme( 'socle' )->get( 'Version' );
+		wp_enqueue_style( 'socle', get_template_directory_uri() . '/assets/socle.css', array(), $version );
+	}
+);
+
 add_action(
 	'init',
 	static function () {
+		// Catégorie de compositions propre au socle, en tête de la liste.
 		register_block_pattern_category(
 			'socle-sections',
 			array( 'label' => __( 'Sections du socle', 'socle' ) )
 		);
+		register_block_pattern_category(
+			'socle-pages',
+			array( 'label' => __( 'Pages complètes du socle', 'socle' ) )
+		);
+
+		// Styles de sections proposés dans l'éditeur (bloc Groupe).
+		register_block_style(
+			'core/group',
+			array(
+				'name'  => 'section-claire',
+				'label' => __( 'Section claire', 'socle' ),
+			)
+		);
+		register_block_style(
+			'core/group',
+			array(
+				'name'  => 'section-accent',
+				'label' => __( 'Bandeau d’accent', 'socle' ),
+			)
+		);
+		register_block_style(
+			'core/paragraph',
+			array(
+				'name'  => 'etiquette',
+				'label' => __( 'Étiquette', 'socle' ),
+			)
+		);
+		register_block_style(
+			'core/list',
+			array(
+				'name'  => 'coches',
+				'label' => __( 'Liste à coches', 'socle' ),
+			)
+		);
 	}
+);
+
+// Précharge les polices du texte et des titres de l'identité active : texte affiché plus tôt, sans saut de mise en page.
+add_action(
+	'wp_head',
+	static function () {
+		$familles = wp_get_global_settings( array( 'typography', 'fontFamilies' ) );
+		foreach ( array_merge( ...array_values( array_filter( (array) $familles, 'is_array' ) ) ) as $famille ) {
+			if ( ! in_array( $famille['slug'] ?? '', array( 'texte', 'titres' ), true ) || empty( $famille['fontFace'][0]['src'] ) ) {
+				continue;
+			}
+			$src = (array) $famille['fontFace'][0]['src'];
+			$src = str_replace( 'file:./', get_stylesheet_directory_uri() . '/', (string) $src[0] );
+			if ( ! str_ends_with( $src, '.woff2' ) ) {
+				continue;
+			}
+			printf( '<link rel="preload" href="%s" as="font" type="font/woff2" crossorigin>' . "\n", esc_url( $src ) );
+		}
+	},
+	2
 );

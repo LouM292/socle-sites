@@ -50,6 +50,17 @@
         { "slug": "xx-large", "name": "Titre de page", "size": "3rem", "fluid": { "min": "2.125rem", "max": "3rem" } }
       ]
     },
+    "custom": {
+      "filet": "#d5d9e0",
+      "accentClair": "#0b5cad",
+      "claire": {
+        "fond": "#f3f4f6",
+        "texte": "#1c2430",
+        "discret": "#535d6b",
+        "accent": "#0b5cad",
+        "filet": "#cfd4dc"
+      }
+    },
     "spacing": {
       "defaultSpacingSizes": false,
       "spacingSizes": [

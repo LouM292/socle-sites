@@ -1,12 +1,41 @@
 <!-- wp:template-part {"slug":"header","area":"header","tagName":"header"} /-->
-<!-- wp:group {"tagName":"main","align":"full","layout":{"type":"constrained"}} -->
-<main class="wp-block-group alignfull">
-	<!-- wp:heading {"level":1,"style":{"spacing":{"margin":{"top":"var:preset|spacing|50"}}}} -->
+<!-- wp:group {"tagName":"main","align":"full","className":"socle-accroche","style":{"spacing":{"padding":{"top":"var:preset|spacing|60","bottom":"var:preset|spacing|60"}}},"layout":{"type":"constrained"}} -->
+<main class="wp-block-group alignfull socle-accroche" style="padding-top:var(--wp--preset--spacing--60);padding-bottom:var(--wp--preset--spacing--60)">
+	<!-- wp:paragraph {"className":"is-style-etiquette"} -->
+	<p class="is-style-etiquette">Erreur 404</p>
+	<!-- /wp:paragraph -->
+	<!-- wp:heading {"level":1} -->
 	<h1 class="wp-block-heading">Page introuvable</h1>
 	<!-- /wp:heading -->
-	<!-- wp:paragraph -->
-	<p>Cette page n’existe pas ou a été déplacée. <a href="/">Revenir à l’accueil</a>.</p>
+	<!-- wp:paragraph {"fontSize":"large","textColor":"muted"} -->
+	<p class="has-muted-color has-text-color has-large-font-size">Cette page n’existe pas ou a été déplacée. Voici où trouver ce que vous cherchez :</p>
 	<!-- /wp:paragraph -->
+	<!-- wp:list {"className":"is-style-coches"} -->
+	<ul class="wp-block-list is-style-coches">
+		<!-- wp:list-item -->
+		<li><a href="/">L’accueil</a></li>
+		<!-- /wp:list-item -->
+		<!-- wp:list-item -->
+		<li><a href="/prestations/">Nos prestations</a></li>
+		<!-- /wp:list-item -->
+		<!-- wp:list-item -->
+		<li><a href="/realisations/">Nos réalisations</a></li>
+		<!-- /wp:list-item -->
+		<!-- wp:list-item -->
+		<li><a href="/devis/">Demander un devis</a></li>
+		<!-- /wp:list-item -->
+	</ul>
+	<!-- /wp:list -->
+	<!-- wp:paragraph -->
+	<p>Une urgence ? Appelez-nous directement :</p>
+	<!-- /wp:paragraph -->
+	<!-- wp:buttons -->
+	<div class="wp-block-buttons">
+		<!-- wp:button {"className":"socle-appel","metadata":{"bindings":{"text":{"source":"socle/infos","args":{"key":"telephone"}},"url":{"source":"socle/infos","args":{"key":"telephone_lien"}}}}} -->
+		<div class="wp-block-button socle-appel"><a class="wp-block-button__link wp-element-button" href="#">Téléphone</a></div>
+		<!-- /wp:button -->
+	</div>
+	<!-- /wp:buttons -->
 </main>
 <!-- /wp:group -->
 <!-- wp:template-part {"slug":"footer","area":"footer","tagName":"footer"} /-->

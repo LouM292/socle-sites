@@ -19,18 +19,30 @@ Nom commercial pas encore choisi : « Socle » est un nom de code, il ne changer
 3. `npm install` puis `npx playwright install chromium` (une seule fois).
 4. `$env:SOCLE_URL="http://localhost:8881"; npm test` (adapter le port à celui affiché par Studio).
 
-Jalon de l'étape 2 : le site s'affiche en local et les 10 tests passent.
+Puis `studio wp --path "$env:USERPROFILE\Studio\demo-plombier" socle remplir-demo` pour les contenus de la démo, et `npm install` si `@axe-core/playwright` manque.
 
-## Ce qui existe déjà (version 0.1.0)
+## Ce qui existe (version 0.2.0)
 
-- Fiche « Infos entreprise » (Réglages > Infos entreprise), modifiable par un compte Éditeur, affichée dans l'en-tête et le pied de page grâce aux liaisons de blocs (`socle/infos`).
+- Fiche « Infos entreprise » (Réglages > Infos entreprise), modifiable par un compte Éditeur, affichée partout grâce aux liaisons de blocs (`socle/infos`).
+- Formulaire de devis qualifiant (bloc « Formulaire de devis ») : types de demande et précisions réglables, contrôles côté serveur, messages d'erreur accessibles, anti-spam sans service tiers (champ piège, délai minimal, 5 envois par heure), demandes gardées dans le site (menu « Demandes ») et envoyées par e-mail, suppression automatique après 3 ans. Sortie vers un outil externe prévue mais désactivée (option `socle_devis_webhook`, action `socle_demande_enregistree`).
+- Carte de zone d'intervention (bloc « Carte de zone ») : dessin SVG calculé à partir des coordonnées des communes, sans Google Maps.
+- 14 sections (Apparence > Éditeur > Compositions > « Sections du socle ») : accroche, titre de page, prestations, engagements, réalisations récentes, avis, zone, bandeau devis, étapes, questions fréquentes, présentation, texte et liste, coordonnées, devis et contact.
+- Gabarits : page, page sans titre, réalisations (liste et fiche), page 404 utile ; barre « Appeler / Devis » fixe sur mobile.
 - Type de contenu « Réalisation » avec gabarit verrouillé.
-- Mode démo : bandeau « Site de démonstration » et exclusion des moteurs de recherche.
-- Données structurées « entreprise locale » (type ajustable par le filtre `socle_type_schema`).
+- SEO de base sans extension : description de page tirée de l'extrait, plan du site nettoyé, données structurées (type réglable, `Plumber` pour la démo).
+- Mode démo : bandeau, exclusion des moteurs de recherche, avertissement sur le formulaire.
 - Sécurité : édition de fichiers désactivée, XML-RPC coupé, mises à jour automatiques forcées.
-- Deux identités de départ : « Cuivre et encre » (charte complète de la démo : bleu nuit et cuivre, polices Archivo, Source Sans 3 et IBM Plex Mono hébergées dans le thème) et « Clair et net » (couleurs seulement).
-- Une section : « Accroche ».
+- Deux identités : « Cuivre et encre » (charte de la démo) et « Clair et net » (couleurs seulement).
 
-## Ce qui reste à faire (étapes suivantes)
+## Démo Cuivrance
 
-15 à 20 sections, formulaire de devis maison, carte de zone en SVG, pages légales, contenus de démonstration.
+`studio wp --path "$env:USERPROFILE\Studio\demo-plombier" socle remplir-demo` crée ou réécrit : la fiche, les 8 pages (accueil, prestations, pompe à chaleur, l'entreprise, zone, devis, mentions légales, confidentialité), 6 réalisations illustrées, le menu et la page d'accueil. Option `--sans-contenus` pour ne toucher qu'à la fiche et à l'identité.
+Les textes viennent de `plugins/socle-fonctions/demo/pages/*.html`, les illustrations de `plugins/socle-fonctions/demo/images/` (dossier à retirer des copies livrées aux clients).
+
+## Tests
+
+54 tests Playwright (27 par format, mobile et ordinateur) : pages, titres, accessibilité automatique (axe, niveau AA), liens, descriptions, carte, réalisations, barre mobile, formulaire (erreurs, anti-spam, envoi). Chaque passage enregistre 2 demandes « Test automatique » dans le site (à supprimer de temps en temps dans « Demandes »).
+
+## Ce qui reste à faire
+
+Vraies photos, test d'autonomie, mise en ligne de la démo (préproduction protégée), e-mails vérifiés hors spam chez l'hébergeur.

@@ -15,7 +15,15 @@
     },
     "custom": {
       "filet": "#2c4160",
-      "accentClair": "#e3a577"
+      "accentClair": "#e3a577",
+      "etiquette": "#e3a577",
+      "claire": {
+        "fond": "#f4efe8",
+        "texte": "#14202f",
+        "discret": "#3b4a5c",
+        "accent": "#8a4e22",
+        "filet": "#c9b9a6"
+      }
     },
     "typography": {
       "fontFamilies": [
@@ -41,8 +49,8 @@
             {
               "fontFamily": "Archivo",
               "fontStyle": "normal",
-              "fontWeight": "100 900",
-              "fontStretch": "62% 125%",
+              "fontWeight": "500 900",
+              "fontStretch": "112%",
               "fontDisplay": "swap",
               "src": [ "file:./assets/fonts/archivo.woff2" ]
             }

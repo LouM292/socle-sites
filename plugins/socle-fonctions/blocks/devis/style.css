@@ -1,0 +1,43 @@
+/* Formulaire de devis : mise en page seulement. Couleurs et polices viennent du thème. */
+.socle-devis { --socle-devis-filet: color-mix(in srgb, currentColor 35%, transparent); }
+.socle-devis form { display: grid; gap: 1.5rem; }
+.socle-devis fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
+.socle-devis legend, .socle-devis label { font-weight: 600; }
+.socle-devis legend { padding: 0; margin-bottom: .5rem; }
+.socle-devis__aide { display: block; font-weight: 400; font-size: .9em; opacity: .85; margin-top: .15rem; }
+.socle-devis__options { display: grid; gap: .5rem; }
+.socle-devis__option label, .socle-devis__case label { font-weight: 400; }
+.socle-devis__option > label, .socle-devis__case label { min-height: 44px; padding-top: .55rem; box-sizing: border-box; cursor: pointer; }
+.socle-devis__case { display: flex; gap: .6rem; align-items: flex-start; }
+.socle-devis__case input { margin-top: .75rem !important; }
+.socle-devis__precision { margin: .25rem 0 .5rem 2rem !important; padding-left: 1rem !important; border-left: 1px solid var(--socle-devis-filet) !important; }
+.socle-devis__precision legend { font-weight: 600; font-size: .95em; }
+.socle-devis__precision .socle-devis__options { grid-template-columns: repeat(auto-fill, minmax(12rem, 1fr)); gap: 0 1rem; }
+/* La précision ne s'affiche que pour le type choisi (sans JavaScript). */
+.socle-devis__option > input:not(:checked) ~ .socle-devis__precision { display: none; }
+.socle-devis input[type="radio"], .socle-devis input[type="checkbox"] { width: 1.25rem; height: 1.25rem; margin: .15rem 0 0; flex: none; accent-color: var(--wp--preset--color--accent); }
+.socle-devis__option { display: flex; flex-wrap: wrap; align-items: flex-start; column-gap: .6rem; }
+.socle-devis__option > input { margin-top: .75rem !important; }
+.socle-devis__option > label { flex: 1 1 0; }
+.socle-devis__option > .socle-devis__precision { flex: 1 1 100%; }
+.socle-devis :is(input[type="radio"], input[type="checkbox"]):focus-visible { outline: 2px solid var(--wp--preset--color--accent); outline-offset: 2px; }
+.socle-devis__grille { display: grid; gap: 1.25rem; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); }
+.socle-devis__champ { display: grid; gap: .35rem; align-content: start; }
+.socle-devis input[type="text"], .socle-devis input[type="tel"], .socle-devis input[type="email"], .socle-devis select, .socle-devis textarea {
+	font: inherit; color: inherit; width: 100%; box-sizing: border-box; min-height: 48px; padding: .6rem .75rem;
+	background: color-mix(in srgb, currentColor 6%, transparent); border: 1px solid var(--socle-devis-filet); border-radius: 0;
+}
+.socle-devis select option { color: #111; background: #fff; }
+.socle-devis textarea { min-height: 8rem; resize: vertical; }
+.socle-devis :is(input, select, textarea):focus-visible { outline: 2px solid var(--wp--preset--color--accent); outline-offset: 1px; border-color: var(--wp--preset--color--accent); }
+.socle-devis [aria-invalid="true"] { border-color: currentColor; border-width: 2px; }
+.socle-devis__erreur { font-weight: 600; margin: 0; }
+.socle-devis__erreur::before { content: "⚠ "; }
+.socle-devis__resume, .socle-devis__merci { padding: 1.25rem 1.5rem; border: 2px solid currentColor; }
+.socle-devis__resume:focus, .socle-devis__merci:focus { outline: 3px solid var(--wp--preset--color--accent); outline-offset: 2px; }
+.socle-devis__resume h2, .socle-devis__merci h2 { font-size: var(--wp--preset--font-size--large); margin: 0 0 .5rem; }
+.socle-devis__resume ul { margin: 0; padding-left: 1.25rem; }
+.socle-devis__piege { position: absolute !important; left: -9999px !important; width: 1px; height: 1px; overflow: hidden; }
+.socle-devis__note { font-size: .9em; margin: 0; }
+.socle-devis button[type="submit"] { justify-self: start; min-height: 52px; cursor: pointer; font-size: 1.0625rem; }
+.socle-devis__demo { padding: .75rem 1rem; border: 1px dashed currentColor; margin: 0 0 1.5rem; font-size: .95em; }
