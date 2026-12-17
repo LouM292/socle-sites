@@ -39,6 +39,18 @@ Puis `studio wp --path "$env:USERPROFILE\Studio\demo-plombier" socle remplir-dem
 `studio wp --path "$env:USERPROFILE\Studio\demo-plombier" socle remplir-demo` crée ou réécrit : la fiche, les 8 pages (accueil, prestations, pompe à chaleur, l'entreprise, zone, devis, mentions légales, confidentialité), 6 réalisations illustrées, le menu et la page d'accueil. Option `--sans-contenus` pour ne toucher qu'à la fiche et à l'identité.
 Les textes viennent de `plugins/socle-fonctions/demo/pages/*.html`, les illustrations de `plugins/socle-fonctions/demo/images/` (dossier à retirer des copies livrées aux clients).
 
+## Carte de zone avec un vrai fond
+
+Le bloc « Carte de zone » peut afficher les vrais contours des communes (attribut `fond`). Le fond est un SVG statique, propre à chaque site, rangé dans `wp-content/uploads/socle-cartes/<nom>.svg` : aucun service externe.
+
+Pour le fabriquer, télécharger le fichier GeoJSON des communes du département (données IGN Admin Express, licence ouverte Etalab, par exemple depuis le dépôt `gregoiredavid/france-geojson`), puis :
+
+```
+studio wp --path "$env:USERPROFILE\Studio\<site>" socle carte communes-29-finistere.geojson --nom=brest --centre="48.3904;-4.4861" --rayon=20 --libelles="Rade de Brest;48.318;-4.50"
+```
+
+La démo embarque déjà le fond `brest` (`plugins/socle-fonctions/demo/cartes/`), copié par `socle remplir-demo`. La source est citée sous la carte.
+
 ## Tests
 
 54 tests Playwright (27 par format, mobile et ordinateur) : pages, titres, accessibilité automatique (axe, niveau AA), liens, descriptions, carte, réalisations, barre mobile, formulaire (erreurs, anti-spam, envoi). Chaque passage enregistre 2 demandes « Test automatique » dans le site (à supprimer de temps en temps dans « Demandes »).

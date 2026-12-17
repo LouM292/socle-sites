@@ -12,3 +12,12 @@
 .socle-zone__echelle { stroke: currentColor; stroke-width: 1.5; }
 .socle-zone__liste { list-style: none; padding: 0; margin: 1.25rem 0 0; display: flex; flex-wrap: wrap; gap: .35rem 1.25rem; }
 .socle-zone__liste li::before { content: "·"; margin-right: .5rem; color: var(--wp--preset--color--accent); font-weight: 700; }
+/* Fond de carte réel (wp socle carte) : mer, terre, communes desservies. */
+.socle-zone--fond .socle-zone__grille { display: none; }
+.socle-zone__mer { fill: var(--wp--custom--carte--mer, color-mix(in srgb, currentColor 4%, transparent)); }
+.socle-zone__commune { fill: var(--wp--custom--carte--terre, color-mix(in srgb, currentColor 10%, transparent)); stroke: var(--wp--custom--carte--limite, color-mix(in srgb, currentColor 22%, transparent)); stroke-width: .6; }
+.socle-zone__commune--desservie { fill: var(--wp--custom--carte--desservie, color-mix(in srgb, var(--wp--preset--color--accent) 22%, transparent)); }
+.socle-zone__lieu { fill: currentColor; fill-opacity: .7; font-family: var(--wp--preset--font-family--texte, sans-serif); font-style: italic; font-size: 12px; letter-spacing: .04em; }
+.socle-zone--fond .socle-zone__rayon { fill: none; stroke-dasharray: 6 5; }
+.socle-zone--fond .socle-zone__nom { paint-order: stroke; stroke: var(--wp--custom--carte--mer, var(--wp--preset--color--base)); stroke-width: 3px; stroke-linejoin: round; }
+.socle-zone__source { margin: .4rem 0 0; font-size: .75rem; opacity: .75; }

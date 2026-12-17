@@ -20,6 +20,7 @@ define( 'SOCLE_FONCTIONS_DIR', __DIR__ );
 require_once __DIR__ . '/includes/infos-entreprise.php';
 require_once __DIR__ . '/includes/realisations.php';
 require_once __DIR__ . '/includes/demandes.php';
+require_once __DIR__ . '/includes/carte-zone.php';
 require_once __DIR__ . '/includes/blocs.php';
 require_once __DIR__ . '/includes/seo.php';
 require_once __DIR__ . '/includes/mode-demo.php';

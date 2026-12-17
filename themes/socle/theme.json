@@ -51,6 +51,12 @@
       ]
     },
     "custom": {
+      "carte": {
+        "mer": "#e8eff6",
+        "terre": "#ffffff",
+        "limite": "#c3ccd8",
+        "desservie": "#d3e2f2"
+      },
       "filet": "#d5d9e0",
       "accentClair": "#0b5cad",
       "claire": {

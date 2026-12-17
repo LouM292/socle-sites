@@ -168,6 +168,19 @@ function socle_demo_page( $page ) {
 }
 
 /**
+ * Copie les fonds de carte de démonstration (demo/cartes) dans le dossier des fonds du site.
+ *
+ * @return void
+ */
+function socle_demo_installer_cartes() {
+	$dossier = socle_zone_dossier_fonds();
+	wp_mkdir_p( $dossier );
+	foreach ( (array) glob( SOCLE_FONCTIONS_DIR . '/demo/cartes/*.svg' ) as $fichier ) {
+		copy( $fichier, $dossier . '/' . basename( $fichier ) );
+	}
+}
+
+/**
  * Pages, réalisations, images et menu de la démo Cuivrance.
  */
 function socle_demo_contenus() {
@@ -343,6 +356,173 @@ function socle_demo_contenus() {
 	return count( $p );
 }
 
+/**
+ * Simplifie une ligne (algorithme de Douglas-Peucker).
+ *
+ * @param array $points    Points [x, y].
+ * @param float $tolerance Écart toléré en pixels.
+ * @return array
+ */
+function socle_carte_simplifier( $points, $tolerance ) {
+	$n = count( $points );
+	if ( $n < 3 ) {
+		return $points;
+	}
+	list( $ax, $ay ) = $points[0];
+	list( $bx, $by ) = $points[ $n - 1 ];
+	$longueur        = hypot( $bx - $ax, $by - $ay );
+	$max             = 0;
+	$indice          = 0;
+	for ( $i = 1; $i < $n - 1; $i++ ) {
+		list( $px, $py ) = $points[ $i ];
+		$d               = $longueur > 0 ? abs( ( $bx - $ax ) * ( $ay - $py ) - ( $ax - $px ) * ( $by - $ay ) ) / $longueur : hypot( $px - $ax, $py - $ay );
+		if ( $d > $max ) {
+			$max    = $d;
+			$indice = $i;
+		}
+	}
+	if ( $max <= $tolerance ) {
+		return array( $points[0], $points[ $n - 1 ] );
+	}
+	$gauche = socle_carte_simplifier( array_slice( $points, 0, $indice + 1 ), $tolerance );
+	$droite = socle_carte_simplifier( array_slice( $points, $indice ), $tolerance );
+	return array_merge( array_slice( $gauche, 0, -1 ), $droite );
+}
+
+/**
+ * Découpe un polygone au rectangle du dessin (algorithme de Sutherland-Hodgman).
+ *
+ * @param array $points Points [x, y] d'un anneau fermé.
+ * @param array $cadre  [xmin, ymin, xmax, ymax].
+ * @return array
+ */
+function socle_carte_decouper( $points, $cadre ) {
+	$bords = array(
+		static fn( $p ) => $p[0] >= $cadre[0],
+		static fn( $p ) => $p[1] >= $cadre[1],
+		static fn( $p ) => $p[0] <= $cadre[2],
+		static fn( $p ) => $p[1] <= $cadre[3],
+	);
+	$coupe = array(
+		static fn( $a, $b ) => array( $cadre[0], $a[1] + ( $b[1] - $a[1] ) * ( $cadre[0] - $a[0] ) / ( $b[0] - $a[0] ) ),
+		static fn( $a, $b ) => array( $a[0] + ( $b[0] - $a[0] ) * ( $cadre[1] - $a[1] ) / ( $b[1] - $a[1] ), $cadre[1] ),
+		static fn( $a, $b ) => array( $cadre[2], $a[1] + ( $b[1] - $a[1] ) * ( $cadre[2] - $a[0] ) / ( $b[0] - $a[0] ) ),
+		static fn( $a, $b ) => array( $a[0] + ( $b[0] - $a[0] ) * ( $cadre[3] - $a[1] ) / ( $b[1] - $a[1] ), $cadre[3] ),
+	);
+	foreach ( $bords as $k => $dedans ) {
+		$entree = $points;
+		$points = array();
+		$n      = count( $entree );
+		for ( $i = 0; $i < $n; $i++ ) {
+			$a = $entree[ ( $i + $n - 1 ) % $n ];
+			$b = $entree[ $i ];
+			if ( $dedans( $b ) ) {
+				if ( ! $dedans( $a ) ) {
+					$points[] = $coupe[ $k ]( $a, $b );
+				}
+				$points[] = $b;
+			} elseif ( $dedans( $a ) ) {
+				$points[] = $coupe[ $k ]( $a, $b );
+			}
+		}
+		if ( ! $points ) {
+			return array();
+		}
+	}
+	return $points;
+}
+
+WP_CLI::add_command(
+	'socle carte',
+	/**
+	 * Dessine le fond d'une carte de zone (terre, mer, limites des communes) à partir
+	 * des contours officiels des communes au format GeoJSON (IGN Admin Express, licence ouverte ;
+	 * par exemple github.com/gregoiredavid/france-geojson, fichier communes-XX-….geojson).
+	 * Le fichier produit est rangé dans wp-content/uploads/socle-cartes/<nom>.svg ;
+	 * choisissez-le ensuite dans les réglages du bloc « Carte de zone ».
+	 *
+	 * ## OPTIONS
+	 *
+	 * <geojson>
+	 * : Fichier GeoJSON des communes.
+	 *
+	 * --nom=<nom>
+	 * : Nom du fond de carte (ex. brest).
+	 *
+	 * --centre=<coordonnees>
+	 * : Coordonnées « latitude;longitude » de la commune principale (la première de la liste du bloc).
+	 *
+	 * [--rayon=<km>]
+	 * : Rayon d'intervention, identique à celui du bloc.
+	 * ---
+	 * default: 20
+	 * ---
+	 *
+	 * [--libelles=<liste>]
+	 * : Noms de lieux à écrire sur la carte : « Nom;lat;lon » séparés par « | » (ex. Rade de Brest;48.33;-4.42).
+	 *
+	 * @param array $args       Fichier GeoJSON.
+	 * @param array $assoc_args Options.
+	 */
+	static function ( $args, $assoc_args ) {
+		$donnees = json_decode( (string) file_get_contents( $args[0] ), true ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents -- fichier local.
+		if ( empty( $donnees['features'] ) ) {
+			WP_CLI::error( 'GeoJSON illisible ou vide.' );
+		}
+		list( $clat, $clon ) = array_map( 'floatval', explode( ';', $assoc_args['centre'] ) );
+		$rayon               = (float) ( $assoc_args['rayon'] ?? 20 );
+		$marge               = 4;
+		$cadre               = array( -$marge, -$marge, SOCLE_ZONE_LARGEUR + $marge, SOCLE_ZONE_HAUTEUR + $marge );
+		$chemins             = array();
+
+		foreach ( $donnees['features'] as $commune ) {
+			$geometrie = $commune['geometry'] ?? array();
+			$polygones = 'MultiPolygon' === ( $geometrie['type'] ?? '' ) ? $geometrie['coordinates'] : array( $geometrie['coordinates'] ?? array() );
+			$d         = '';
+			foreach ( $polygones as $polygone ) {
+				foreach ( $polygone as $anneau ) {
+					$points = array();
+					foreach ( $anneau as $coord ) {
+						list( $x, $y ) = socle_zone_projeter( $coord[1], $coord[0], $clat, $clon, $rayon );
+						$points[]      = array( $x, $y );
+					}
+					$points = socle_carte_decouper( socle_carte_simplifier( $points, 0.7 ), $cadre );
+					if ( count( $points ) < 3 ) {
+						continue;
+					}
+					$d .= 'M' . implode( 'L', array_map( static fn( $p ) => round( $p[0], 1 ) . ' ' . round( $p[1], 1 ), $points ) ) . 'Z';
+				}
+			}
+			if ( '' !== $d ) {
+				$chemins[] = sprintf( '<path class="socle-zone__commune" data-nom="%s" d="%s"></path>', esc_attr( $commune['properties']['nom'] ?? '' ), $d );
+			}
+		}
+
+		$textes = '';
+		foreach ( array_filter( explode( '|', (string) ( $assoc_args['libelles'] ?? '' ) ) ) as $libelle ) {
+			$parties = array_map( 'trim', explode( ';', $libelle ) );
+			if ( 3 === count( $parties ) ) {
+				list( $x, $y ) = socle_zone_projeter( (float) $parties[1], (float) $parties[2], $clat, $clon, $rayon );
+				$textes       .= sprintf( '<text class="socle-zone__lieu" x="%s" y="%s" text-anchor="middle">%s</text>', round( $x, 1 ), round( $y, 1 ), esc_html( $parties[0] ) );
+			}
+		}
+
+		$svg = sprintf(
+			"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 %d %d\">\n<!-- Contours : IGN Admin Express (licence ouverte Etalab). Généré par wp socle carte. -->\n<g class=\"socle-zone__terre\">%s</g>\n<g class=\"socle-zone__lieux\">%s</g>\n</svg>\n",
+			SOCLE_ZONE_LARGEUR,
+			SOCLE_ZONE_HAUTEUR,
+			implode( "\n", $chemins ),
+			$textes
+		);
+
+		wp_mkdir_p( socle_zone_dossier_fonds() );
+		$nom     = sanitize_file_name( $assoc_args['nom'] );
+		$fichier = socle_zone_dossier_fonds() . "/$nom.svg";
+		file_put_contents( $fichier, $svg ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_file_put_contents -- commande d'atelier.
+		WP_CLI::success( sprintf( 'Fond « %s » : %d communes, %d Ko (%s).', $nom, count( $chemins ), (int) ceil( strlen( $svg ) / 1024 ), $fichier ) );
+	}
+);
+
 WP_CLI::add_command(
 	'socle remplir-demo',
 	/**
@@ -394,6 +574,7 @@ WP_CLI::add_command(
 
 		$pages = 0;
 		if ( empty( $assoc_args['sans-contenus'] ) ) {
+			socle_demo_installer_cartes();
 			$pages = socle_demo_contenus();
 		}
 

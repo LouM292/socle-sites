@@ -90,6 +90,18 @@ test.describe( 'Carte de zone', () => {
 		await expect( page.locator( '.socle-zone__liste' ) ).toContainText( 'Guipavas' );
 		expect( externes.filter( ( u ) => ! u.includes( 'localhost' ) && ! u.includes( '127.0.0.1' ) ) ).toEqual( [] );
 	} );
+
+	test( 'fond de carte réel : contours des communes, communes desservies en couleur, source citée', async ( { page } ) => {
+		await page.goto( '/zone-d-intervention/' );
+		const carte = page.locator( '.socle-zone svg[role="img"]' );
+		expect( await carte.locator( '.socle-zone__commune' ).count() ).toBeGreaterThan( 50 );
+		await expect( carte.locator( '.socle-zone__commune--desservie[data-nom="Guipavas"]' ) ).toHaveCount( 1 );
+		await expect( carte.locator( '.socle-zone__commune--desservie[data-nom="Brest"]' ) ).toHaveCount( 1 );
+		const boite = await carte.locator( '.socle-zone__commune[data-nom="Brest"]' ).boundingBox();
+		expect( boite && boite.width ).toBeGreaterThan( 20 );
+		await expect( carte.locator( 'script, foreignObject' ) ).toHaveCount( 0 );
+		await expect( page.locator( '.socle-zone__source' ) ).toContainText( 'IGN' );
+	} );
 } );
 
 test.describe( 'Barre d’action sur mobile', () => {

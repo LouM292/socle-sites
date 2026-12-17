@@ -14,6 +14,12 @@
       ]
     },
     "custom": {
+      "carte": {
+        "mer": "#0a1524",
+        "terre": "#18293f",
+        "limite": "#2f4663",
+        "desservie": "#4a3f41"
+      },
       "filet": "#2c4160",
       "accentClair": "#e3a577",
       "etiquette": "#e3a577",
