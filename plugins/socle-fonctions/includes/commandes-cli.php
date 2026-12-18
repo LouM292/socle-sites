@@ -94,12 +94,13 @@ function socle_appliquer_identite( $identite ) {
 /**
  * Importe une image de démonstration (dossier demo/images) une seule fois.
  *
- * @param string $nom Nom du fichier sans extension.
- * @param string $alt Texte alternatif.
+ * @param string $nom     Nom du fichier sans extension.
+ * @param string $alt     Texte alternatif.
+ * @param string $legende Légende (crédit de la photo).
  * @return int Identifiant du fichier dans la médiathèque, 0 en cas d'échec.
  */
-function socle_demo_image( $nom, $alt ) {
-	$existant = get_posts(
+function socle_demo_image( $nom, $alt, $legende = '' ) {
+	$existant  = get_posts(
 		array(
 			'post_type'      => 'attachment',
 			'post_status'    => 'inherit',
@@ -110,15 +111,28 @@ function socle_demo_image( $nom, $alt ) {
 			'meta_value'     => $nom, // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_value
 		)
 	);
+	$source    = SOCLE_FONCTIONS_DIR . "/demo/images/$nom.webp";
+	$empreinte = is_readable( $source ) ? md5_file( $source ) : '';
 	if ( $existant ) {
-		return (int) $existant[0];
+		// Même fichier qu'à l'import précédent : on garde l'image, on met à jour ses textes.
+		if ( get_post_meta( $existant[0], '_socle_demo_empreinte', true ) === $empreinte ) {
+			update_post_meta( $existant[0], '_wp_attachment_image_alt', $alt );
+			wp_update_post(
+				array(
+					'ID'           => $existant[0],
+					'post_excerpt' => $legende,
+				)
+			);
+			return (int) $existant[0];
+		}
+		// La photo a changé : on remplace l'ancienne.
+		wp_delete_attachment( $existant[0], true );
 	}
 	require_once ABSPATH . 'wp-admin/includes/image.php';
 	require_once ABSPATH . 'wp-admin/includes/file.php';
 	require_once ABSPATH . 'wp-admin/includes/media.php';
 
-	$source = SOCLE_FONCTIONS_DIR . "/demo/images/$nom.webp";
-	$tmp    = wp_tempnam( "$nom.webp" );
+	$tmp = wp_tempnam( "$nom.webp" );
 	if ( ! is_readable( $source ) || ! copy( $source, $tmp ) ) {
 		return 0;
 	}
@@ -136,7 +150,54 @@ function socle_demo_image( $nom, $alt ) {
 	}
 	update_post_meta( $id, '_wp_attachment_image_alt', $alt );
 	update_post_meta( $id, '_socle_demo_image', $nom );
+	update_post_meta( $id, '_socle_demo_empreinte', $empreinte );
+	wp_update_post(
+		array(
+			'ID'           => $id,
+			'post_excerpt' => $legende,
+		)
+	);
 	return (int) $id;
+}
+
+/**
+ * Crédits des photos de démonstration (demo/images/credits.json).
+ *
+ * @return array<string, array> Par nom de fichier : description, auteur, lien_auteur, lien_photo, source.
+ */
+function socle_demo_credits() {
+	$json = file_get_contents( SOCLE_FONCTIONS_DIR . '/demo/images/credits.json' ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents -- fichier local.
+	$data = json_decode( (string) $json, true );
+	return is_array( $data ) ? $data : array();
+}
+
+/**
+ * Légende courte d'une photo : mention d'illustration et crédit de l'auteur.
+ *
+ * @param array $credit Crédit de la photo.
+ * @return string HTML.
+ */
+function socle_demo_legende( $credit ) {
+	return sprintf(
+		/* translators: 1: nom de l'auteur, 2: nom de la banque d'images. */
+		esc_html__( 'Photo d’illustration : %1$s / %2$s', 'socle-fonctions' ),
+		'<a href="' . esc_url( $credit['lien_photo'] ?? '' ) . '">' . esc_html( $credit['auteur'] ?? '' ) . '</a>',
+		esc_html( $credit['source'] ?? 'Unsplash' )
+	);
+}
+
+/**
+ * Liste des crédits photo, pour les mentions légales.
+ *
+ * @param array $credits Crédits des photos.
+ * @return string Bloc liste.
+ */
+function socle_demo_liste_credits( $credits ) {
+	$items = '';
+	foreach ( $credits as $credit ) {
+		$items .= '<!-- wp:list-item -->' . "\n" . '<li>' . esc_html( ucfirst( $credit['description'] ) ) . ' : <a href="' . esc_url( $credit['lien_photo'] ) . '">' . esc_html( $credit['auteur'] ) . '</a> sur ' . esc_html( $credit['source'] ?? 'Unsplash' ) . '</li>' . "\n" . '<!-- /wp:list-item -->' . "\n";
+	}
+	return '<!-- wp:list -->' . "\n" . '<ul class="wp-block-list">' . "\n" . $items . '</ul>' . "\n" . '<!-- /wp:list -->';
 }
 
 /**
@@ -186,26 +247,30 @@ function socle_demo_installer_cartes() {
 function socle_demo_contenus() {
 	kses_remove_filters();
 
-	$images = array(
-		'pac'       => 'Illustration : schéma d’une pompe à chaleur air-eau',
-		'douche'    => 'Illustration : plan d’une salle de bains avec douche à l’italienne',
-		'fuite'     => 'Illustration : détail d’un raccord sur canalisation en cuivre',
-		'ballon'    => 'Illustration : schéma d’un chauffe-eau',
-		'chauffage' => 'Illustration : schéma d’un circuit de chauffage',
-		'plancher'  => 'Illustration : plan de pose d’un plancher chauffant',
-	);
-	$ids    = array();
-	foreach ( $images as $nom => $alt ) {
-		$ids[ $nom ] = socle_demo_image( $nom, $alt );
+	$credits = socle_demo_credits();
+	$images  = array();
+	$ids     = array();
+	foreach ( $credits as $nom => $credit ) {
+		$images[ $nom ] = 'Photo d’illustration : ' . $credit['description'];
+		$ids[ $nom ]    = socle_demo_image( $nom, $images[ $nom ], socle_demo_legende( $credit ) );
 	}
 
-	$remplacer = static function ( $html ) use ( $ids ) {
+	$remplacer = static function ( $html ) use ( $ids, $images, $credits ) {
 		$html = str_replace( '{{theme}}', get_template_directory_uri(), $html );
+		$html = str_replace( '{{credits}}', socle_demo_liste_credits( $credits ), $html );
 		return preg_replace_callback(
-			'/\{\{(image|id):([a-z]+)\}\}/',
-			static function ( $m ) use ( $ids ) {
+			'/\{\{(image|id|alt|legende):([a-z]+)\}\}/',
+			static function ( $m ) use ( $ids, $images, $credits ) {
 				$id = $ids[ $m[2] ] ?? 0;
-				return 'id' === $m[1] ? (string) $id : (string) wp_get_attachment_image_url( $id, 'large' );
+				switch ( $m[1] ) {
+					case 'id':
+						return (string) $id;
+					case 'alt':
+						return esc_attr( $images[ $m[2] ] ?? '' );
+					case 'legende':
+						return isset( $credits[ $m[2] ] ) ? socle_demo_legende( $credits[ $m[2] ] ) : '';
+				}
+				return (string) wp_get_attachment_image_url( $id, 'large' );
 			},
 			$html
 		);
@@ -267,8 +332,8 @@ function socle_demo_contenus() {
 		$id_image                                = $ids[ $image ] ?? 0;
 		$url                                     = (string) wp_get_attachment_image_url( $id_image, 'large' );
 		$alt                                     = esc_attr( $images[ $image ] );
-		$contenu                                 = "<!-- wp:paragraph {\"placeholder\":\"Commune, type de travaux, durée du chantier…\"} -->\n<p>" . esc_html( $texte ) . " <em>Réalisation fictive, illustration non contractuelle.</em></p>\n<!-- /wp:paragraph -->\n\n"
-			. "<!-- wp:gallery {\"linkTo\":\"none\"} -->\n<figure class=\"wp-block-gallery has-nested-images columns-default is-cropped\"><!-- wp:image {\"id\":$id_image,\"sizeSlug\":\"large\",\"linkDestination\":\"none\"} -->\n<figure class=\"wp-block-image size-large\"><img src=\"" . esc_url( $url ) . "\" alt=\"$alt\" class=\"wp-image-$id_image\"/></figure>\n<!-- /wp:image --></figure>\n<!-- /wp:gallery -->";
+		$contenu                                 = "<!-- wp:paragraph {\"placeholder\":\"Commune, type de travaux, durée du chantier…\"} -->\n<p>" . esc_html( $texte ) . " <em>Réalisation fictive, photo d’illustration non contractuelle.</em></p>\n<!-- /wp:paragraph -->\n\n"
+			. "<!-- wp:gallery {\"linkTo\":\"none\"} -->\n<figure class=\"wp-block-gallery has-nested-images columns-default is-cropped\"><!-- wp:image {\"id\":$id_image,\"sizeSlug\":\"large\",\"linkDestination\":\"none\"} -->\n<figure class=\"wp-block-image size-large\"><img src=\"" . esc_url( $url ) . "\" alt=\"$alt\" class=\"wp-image-$id_image\"/><figcaption class=\"wp-element-caption\">" . socle_demo_legende( $credits[ $image ] ) . "</figcaption></figure>\n<!-- /wp:image --></figure>\n<!-- /wp:gallery -->";
 		$existante                               = get_page_by_path( sanitize_title( $titre ), OBJECT, 'realisation' );
 		$donnees                                 = array(
 			'post_type'    => 'realisation',

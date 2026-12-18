@@ -126,6 +126,14 @@
 .socle-badge strong { text-transform: none; letter-spacing: 0; color: var(--wp--preset--color--contrast); margin-top: .2rem; }
 .socle-illustration img { aspect-ratio: 4 / 5; object-fit: cover; }
 
+/* Mention « Photo d'illustration » et crédit, discrets, en haut de la photo d'accroche. */
+.socle-illustration .wp-block-image { position: relative; margin: 0; }
+.socle-illustration figcaption {
+	position: absolute; top: 0; right: 0; margin: 0; padding: .25rem .5rem;
+	font-size: .75rem; line-height: 1.3; background: var(--wp--preset--color--base); color: var(--wp--preset--color--contrast);
+}
+.socle-illustration figcaption a { color: inherit; }
+
 /* Lignes de lecture confortables dans les en-têtes de page. */
 .socle-accroche h1 { max-width: 22ch; }
 .socle-accroche .has-large-font-size { max-width: 40rem; }
