@@ -46,5 +46,17 @@
 		"auteur": "Pavel Danilyuk",
 		"lien_photo": "https://www.pexels.com/photo/man-opening-a-door-of-a-delivery-van-6407433/",
 		"source": "Pexels"
+	},
+	"sdb-avant": {
+		"description": "salle de bains des années 70, baignoire et papier peint",
+		"auteur": "Alex Tyson",
+		"lien_photo": "https://www.pexels.com/photo/interior-of-bathroom-19980228/",
+		"source": "Pexels"
+	},
+	"sdb-apres": {
+		"description": "salle de bains rénovée, meuble double vasque et baignoire carrelée",
+		"auteur": "William Lemmon",
+		"lien_photo": "https://www.pexels.com/photo/modern-renovated-bathroom-with-gray-vanity-41511229/",
+		"source": "Pexels"
 	}
 }

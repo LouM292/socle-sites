@@ -6,7 +6,9 @@ plugins/socle-fonctions/demo/images/<nom>.webp et note son crédit dans credits.
 Usage :
     python scripts/photos-demo.py chercher "heat pump outdoor unit"
     python scripts/photos-demo.py importer pac <id_photo> "unité extérieure de pompe à chaleur" [--ratio 4:3]
-    python scripts/photos-demo.py pexels pac <id> "description" "Auteur" <adresse de la page> [--ratio 4:3]
+    python scripts/photos-demo.py pexels pac <id> "description" "Auteur" <adresse de la page> [--ratio 4:3] [--haut 0.5]
+
+--haut : position verticale du recadrage (0 = garder le haut, 0.5 = centre, 1 = garder le bas).
 
 Clé : variable UNSPLASH_ACCESS_KEY (Access Key de l'application Unsplash).
 Sans elle, l'en-tête d'authentification doit être ajouté par le réseau.
@@ -42,12 +44,12 @@ def chercher(texte, page=1):
         print(p["id"], p["width"], "x", p["height"], "|", p["user"]["name"], "|", (p.get("alt_description") or "")[:90])
 
 
-def importer(nom, identifiant, description, ratio="4:3", largeur=1200):
+def importer(nom, identifiant, description, ratio="4:3", largeur=1200, haut=0.5):
     photo = api("/photos/" + identifiant)
     suivi = urllib.parse.urlparse(photo["links"]["download_location"])
     api(suivi.path + "?" + suivi.query)  # Compteur de téléchargements exigé par les règles de l'API Unsplash.
     url = photo["urls"]["raw"] + "&" + urllib.parse.urlencode({"w": 2400, "fm": "jpg", "q": 90})
-    enregistrer(nom, url, ratio, largeur, {
+    enregistrer(nom, url, ratio, largeur, haut, {
         "description": description,
         "auteur": photo["user"]["name"],
         "lien_auteur": photo["user"]["links"]["html"] + "?" + UTM,
@@ -56,9 +58,9 @@ def importer(nom, identifiant, description, ratio="4:3", largeur=1200):
     })
 
 
-def importer_pexels(nom, identifiant, description, auteur, lien_photo, ratio="4:3", largeur=1200):
+def importer_pexels(nom, identifiant, description, auteur, lien_photo, ratio="4:3", largeur=1200, haut=0.5):
     url = f"https://images.pexels.com/photos/{identifiant}/pexels-photo-{identifiant}.jpeg?auto=compress&cs=tinysrgb&w=2400"
-    enregistrer(nom, url, ratio, largeur, {
+    enregistrer(nom, url, ratio, largeur, haut, {
         "description": description,
         "auteur": auteur,
         "lien_photo": lien_photo,
@@ -66,7 +68,7 @@ def importer_pexels(nom, identifiant, description, auteur, lien_photo, ratio="4:
     })
 
 
-def enregistrer(nom, url, ratio, largeur, credit):
+def enregistrer(nom, url, ratio, largeur, haut, credit):
     with urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": "socle-atelier"}), timeout=120) as reponse:
         image = Image.open(io.BytesIO(reponse.read())).convert("RGB")
 
@@ -77,7 +79,8 @@ def enregistrer(nom, url, ratio, largeur, credit):
         image = image.crop(((l - nl) // 2, 0, (l - nl) // 2 + nl, h))
     else:
         nh = round(l * b / a)
-        image = image.crop((0, (h - nh) // 2, l, (h - nh) // 2 + nh))
+        haut_px = round((h - nh) * haut)
+        image = image.crop((0, haut_px, l, haut_px + nh))
     image = image.resize((largeur, round(largeur * b / a)), Image.LANCZOS)
     image.save(os.path.join(DOSSIER, nom + ".webp"), "WEBP", quality=78, method=6)
 
@@ -94,9 +97,9 @@ if __name__ == "__main__":
         chercher(sys.argv[2], int(sys.argv[3]) if len(sys.argv) > 3 else 1)
     elif len(sys.argv) >= 5 and sys.argv[1] == "importer":
         options = dict(arg.lstrip("-").split("=", 1) for arg in sys.argv[5:])
-        importer(sys.argv[2], sys.argv[3], sys.argv[4], options.get("ratio", "4:3"), int(options.get("largeur", 1200)))
+        importer(sys.argv[2], sys.argv[3], sys.argv[4], options.get("ratio", "4:3"), int(options.get("largeur", 1200)), float(options.get("haut", 0.5)))
     elif len(sys.argv) >= 7 and sys.argv[1] == "pexels":
         options = dict(arg.lstrip("-").split("=", 1) for arg in sys.argv[7:])
-        importer_pexels(*sys.argv[2:7], options.get("ratio", "4:3"), int(options.get("largeur", 1200)))
+        importer_pexels(*sys.argv[2:7], options.get("ratio", "4:3"), int(options.get("largeur", 1200)), float(options.get("haut", 0.5)))
     else:
         print(__doc__)

@@ -201,6 +201,36 @@ function socle_demo_liste_credits( $credits ) {
 }
 
 /**
+ * Bloc avant / après de la démo, avec la mention obligatoire : deux photos d'illustration, pas un vrai chantier.
+ *
+ * @param int   $avant        Photo avant (0 : bloc vide, rien ne s'affiche).
+ * @param int   $apres        Photo après.
+ * @param array $credit_avant Crédit de la photo avant.
+ * @param array $credit_apres Crédit de la photo après.
+ * @return string Bloc sérialisé.
+ */
+function socle_demo_bloc_avant_apres( $avant, $apres, $credit_avant = array(), $credit_apres = array() ) {
+	if ( ! $avant || ! $apres ) {
+		return '<!-- wp:socle/avant-apres /-->';
+	}
+	$legende = sprintf(
+		'Montage d’illustration : deux salles de bains différentes, pas un chantier réel. Photos : <a href="%1$s">%2$s</a> et <a href="%3$s">%4$s</a> / Pexels.',
+		esc_url( $credit_avant['lien_photo'] ?? '' ),
+		esc_html( $credit_avant['auteur'] ?? '' ),
+		esc_url( $credit_apres['lien_photo'] ?? '' ),
+		esc_html( $credit_apres['auteur'] ?? '' )
+	);
+	return '<!-- wp:socle/avant-apres ' . wp_json_encode(
+		array(
+			'avantId' => (int) $avant,
+			'apresId' => (int) $apres,
+			'legende' => $legende,
+		),
+		JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_HEX_TAG
+	) . ' /-->';
+}
+
+/**
  * Crée ou met à jour une page de la démo, repérée par son adresse.
  *
  * @param array $page Titre, adresse, page parente, gabarit, extrait, contenu.
@@ -258,8 +288,15 @@ function socle_demo_contenus() {
 	$remplacer = static function ( $html ) use ( $ids, $images, $credits ) {
 		$html = str_replace( '{{theme}}', get_template_directory_uri(), $html );
 		$html = str_replace( '{{credits}}', socle_demo_liste_credits( $credits ), $html );
+		$html = preg_replace_callback(
+			'/\{\{avant-apres:([a-z-]+):([a-z-]+)\}\}/',
+			static function ( $m ) use ( $ids, $credits ) {
+				return socle_demo_bloc_avant_apres( $ids[ $m[1] ] ?? 0, $ids[ $m[2] ] ?? 0, $credits[ $m[1] ] ?? array(), $credits[ $m[2] ] ?? array() );
+			},
+			$html
+		);
 		return preg_replace_callback(
-			'/\{\{(image|id|alt|legende):([a-z]+)\}\}/',
+			'/\{\{(image|id|alt|legende):([a-z-]+)\}\}/',
 			static function ( $m ) use ( $ids, $images, $credits ) {
 				$id = $ids[ $m[2] ] ?? 0;
 				switch ( $m[1] ) {
@@ -320,6 +357,7 @@ function socle_demo_contenus() {
 
 	// Réalisations fictives, de la plus récente à la plus ancienne.
 	$realisations = array(
+		array( 'Salle de bains des années 70 rénovée de A à Z', 'Brest · Salle de bains', 'sdb-apres', 'Papier peint d’origine, lavabo sur colonne et carrelage fatigué. Reprise complète des arrivées d’eau et des évacuations, faïence grand format, meuble double vasque et éclairage neuf, en douze jours.', 'sdb-avant' ),
 		array( 'Remplacement d’une chaudière fioul par une pompe à chaleur air-eau', 'Guipavas · Pompe à chaleur', 'pac', 'Maison de 110 m² des années 80. Dépose de la chaudière fioul et de la cuve, pose d’une pompe à chaleur air-eau sur les radiateurs existants, en trois jours.' ),
 		array( 'Douche à l’italienne dans une maison des années 70', 'Plougastel-Daoulas · Salle de bains', 'douche', 'Remplacement d’une baignoire par une douche de plain-pied de 120 × 120 cm, avec barre d’appui et siège rabattable. Dix jours de chantier.' ),
 		array( 'Fuite sous dalle localisée et réparée en une matinée', 'Brest · Dépannage', 'fuite', 'Compteur qui tourne sans consommation : recherche de fuite, ouverture limitée de la dalle et reprise du raccord en cuivre, sans casser toute la pièce.' ),
@@ -329,10 +367,12 @@ function socle_demo_contenus() {
 	);
 	foreach ( $realisations as $i => $r ) {
 		list( $titre, $extrait, $image, $texte ) = $r;
+		$id_avant                                = isset( $r[4] ) ? ( $ids[ $r[4] ] ?? 0 ) : 0;
 		$id_image                                = $ids[ $image ] ?? 0;
 		$url                                     = (string) wp_get_attachment_image_url( $id_image, 'large' );
 		$alt                                     = esc_attr( $images[ $image ] );
 		$contenu                                 = "<!-- wp:paragraph {\"placeholder\":\"Commune, type de travaux, durée du chantier…\"} -->\n<p>" . esc_html( $texte ) . " <em>Réalisation fictive, photo d’illustration non contractuelle.</em></p>\n<!-- /wp:paragraph -->\n\n"
+			. socle_demo_bloc_avant_apres( $id_avant, $id_image, $credits[ $r[4] ?? '' ] ?? array(), $credits[ $image ] ?? array() ) . "\n\n"
 			. "<!-- wp:gallery {\"linkTo\":\"none\"} -->\n<figure class=\"wp-block-gallery has-nested-images columns-default is-cropped\"><!-- wp:image {\"id\":$id_image,\"sizeSlug\":\"large\",\"linkDestination\":\"none\"} -->\n<figure class=\"wp-block-image size-large\"><img src=\"" . esc_url( $url ) . "\" alt=\"$alt\" class=\"wp-image-$id_image\"/><figcaption class=\"wp-element-caption\">" . socle_demo_legende( $credits[ $image ] ) . "</figcaption></figure>\n<!-- /wp:image --></figure>\n<!-- /wp:gallery -->";
 		$existante                               = get_page_by_path( sanitize_title( $titre ), OBJECT, 'realisation' );
 		$donnees                                 = array(
@@ -643,7 +683,7 @@ WP_CLI::add_command(
 			$pages = socle_demo_contenus();
 		}
 
-		$contenus = $pages ? ", $pages pages et 6 réalisations" : '';
+		$contenus = $pages ? ", $pages pages et 7 réalisations" : '';
 		WP_CLI::success( "Fiche de démonstration remplie (Cuivrance, entreprise fictive), mode démo actif, identité « $identite »$contenus." );
 	}
 );
