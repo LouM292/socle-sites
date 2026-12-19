@@ -75,7 +75,7 @@ test.describe( 'Contenus fictifs signalés', () => {
 		await cartes.first().locator( 'h2 a' ).click();
 		await expect( page.locator( 'main' ) ).toContainText( 'Réalisation fictive' );
 		await expect( page.locator( 'main img' ).first() ).toHaveAttribute( 'alt', /^Photo d’illustration/ );
-		await expect( page.locator( 'main figcaption' ).first() ).toContainText( /Photo d’illustration : .+ \/ Unsplash/ );
+		await expect( page.locator( 'main figcaption' ).first() ).toContainText( /Photo d’illustration : .+ \/ (Pexels|Unsplash)/ );
 	} );
 
 	test( 'photos d’illustration créditées : accroche, entreprise, mentions légales', async ( { page } ) => {
@@ -83,12 +83,12 @@ test.describe( 'Contenus fictifs signalés', () => {
 		const accroche = page.locator( '.socle-illustration img' );
 		await expect( accroche ).toHaveAttribute( 'alt', /^Photo d’illustration/ );
 		await expect( accroche ).toHaveAttribute( 'src', /\.webp$/ );
-		await expect( page.locator( '.socle-illustration figcaption' ) ).toContainText( 'Unsplash' );
+		await expect( page.locator( '.socle-illustration figcaption' ) ).toContainText( /Pexels|Unsplash/ );
 		await page.goto( '/l-entreprise/' );
 		await expect( page.locator( 'main figure img' ).first() ).toHaveAttribute( 'alt', /^Photo d’illustration/ );
 		await page.goto( '/mentions-legales/' );
 		await expect( page.getByRole( 'heading', { name: 'Crédits photo' } ) ).toBeVisible();
-		expect( await page.locator( 'main a[href^="https://unsplash.com/photos/"]' ).count() ).toBeGreaterThanOrEqual( 8 );
+		expect( await page.locator( 'main a[href*="/photo"]' ).count() ).toBeGreaterThanOrEqual( 8 );
 	} );
 } );
 

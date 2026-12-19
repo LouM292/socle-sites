@@ -182,7 +182,7 @@ function socle_demo_legende( $credit ) {
 		/* translators: 1: nom de l'auteur, 2: nom de la banque d'images. */
 		esc_html__( 'Photo d’illustration : %1$s / %2$s', 'socle-fonctions' ),
 		'<a href="' . esc_url( $credit['lien_photo'] ?? '' ) . '">' . esc_html( $credit['auteur'] ?? '' ) . '</a>',
-		esc_html( $credit['source'] ?? 'Unsplash' )
+		esc_html( $credit['source'] ?? 'Pexels' )
 	);
 }
 
@@ -195,7 +195,7 @@ function socle_demo_legende( $credit ) {
 function socle_demo_liste_credits( $credits ) {
 	$items = '';
 	foreach ( $credits as $credit ) {
-		$items .= '<!-- wp:list-item -->' . "\n" . '<li>' . esc_html( ucfirst( $credit['description'] ) ) . ' : <a href="' . esc_url( $credit['lien_photo'] ) . '">' . esc_html( $credit['auteur'] ) . '</a> sur ' . esc_html( $credit['source'] ?? 'Unsplash' ) . '</li>' . "\n" . '<!-- /wp:list-item -->' . "\n";
+		$items .= '<!-- wp:list-item -->' . "\n" . '<li>' . esc_html( ucfirst( $credit['description'] ) ) . ' : <a href="' . esc_url( $credit['lien_photo'] ) . '">' . esc_html( $credit['auteur'] ) . '</a> sur ' . esc_html( $credit['source'] ?? 'Pexels' ) . '</li>' . "\n" . '<!-- /wp:list-item -->' . "\n";
 	}
 	return '<!-- wp:list -->' . "\n" . '<ul class="wp-block-list">' . "\n" . $items . '</ul>' . "\n" . '<!-- /wp:list -->';
 }

@@ -37,7 +37,9 @@ Puis `studio wp --path "$env:USERPROFILE\Studio\demo-plombier" socle remplir-dem
 ## Démo Cuivrance
 
 `studio wp --path "$env:USERPROFILE\Studio\demo-plombier" socle remplir-demo` crée ou réécrit : la fiche, les 8 pages (accueil, prestations, pompe à chaleur, l'entreprise, zone, devis, mentions légales, confidentialité), 6 réalisations illustrées, le menu et la page d'accueil. Option `--sans-contenus` pour ne toucher qu'à la fiche et à l'identité.
-Les textes viennent de `plugins/socle-fonctions/demo/pages/*.html`, les illustrations de `plugins/socle-fonctions/demo/images/` (dossier à retirer des copies livrées aux clients).
+Les textes viennent de `plugins/socle-fonctions/demo/pages/*.html`, les photos de `plugins/socle-fonctions/demo/images/` (dossier à retirer des copies livrées aux clients).
+
+Les 8 photos sont des photos libres Pexels (usage commercial autorisé), marquées « Photo d'illustration » avec le nom de l'auteur ; la liste des crédits est dans `demo/images/credits.json` et s'affiche dans les mentions légales. Pour changer une photo : `python scripts/photos-demo.py pexels <nom> <numéro Pexels> "description" "Auteur" <adresse de la page>` (recadre, allège en WebP et met à jour les crédits), puis relancer `socle remplir-demo`, qui remplace l'image dans la médiathèque.
 
 ## Carte de zone avec un vrai fond
 
@@ -53,8 +55,8 @@ La démo embarque déjà le fond `brest` (`plugins/socle-fonctions/demo/cartes/`
 
 ## Tests
 
-54 tests Playwright (27 par format, mobile et ordinateur) : pages, titres, accessibilité automatique (axe, niveau AA), liens, descriptions, carte, réalisations, barre mobile, formulaire (erreurs, anti-spam, envoi). Chaque passage enregistre 2 demandes « Test automatique » dans le site (à supprimer de temps en temps dans « Demandes »).
+58 tests Playwright (29 par format, mobile et ordinateur) : pages, titres, accessibilité automatique (axe, niveau AA), liens, descriptions, carte, réalisations, photos créditées, barre mobile, formulaire (erreurs, anti-spam, envoi). Chaque passage enregistre 2 demandes « Test automatique » dans le site (à supprimer de temps en temps dans « Demandes »).
 
 ## Ce qui reste à faire
 
-Vraies photos, test d'autonomie, mise en ligne de la démo (préproduction protégée), e-mails vérifiés hors spam chez l'hébergeur.
+Test d'autonomie, mise en ligne de la démo (préproduction protégée), e-mails vérifiés hors spam chez l'hébergeur.

@@ -1,11 +1,12 @@
-"""Importe une photo Unsplash dans la démo (outil d'atelier, pas utilisé par les sites).
+"""Importe une photo Unsplash ou Pexels dans la démo (outil d'atelier, pas utilisé par les sites).
 
 Télécharge la photo, la recadre au bon format, l'enregistre en WebP léger dans
 plugins/socle-fonctions/demo/images/<nom>.webp et note son crédit dans credits.json.
 
 Usage :
-    python scripts/photos-unsplash.py chercher "heat pump outdoor unit"
-    python scripts/photos-unsplash.py importer pac <id_photo> "unité extérieure de pompe à chaleur" [--ratio 4:3]
+    python scripts/photos-demo.py chercher "heat pump outdoor unit"
+    python scripts/photos-demo.py importer pac <id_photo> "unité extérieure de pompe à chaleur" [--ratio 4:3]
+    python scripts/photos-demo.py pexels pac <id> "description" "Auteur" <adresse de la page> [--ratio 4:3]
 
 Clé : variable UNSPLASH_ACCESS_KEY (Access Key de l'application Unsplash).
 Sans elle, l'en-tête d'authentification doit être ajouté par le réseau.
@@ -46,7 +47,27 @@ def importer(nom, identifiant, description, ratio="4:3", largeur=1200):
     suivi = urllib.parse.urlparse(photo["links"]["download_location"])
     api(suivi.path + "?" + suivi.query)  # Compteur de téléchargements exigé par les règles de l'API Unsplash.
     url = photo["urls"]["raw"] + "&" + urllib.parse.urlencode({"w": 2400, "fm": "jpg", "q": 90})
-    with urllib.request.urlopen(url, timeout=120) as reponse:
+    enregistrer(nom, url, ratio, largeur, {
+        "description": description,
+        "auteur": photo["user"]["name"],
+        "lien_auteur": photo["user"]["links"]["html"] + "?" + UTM,
+        "lien_photo": photo["links"]["html"],
+        "source": "Unsplash",
+    })
+
+
+def importer_pexels(nom, identifiant, description, auteur, lien_photo, ratio="4:3", largeur=1200):
+    url = f"https://images.pexels.com/photos/{identifiant}/pexels-photo-{identifiant}.jpeg?auto=compress&cs=tinysrgb&w=2400"
+    enregistrer(nom, url, ratio, largeur, {
+        "description": description,
+        "auteur": auteur,
+        "lien_photo": lien_photo,
+        "source": "Pexels",
+    })
+
+
+def enregistrer(nom, url, ratio, largeur, credit):
+    with urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": "socle-atelier"}), timeout=120) as reponse:
         image = Image.open(io.BytesIO(reponse.read())).convert("RGB")
 
     a, b = (int(x) for x in ratio.split(":"))
@@ -61,17 +82,11 @@ def importer(nom, identifiant, description, ratio="4:3", largeur=1200):
     image.save(os.path.join(DOSSIER, nom + ".webp"), "WEBP", quality=78, method=6)
 
     credits = json.load(open(CREDITS, encoding="utf-8")) if os.path.exists(CREDITS) else {}
-    credits[nom] = {
-        "description": description,
-        "auteur": photo["user"]["name"],
-        "lien_auteur": photo["user"]["links"]["html"] + "?" + UTM,
-        "lien_photo": photo["links"]["html"],
-        "source": "Unsplash",
-    }
+    credits[nom] = credit
     with open(CREDITS, "w", encoding="utf-8") as f:
         json.dump(credits, f, ensure_ascii=False, indent="\t")
         f.write("\n")
-    print(nom, "←", photo["links"]["html"], "par", photo["user"]["name"])
+    print(nom, "←", credit["lien_photo"], "par", credit["auteur"])
 
 
 if __name__ == "__main__":
@@ -80,5 +95,8 @@ if __name__ == "__main__":
     elif len(sys.argv) >= 5 and sys.argv[1] == "importer":
         options = dict(arg.lstrip("-").split("=", 1) for arg in sys.argv[5:])
         importer(sys.argv[2], sys.argv[3], sys.argv[4], options.get("ratio", "4:3"), int(options.get("largeur", 1200)))
+    elif len(sys.argv) >= 7 and sys.argv[1] == "pexels":
+        options = dict(arg.lstrip("-").split("=", 1) for arg in sys.argv[7:])
+        importer_pexels(*sys.argv[2:7], options.get("ratio", "4:3"), int(options.get("largeur", 1200)))
     else:
         print(__doc__)
