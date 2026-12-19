@@ -31,6 +31,8 @@ function socle_enregistrer_realisations() {
 			// Gabarit verrouillé : le client remplit, la structure ne bouge pas.
 			'template'      => array(
 				array( 'core/paragraph', array( 'placeholder' => __( 'Commune, type de travaux, durée du chantier…', 'socle-fonctions' ) ) ),
+				// Facultatif : rien ne s'affiche tant que les deux photos ne sont pas choisies.
+				array( 'socle/avant-apres', array() ),
 				array( 'core/gallery', array() ),
 			),
 			'template_lock' => 'all',

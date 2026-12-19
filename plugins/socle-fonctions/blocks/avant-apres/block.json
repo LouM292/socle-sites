@@ -1,0 +1,26 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "socle/avant-apres",
+	"title": "Avant / après",
+	"category": "media",
+	"icon": "image-flip-horizontal",
+	"description": "Deux photos d’un même chantier, comparées avec un curseur. Uniquement des photos de vos propres chantiers, avec l’accord du client.",
+	"keywords": [ "avant", "après", "comparaison", "chantier", "photo" ],
+	"textdomain": "socle-fonctions",
+	"attributes": {
+		"avantId": { "type": "number", "default": 0 },
+		"apresId": { "type": "number", "default": 0 },
+		"libelleAvant": { "type": "string", "default": "" },
+		"libelleApres": { "type": "string", "default": "" },
+		"legende": { "type": "string", "default": "" }
+	},
+	"supports": {
+		"html": false,
+		"align": [ "wide" ]
+	},
+	"editorScript": "file:./editor.js",
+	"viewScript": "file:./view.js",
+	"style": "file:./style.css",
+	"render": "file:./render.php"
+}

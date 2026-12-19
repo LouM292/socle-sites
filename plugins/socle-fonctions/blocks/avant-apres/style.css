@@ -1,0 +1,39 @@
+/* Avant / après : mise en page seulement. Couleurs héritées de l'accent du thème. */
+.socle-avant-apres { margin: 0; }
+.socle-avant-apres img { display: block; width: 100%; height: 100%; object-fit: cover; margin: 0; }
+.socle-avant-apres__libelle {
+	position: absolute; top: .75rem; padding: .3rem .6rem; line-height: 1.2;
+	background: var(--wp--preset--color--base, #fff); color: var(--wp--preset--color--contrast, #000);
+	font-family: var(--wp--preset--font-family--technique, monospace); font-size: .75rem; letter-spacing: .1em; text-transform: uppercase;
+}
+.socle-avant-apres__photo--avant .socle-avant-apres__libelle { left: .75rem; }
+.socle-avant-apres__photo--apres .socle-avant-apres__libelle { right: .75rem; }
+
+/* Sans JavaScript : les deux photos côte à côte, curseur masqué. */
+.socle-avant-apres__cadre { display: grid; grid-template-columns: 1fr 1fr; gap: .5rem; }
+.socle-avant-apres__photo { position: relative; aspect-ratio: var(--ratio, 4 / 3); overflow: hidden; }
+.socle-avant-apres__photo--avant { grid-row: 1; grid-column: 1; }
+.socle-avant-apres__poignee, .socle-avant-apres__curseur { display: none; }
+
+/* Avec JavaScript : photos superposées, la photo avant est coupée à la position du curseur. */
+.socle-avant-apres.est-actif .socle-avant-apres__cadre { display: block; position: relative; aspect-ratio: var(--ratio, 4 / 3); overflow: hidden; touch-action: pan-y; }
+.socle-avant-apres.est-actif .socle-avant-apres__photo { position: absolute; inset: 0; aspect-ratio: auto; }
+.socle-avant-apres.est-actif .socle-avant-apres__photo--avant { clip-path: inset(0 calc(100% - var(--position)) 0 0); }
+.socle-avant-apres.est-actif .socle-avant-apres__poignee {
+	display: block; position: absolute; top: 0; bottom: 0; left: var(--position); width: 2px; margin-left: -1px;
+	background: var(--wp--preset--color--base, #fff); pointer-events: none;
+}
+.socle-avant-apres.est-actif .socle-avant-apres__poignee::after {
+	content: "◀ ▶"; position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
+	display: flex; align-items: center; justify-content: center; width: 3rem; height: 3rem; border-radius: 50%;
+	background: var(--wp--preset--color--accent, #333); color: var(--wp--preset--color--accent-contrast, #fff);
+	border: 2px solid var(--wp--preset--color--base, #fff); font-size: .7rem; letter-spacing: .1em; white-space: nowrap;
+}
+.socle-avant-apres.est-actif .socle-avant-apres__curseur {
+	display: block; position: absolute; inset: 0; width: 100%; height: 100%; margin: 0;
+	opacity: 0; cursor: ew-resize; -webkit-appearance: none; appearance: none; background: transparent;
+}
+.socle-avant-apres.est-actif .socle-avant-apres__cadre:has(.socle-avant-apres__curseur:focus-visible) .socle-avant-apres__poignee::after {
+	outline: 3px solid var(--wp--preset--color--contrast, #000); outline-offset: 2px;
+}
+.socle-avant-apres figcaption { margin-top: .5rem; font-size: .8rem; line-height: 1.4; opacity: .85; }
