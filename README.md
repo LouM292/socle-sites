@@ -1,7 +1,7 @@
 # Socle des sites vitrines
 
 Socle commun des sites vitrines pour TPE : un thème parent « bloc », une extension maison et des tests automatiques.
-Nom commercial pas encore choisi : « Socle » est un nom de code, il ne changera pas.
+Nom commercial de l'atelier : ATENUMIS. « Socle » reste le nom de code du dépôt.
 
 ## Contenu
 
@@ -21,7 +21,7 @@ Nom commercial pas encore choisi : « Socle » est un nom de code, il ne changer
 
 Puis `studio wp --path "$env:USERPROFILE\Studio\demo-plombier" socle remplir-demo` pour les contenus de la démo, et `npm install` si `@axe-core/playwright` manque.
 
-## Ce qui existe (version 0.4.1)
+## Ce qui existe (version 0.5.0)
 
 - Fiche « Infos entreprise » (Réglages > Infos entreprise), modifiable par un compte Éditeur, affichée partout grâce aux liaisons de blocs (`socle/infos`).
 - Formulaire de devis qualifiant (bloc « Formulaire de devis ») : types de demande et précisions réglables, contrôles côté serveur, messages d'erreur accessibles, anti-spam sans service tiers (champ piège, délai minimal, 5 envois par heure), demandes gardées dans le site (menu « Demandes ») et envoyées par e-mail, suppression automatique après 3 ans. Sortie vers un outil externe prévue mais désactivée (option `socle_devis_webhook`, action `socle_demande_enregistree`).
@@ -35,7 +35,7 @@ Puis `studio wp --path "$env:USERPROFILE\Studio\demo-plombier" socle remplir-dem
 - SEO de base sans extension : description de page tirée de l'extrait, plan du site nettoyé, données structurées (type réglable, `Plumber` pour la démo).
 - Mode démo : bandeau, exclusion des moteurs de recherche, avertissement sur le formulaire.
 - Sécurité : édition de fichiers désactivée, XML-RPC coupé, mises à jour automatiques forcées.
-- Trois identités : « Ciel et encre » (charte de la démo depuis le 19/12 : bleu ciel #AEC2E3, bleu encre, blanc, touches de cuivre, coins arrondis), « Cuivre et encre » (ancienne charte sombre), « Clair et net » (couleurs seulement) et « Minéral » (charte de Feuillance, refaite le 19/12 pour plus de modernité et de clarté : fond pierre claire #F3F1EB, cartes blanches à coins arrondis, texte graphite #141613, vert lichen #C8D96F pour les boutons en pastille et les surlignages, Space Grotesk seule, pied de page et une section sombres). `socle remplir-demo --identite=cuivre-encre` remet l'ancienne. Une identité peut ajouter sa propre feuille de style dans `themes/socle/assets/identites/<identité>.css`.
+- Cinq identités : « Ciel et encre » (charte de la démo depuis le 19/12 : bleu ciel #AEC2E3, bleu encre, blanc, touches de cuivre, coins arrondis), « Cuivre et encre » (ancienne charte sombre), « Clair et net » (couleurs seulement), « Bleu de travail » (charte du site ATENUMIS, voir plus bas) et « Minéral » (charte de Feuillance, refaite le 19/12 pour plus de modernité et de clarté : fond pierre claire #F3F1EB, cartes blanches à coins arrondis, texte graphite #141613, vert lichen #C8D96F pour les boutons en pastille et les surlignages, Space Grotesk seule, pied de page et une section sombres). `socle remplir-demo --identite=cuivre-encre` remet l'ancienne. Une identité peut ajouter sa propre feuille de style dans `themes/socle/assets/identites/<identité>.css`.
 
 ## Démo Cuivrance
 
@@ -49,6 +49,14 @@ Les 11 photos sont des photos libres Pexels (usage commercial autorisé), marqu�
 Deuxième démo, multipage, sur un site Studio séparé nommé `demo-paysagiste` (le créer dans Studio, puis `.\scripts\installer-site-demo.ps1 -Demo feuillance`). La commande de remplissage prend l'option `--demo` : `studio wp --path "$env:USERPROFILE\Studio\demo-paysagiste" socle remplir-demo --demo=feuillance`. Sans l'option, elle garde la démo déjà installée sur le site.
 
 Elle crée : la fiche (Feuillance, entreprise fictive, Brest et 25 km autour), 7 pages (accueil, créer un jardin, entretenir, l'atelier, votre projet, mentions légales, confidentialité), 7 réalisations, le menu, l'identité « Minéral » et la carte `brest-25`. Textes dans `plugins/socle-fonctions/demo/feuillance/pages/`, photos et crédits dans `demo/feuillance/images/` (11 photos libres Pexels). Pour changer une photo : `python scripts/photos-demo.py --demo=feuillance pexels <nom> …`. Tarifs, chiffres, avis et réalisations sont marqués comme fictifs.
+
+## Site de l'atelier ATENUMIS
+
+Le propre site de l'atelier, construit avec le socle comme un site client, sur un site Studio séparé nommé `atenumis` (le créer dans Studio, puis `.\scripts\installer-site-demo.ps1 -Demo atenumis`). Remplissage : `studio wp --path "$env:USERPROFILE\Studio\atenumis" socle remplir-demo --demo=atenumis` ; tests : `.\scripts\tester-demo.ps1 -Demo atenumis`.
+
+C'est une vraie entreprise, pas une démo : pas de bandeau ni d'exclusion des moteurs de recherche, et la fiche « Infos entreprise » saisie dans WordPress est gardée (seuls les champs vides sont remplis). Discrétion : ni téléphone, ni adresse, ni nom de personne affichés. Sans téléphone dans la fiche, les boutons « Appeler » disparaissent partout et celui de l'en-tête devient « Demander un devis ». Le nom et le prénom de l'exploitant (champ ajouté à la fiche, suivi de « EI ») et le SIRET n'apparaissent que dans les mentions légales ; tant qu'ils sont vides, la page affiche « [À COMPLÉTER dans Réglages > Infos entreprise] ».
+
+Elle crée : 9 pages (accueil, sites internet, automatisation, maintenance, intégration et sur-mesure, méthode, demander un devis, mentions légales, confidentialité), 2 réalisations (les démos Cuivrance et Feuillance, chacune avec trois captures d'écran légendées « Capture d'écran » et la mention « Site de démonstration »), le menu et l'identité « Bleu de travail » : fond gris bleuté #EEF1F6, bleu de travail #1E3A8A, jaune chantier #FFD23F, titres en capitales Archivo élargie, texte IBM Plex Sans (polices libres, servies par le site), panneaux bleus, cartes blanches et fond quadrillé « plan ». Textes dans `plugins/socle-fonctions/demo/atenumis/pages/`, captures dans `demo/atenumis/images/`. Le formulaire de devis y est en mode « Prestataire de services » (nouvelle option du bloc : « Votre commune » au lieu de « Commune du chantier », sans la question sur le type de lieu). Restent à compléter avant la mise en ligne : nom de l'exploitant et SIRET dans la fiche, adresse (ou domiciliation), hébergeur et médiateur dans les mentions légales.
 
 ## Alterner modifications dans WordPress et dans le code
 
@@ -90,7 +98,7 @@ La démo embarque déjà le fond `brest` (`plugins/socle-fonctions/demo/cartes/`
 
 ## Tests
 
-Tests Playwright : le plus simple est `.\scripts\tester-demo.ps1 -Demo feuillance` (ou `-Demo cuivrance`), qui lit l'adresse du site Studio, vérifie qu'il répond, puis lance `npm test` dessus. `npm test` seul vise `SOCLE_URL`, sinon `http://localhost:8881` (le site plombier). Avant tout, une vérification unique arrête la série en 20 secondes au plus, avec un message clair, si le site ne répond pas. Elle repère aussi la démo installée et ne lance que ses tests (les autres sont « skipped »). Cuivrance : 68 tests (34 par format, mobile et ordinateur) : pages, titres, accessibilité automatique (axe, niveau AA), liens, descriptions, carte, réalisations, photos créditées, avant / après (souris, clavier, sans JavaScript), chiffres et marques signalés, barre mobile, formulaire (erreurs, anti-spam, envoi). Feuillance : 53 tests (pages, accessibilité AA, liens, menu, polices locales, photos créditées, mentions fictives, carte à 25 km, grand appel, formulaire). Chaque passage enregistre 2 demandes « Test automatique » dans le site (à supprimer de temps en temps dans « Demandes »).
+Tests Playwright : le plus simple est `.\scripts\tester-demo.ps1 -Demo feuillance` (ou `-Demo cuivrance`), qui lit l'adresse du site Studio, vérifie qu'il répond, puis lance `npm test` dessus. `npm test` seul vise `SOCLE_URL`, sinon `http://localhost:8881` (le site plombier). Avant tout, une vérification unique arrête la série en 20 secondes au plus, avec un message clair, si le site ne répond pas. Elle repère aussi la démo installée et ne lance que ses tests (les autres sont « skipped »). Cuivrance : 68 tests (34 par format, mobile et ordinateur) : pages, titres, accessibilité automatique (axe, niveau AA), liens, descriptions, carte, réalisations, photos créditées, avant / après (souris, clavier, sans JavaScript), chiffres et marques signalés, barre mobile, formulaire (erreurs, anti-spam, envoi). Feuillance : 53 tests (pages, accessibilité AA, liens, menu, polices locales, photos créditées, mentions fictives, carte à 25 km, grand appel, formulaire). ATENUMIS : 51 tests (pages, accessibilité AA, liens, menu, polices locales sans requête externe, aucun téléphone, pas de mode démo, mentions légales, captures légendées, formulaire en mode services). Chaque passage enregistre 2 demandes « Test automatique » dans le site (à supprimer de temps en temps dans « Demandes »).
 
 ## Ce qui reste à faire
 

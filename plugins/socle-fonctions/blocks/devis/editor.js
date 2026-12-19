@@ -6,7 +6,7 @@
 	const el = wp.element.createElement;
 	const __ = wp.i18n.__;
 	const { InspectorControls, useBlockProps } = wp.blockEditor;
-	const { PanelBody, TextareaControl, TextControl, Disabled } = wp.components;
+	const { PanelBody, TextareaControl, TextControl, ToggleControl, Disabled } = wp.components;
 	const ServerSideRender = wp.serverSideRender;
 
 	wp.blocks.registerBlockType( 'socle/devis', {
@@ -42,6 +42,12 @@
 							label: __( 'Message après envoi', 'socle-fonctions' ),
 							value: attributes.messageMerci,
 							onChange: ( messageMerci ) => setAttributes( { messageMerci } ),
+						} ),
+						el( ToggleControl, {
+							label: __( 'Prestataire de services', 'socle-fonctions' ),
+							help: __( 'Pas de chantier : « Votre commune » au lieu de « Commune du chantier », sans la question sur le type de lieu.', 'socle-fonctions' ),
+							checked: !! attributes.services,
+							onChange: ( services ) => setAttributes( { services } ),
 						} )
 					)
 				),
