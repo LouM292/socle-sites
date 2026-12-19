@@ -11,7 +11,8 @@
 	"attributes": {
 		"communes": { "type": "string", "default": "" },
 		"rayon": { "type": "number", "default": 20 },
-		"afficherListe": { "type": "boolean", "default": true }
+		"afficherListe": { "type": "boolean", "default": true },
+		"fond": { "type": "string", "default": "" }
 	},
 	"supports": {
 		"html": false,

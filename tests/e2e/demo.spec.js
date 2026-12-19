@@ -74,7 +74,21 @@ test.describe( 'Contenus fictifs signalés', () => {
 		await expect( cartes ).toHaveCount( 6 );
 		await cartes.first().locator( 'h2 a' ).click();
 		await expect( page.locator( 'main' ) ).toContainText( 'Réalisation fictive' );
-		await expect( page.locator( 'main img' ).first() ).toHaveAttribute( 'alt', /^Illustration/ );
+		await expect( page.locator( 'main img' ).first() ).toHaveAttribute( 'alt', /^Photo d’illustration/ );
+		await expect( page.locator( 'main figcaption' ).first() ).toContainText( /Photo d’illustration : .+ \/ (Pexels|Unsplash)/ );
+	} );
+
+	test( 'photos d’illustration créditées : accroche, entreprise, mentions légales', async ( { page } ) => {
+		await page.goto( '/' );
+		const accroche = page.locator( '.socle-illustration img' );
+		await expect( accroche ).toHaveAttribute( 'alt', /^Photo d’illustration/ );
+		await expect( accroche ).toHaveAttribute( 'src', /\.webp$/ );
+		await expect( page.locator( '.socle-illustration figcaption' ) ).toContainText( /Pexels|Unsplash/ );
+		await page.goto( '/l-entreprise/' );
+		await expect( page.locator( 'main figure img' ).first() ).toHaveAttribute( 'alt', /^Photo d’illustration/ );
+		await page.goto( '/mentions-legales/' );
+		await expect( page.getByRole( 'heading', { name: 'Crédits photo' } ) ).toBeVisible();
+		expect( await page.locator( 'main a[href*="/photo"]' ).count() ).toBeGreaterThanOrEqual( 8 );
 	} );
 } );
 
@@ -89,6 +103,18 @@ test.describe( 'Carte de zone', () => {
 		await expect( page.locator( '.socle-zone__liste li' ) ).toHaveCount( 15 );
 		await expect( page.locator( '.socle-zone__liste' ) ).toContainText( 'Guipavas' );
 		expect( externes.filter( ( u ) => ! u.includes( 'localhost' ) && ! u.includes( '127.0.0.1' ) ) ).toEqual( [] );
+	} );
+
+	test( 'fond de carte réel : contours des communes, communes desservies en couleur, source citée', async ( { page } ) => {
+		await page.goto( '/zone-d-intervention/' );
+		const carte = page.locator( '.socle-zone svg[role="img"]' );
+		expect( await carte.locator( '.socle-zone__commune' ).count() ).toBeGreaterThan( 50 );
+		await expect( carte.locator( '.socle-zone__commune--desservie[data-nom="Guipavas"]' ) ).toHaveCount( 1 );
+		await expect( carte.locator( '.socle-zone__commune--desservie[data-nom="Brest"]' ) ).toHaveCount( 1 );
+		const boite = await carte.locator( '.socle-zone__commune[data-nom="Brest"]' ).boundingBox();
+		expect( boite && boite.width ).toBeGreaterThan( 20 );
+		await expect( carte.locator( 'script, foreignObject' ) ).toHaveCount( 0 );
+		await expect( page.locator( '.socle-zone__source' ) ).toContainText( 'IGN' );
 	} );
 } );
 

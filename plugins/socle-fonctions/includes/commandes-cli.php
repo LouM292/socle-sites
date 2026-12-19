@@ -94,12 +94,13 @@ function socle_appliquer_identite( $identite ) {
 /**
  * Importe une image de démonstration (dossier demo/images) une seule fois.
  *
- * @param string $nom Nom du fichier sans extension.
- * @param string $alt Texte alternatif.
+ * @param string $nom     Nom du fichier sans extension.
+ * @param string $alt     Texte alternatif.
+ * @param string $legende Légende (crédit de la photo).
  * @return int Identifiant du fichier dans la médiathèque, 0 en cas d'échec.
  */
-function socle_demo_image( $nom, $alt ) {
-	$existant = get_posts(
+function socle_demo_image( $nom, $alt, $legende = '' ) {
+	$existant  = get_posts(
 		array(
 			'post_type'      => 'attachment',
 			'post_status'    => 'inherit',
@@ -110,15 +111,28 @@ function socle_demo_image( $nom, $alt ) {
 			'meta_value'     => $nom, // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_value
 		)
 	);
+	$source    = SOCLE_FONCTIONS_DIR . "/demo/images/$nom.webp";
+	$empreinte = is_readable( $source ) ? md5_file( $source ) : '';
 	if ( $existant ) {
-		return (int) $existant[0];
+		// Même fichier qu'à l'import précédent : on garde l'image, on met à jour ses textes.
+		if ( get_post_meta( $existant[0], '_socle_demo_empreinte', true ) === $empreinte ) {
+			update_post_meta( $existant[0], '_wp_attachment_image_alt', $alt );
+			wp_update_post(
+				array(
+					'ID'           => $existant[0],
+					'post_excerpt' => $legende,
+				)
+			);
+			return (int) $existant[0];
+		}
+		// La photo a changé : on remplace l'ancienne.
+		wp_delete_attachment( $existant[0], true );
 	}
 	require_once ABSPATH . 'wp-admin/includes/image.php';
 	require_once ABSPATH . 'wp-admin/includes/file.php';
 	require_once ABSPATH . 'wp-admin/includes/media.php';
 
-	$source = SOCLE_FONCTIONS_DIR . "/demo/images/$nom.webp";
-	$tmp    = wp_tempnam( "$nom.webp" );
+	$tmp = wp_tempnam( "$nom.webp" );
 	if ( ! is_readable( $source ) || ! copy( $source, $tmp ) ) {
 		return 0;
 	}
@@ -136,7 +150,54 @@ function socle_demo_image( $nom, $alt ) {
 	}
 	update_post_meta( $id, '_wp_attachment_image_alt', $alt );
 	update_post_meta( $id, '_socle_demo_image', $nom );
+	update_post_meta( $id, '_socle_demo_empreinte', $empreinte );
+	wp_update_post(
+		array(
+			'ID'           => $id,
+			'post_excerpt' => $legende,
+		)
+	);
 	return (int) $id;
+}
+
+/**
+ * Crédits des photos de démonstration (demo/images/credits.json).
+ *
+ * @return array<string, array> Par nom de fichier : description, auteur, lien_auteur, lien_photo, source.
+ */
+function socle_demo_credits() {
+	$json = file_get_contents( SOCLE_FONCTIONS_DIR . '/demo/images/credits.json' ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents -- fichier local.
+	$data = json_decode( (string) $json, true );
+	return is_array( $data ) ? $data : array();
+}
+
+/**
+ * Légende courte d'une photo : mention d'illustration et crédit de l'auteur.
+ *
+ * @param array $credit Crédit de la photo.
+ * @return string HTML.
+ */
+function socle_demo_legende( $credit ) {
+	return sprintf(
+		/* translators: 1: nom de l'auteur, 2: nom de la banque d'images. */
+		esc_html__( 'Photo d’illustration : %1$s / %2$s', 'socle-fonctions' ),
+		'<a href="' . esc_url( $credit['lien_photo'] ?? '' ) . '">' . esc_html( $credit['auteur'] ?? '' ) . '</a>',
+		esc_html( $credit['source'] ?? 'Pexels' )
+	);
+}
+
+/**
+ * Liste des crédits photo, pour les mentions légales.
+ *
+ * @param array $credits Crédits des photos.
+ * @return string Bloc liste.
+ */
+function socle_demo_liste_credits( $credits ) {
+	$items = '';
+	foreach ( $credits as $credit ) {
+		$items .= '<!-- wp:list-item -->' . "\n" . '<li>' . esc_html( ucfirst( $credit['description'] ) ) . ' : <a href="' . esc_url( $credit['lien_photo'] ) . '">' . esc_html( $credit['auteur'] ) . '</a> sur ' . esc_html( $credit['source'] ?? 'Pexels' ) . '</li>' . "\n" . '<!-- /wp:list-item -->' . "\n";
+	}
+	return '<!-- wp:list -->' . "\n" . '<ul class="wp-block-list">' . "\n" . $items . '</ul>' . "\n" . '<!-- /wp:list -->';
 }
 
 /**
@@ -168,31 +229,48 @@ function socle_demo_page( $page ) {
 }
 
 /**
+ * Copie les fonds de carte de démonstration (demo/cartes) dans le dossier des fonds du site.
+ *
+ * @return void
+ */
+function socle_demo_installer_cartes() {
+	$dossier = socle_zone_dossier_fonds();
+	wp_mkdir_p( $dossier );
+	foreach ( (array) glob( SOCLE_FONCTIONS_DIR . '/demo/cartes/*.svg' ) as $fichier ) {
+		copy( $fichier, $dossier . '/' . basename( $fichier ) );
+	}
+}
+
+/**
  * Pages, réalisations, images et menu de la démo Cuivrance.
  */
 function socle_demo_contenus() {
 	kses_remove_filters();
 
-	$images = array(
-		'pac'       => 'Illustration : schéma d’une pompe à chaleur air-eau',
-		'douche'    => 'Illustration : plan d’une salle de bains avec douche à l’italienne',
-		'fuite'     => 'Illustration : détail d’un raccord sur canalisation en cuivre',
-		'ballon'    => 'Illustration : schéma d’un chauffe-eau',
-		'chauffage' => 'Illustration : schéma d’un circuit de chauffage',
-		'plancher'  => 'Illustration : plan de pose d’un plancher chauffant',
-	);
-	$ids    = array();
-	foreach ( $images as $nom => $alt ) {
-		$ids[ $nom ] = socle_demo_image( $nom, $alt );
+	$credits = socle_demo_credits();
+	$images  = array();
+	$ids     = array();
+	foreach ( $credits as $nom => $credit ) {
+		$images[ $nom ] = 'Photo d’illustration : ' . $credit['description'];
+		$ids[ $nom ]    = socle_demo_image( $nom, $images[ $nom ], socle_demo_legende( $credit ) );
 	}
 
-	$remplacer = static function ( $html ) use ( $ids ) {
+	$remplacer = static function ( $html ) use ( $ids, $images, $credits ) {
 		$html = str_replace( '{{theme}}', get_template_directory_uri(), $html );
+		$html = str_replace( '{{credits}}', socle_demo_liste_credits( $credits ), $html );
 		return preg_replace_callback(
-			'/\{\{(image|id):([a-z]+)\}\}/',
-			static function ( $m ) use ( $ids ) {
+			'/\{\{(image|id|alt|legende):([a-z]+)\}\}/',
+			static function ( $m ) use ( $ids, $images, $credits ) {
 				$id = $ids[ $m[2] ] ?? 0;
-				return 'id' === $m[1] ? (string) $id : (string) wp_get_attachment_image_url( $id, 'large' );
+				switch ( $m[1] ) {
+					case 'id':
+						return (string) $id;
+					case 'alt':
+						return esc_attr( $images[ $m[2] ] ?? '' );
+					case 'legende':
+						return isset( $credits[ $m[2] ] ) ? socle_demo_legende( $credits[ $m[2] ] ) : '';
+				}
+				return (string) wp_get_attachment_image_url( $id, 'large' );
 			},
 			$html
 		);
@@ -254,8 +332,8 @@ function socle_demo_contenus() {
 		$id_image                                = $ids[ $image ] ?? 0;
 		$url                                     = (string) wp_get_attachment_image_url( $id_image, 'large' );
 		$alt                                     = esc_attr( $images[ $image ] );
-		$contenu                                 = "<!-- wp:paragraph {\"placeholder\":\"Commune, type de travaux, durée du chantier…\"} -->\n<p>" . esc_html( $texte ) . " <em>Réalisation fictive, illustration non contractuelle.</em></p>\n<!-- /wp:paragraph -->\n\n"
-			. "<!-- wp:gallery {\"linkTo\":\"none\"} -->\n<figure class=\"wp-block-gallery has-nested-images columns-default is-cropped\"><!-- wp:image {\"id\":$id_image,\"sizeSlug\":\"large\",\"linkDestination\":\"none\"} -->\n<figure class=\"wp-block-image size-large\"><img src=\"" . esc_url( $url ) . "\" alt=\"$alt\" class=\"wp-image-$id_image\"/></figure>\n<!-- /wp:image --></figure>\n<!-- /wp:gallery -->";
+		$contenu                                 = "<!-- wp:paragraph {\"placeholder\":\"Commune, type de travaux, durée du chantier…\"} -->\n<p>" . esc_html( $texte ) . " <em>Réalisation fictive, photo d’illustration non contractuelle.</em></p>\n<!-- /wp:paragraph -->\n\n"
+			. "<!-- wp:gallery {\"linkTo\":\"none\"} -->\n<figure class=\"wp-block-gallery has-nested-images columns-default is-cropped\"><!-- wp:image {\"id\":$id_image,\"sizeSlug\":\"large\",\"linkDestination\":\"none\"} -->\n<figure class=\"wp-block-image size-large\"><img src=\"" . esc_url( $url ) . "\" alt=\"$alt\" class=\"wp-image-$id_image\"/><figcaption class=\"wp-element-caption\">" . socle_demo_legende( $credits[ $image ] ) . "</figcaption></figure>\n<!-- /wp:image --></figure>\n<!-- /wp:gallery -->";
 		$existante                               = get_page_by_path( sanitize_title( $titre ), OBJECT, 'realisation' );
 		$donnees                                 = array(
 			'post_type'    => 'realisation',
@@ -343,6 +421,173 @@ function socle_demo_contenus() {
 	return count( $p );
 }
 
+/**
+ * Simplifie une ligne (algorithme de Douglas-Peucker).
+ *
+ * @param array $points    Points [x, y].
+ * @param float $tolerance Écart toléré en pixels.
+ * @return array
+ */
+function socle_carte_simplifier( $points, $tolerance ) {
+	$n = count( $points );
+	if ( $n < 3 ) {
+		return $points;
+	}
+	list( $ax, $ay ) = $points[0];
+	list( $bx, $by ) = $points[ $n - 1 ];
+	$longueur        = hypot( $bx - $ax, $by - $ay );
+	$max             = 0;
+	$indice          = 0;
+	for ( $i = 1; $i < $n - 1; $i++ ) {
+		list( $px, $py ) = $points[ $i ];
+		$d               = $longueur > 0 ? abs( ( $bx - $ax ) * ( $ay - $py ) - ( $ax - $px ) * ( $by - $ay ) ) / $longueur : hypot( $px - $ax, $py - $ay );
+		if ( $d > $max ) {
+			$max    = $d;
+			$indice = $i;
+		}
+	}
+	if ( $max <= $tolerance ) {
+		return array( $points[0], $points[ $n - 1 ] );
+	}
+	$gauche = socle_carte_simplifier( array_slice( $points, 0, $indice + 1 ), $tolerance );
+	$droite = socle_carte_simplifier( array_slice( $points, $indice ), $tolerance );
+	return array_merge( array_slice( $gauche, 0, -1 ), $droite );
+}
+
+/**
+ * Découpe un polygone au rectangle du dessin (algorithme de Sutherland-Hodgman).
+ *
+ * @param array $points Points [x, y] d'un anneau fermé.
+ * @param array $cadre  [xmin, ymin, xmax, ymax].
+ * @return array
+ */
+function socle_carte_decouper( $points, $cadre ) {
+	$bords = array(
+		static fn( $p ) => $p[0] >= $cadre[0],
+		static fn( $p ) => $p[1] >= $cadre[1],
+		static fn( $p ) => $p[0] <= $cadre[2],
+		static fn( $p ) => $p[1] <= $cadre[3],
+	);
+	$coupe = array(
+		static fn( $a, $b ) => array( $cadre[0], $a[1] + ( $b[1] - $a[1] ) * ( $cadre[0] - $a[0] ) / ( $b[0] - $a[0] ) ),
+		static fn( $a, $b ) => array( $a[0] + ( $b[0] - $a[0] ) * ( $cadre[1] - $a[1] ) / ( $b[1] - $a[1] ), $cadre[1] ),
+		static fn( $a, $b ) => array( $cadre[2], $a[1] + ( $b[1] - $a[1] ) * ( $cadre[2] - $a[0] ) / ( $b[0] - $a[0] ) ),
+		static fn( $a, $b ) => array( $a[0] + ( $b[0] - $a[0] ) * ( $cadre[3] - $a[1] ) / ( $b[1] - $a[1] ), $cadre[3] ),
+	);
+	foreach ( $bords as $k => $dedans ) {
+		$entree = $points;
+		$points = array();
+		$n      = count( $entree );
+		for ( $i = 0; $i < $n; $i++ ) {
+			$a = $entree[ ( $i + $n - 1 ) % $n ];
+			$b = $entree[ $i ];
+			if ( $dedans( $b ) ) {
+				if ( ! $dedans( $a ) ) {
+					$points[] = $coupe[ $k ]( $a, $b );
+				}
+				$points[] = $b;
+			} elseif ( $dedans( $a ) ) {
+				$points[] = $coupe[ $k ]( $a, $b );
+			}
+		}
+		if ( ! $points ) {
+			return array();
+		}
+	}
+	return $points;
+}
+
+WP_CLI::add_command(
+	'socle carte',
+	/**
+	 * Dessine le fond d'une carte de zone (terre, mer, limites des communes) à partir
+	 * des contours officiels des communes au format GeoJSON (IGN Admin Express, licence ouverte ;
+	 * par exemple github.com/gregoiredavid/france-geojson, fichier communes-XX-….geojson).
+	 * Le fichier produit est rangé dans wp-content/uploads/socle-cartes/<nom>.svg ;
+	 * choisissez-le ensuite dans les réglages du bloc « Carte de zone ».
+	 *
+	 * ## OPTIONS
+	 *
+	 * <geojson>
+	 * : Fichier GeoJSON des communes.
+	 *
+	 * --nom=<nom>
+	 * : Nom du fond de carte (ex. brest).
+	 *
+	 * --centre=<coordonnees>
+	 * : Coordonnées « latitude;longitude » de la commune principale (la première de la liste du bloc).
+	 *
+	 * [--rayon=<km>]
+	 * : Rayon d'intervention, identique à celui du bloc.
+	 * ---
+	 * default: 20
+	 * ---
+	 *
+	 * [--libelles=<liste>]
+	 * : Noms de lieux à écrire sur la carte : « Nom;lat;lon » séparés par « | » (ex. Rade de Brest;48.33;-4.42).
+	 *
+	 * @param array $args       Fichier GeoJSON.
+	 * @param array $assoc_args Options.
+	 */
+	static function ( $args, $assoc_args ) {
+		$donnees = json_decode( (string) file_get_contents( $args[0] ), true ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents -- fichier local.
+		if ( empty( $donnees['features'] ) ) {
+			WP_CLI::error( 'GeoJSON illisible ou vide.' );
+		}
+		list( $clat, $clon ) = array_map( 'floatval', explode( ';', $assoc_args['centre'] ) );
+		$rayon               = (float) ( $assoc_args['rayon'] ?? 20 );
+		$marge               = 4;
+		$cadre               = array( -$marge, -$marge, SOCLE_ZONE_LARGEUR + $marge, SOCLE_ZONE_HAUTEUR + $marge );
+		$chemins             = array();
+
+		foreach ( $donnees['features'] as $commune ) {
+			$geometrie = $commune['geometry'] ?? array();
+			$polygones = 'MultiPolygon' === ( $geometrie['type'] ?? '' ) ? $geometrie['coordinates'] : array( $geometrie['coordinates'] ?? array() );
+			$d         = '';
+			foreach ( $polygones as $polygone ) {
+				foreach ( $polygone as $anneau ) {
+					$points = array();
+					foreach ( $anneau as $coord ) {
+						list( $x, $y ) = socle_zone_projeter( $coord[1], $coord[0], $clat, $clon, $rayon );
+						$points[]      = array( $x, $y );
+					}
+					$points = socle_carte_decouper( socle_carte_simplifier( $points, 0.7 ), $cadre );
+					if ( count( $points ) < 3 ) {
+						continue;
+					}
+					$d .= 'M' . implode( 'L', array_map( static fn( $p ) => round( $p[0], 1 ) . ' ' . round( $p[1], 1 ), $points ) ) . 'Z';
+				}
+			}
+			if ( '' !== $d ) {
+				$chemins[] = sprintf( '<path class="socle-zone__commune" data-nom="%s" d="%s"></path>', esc_attr( $commune['properties']['nom'] ?? '' ), $d );
+			}
+		}
+
+		$textes = '';
+		foreach ( array_filter( explode( '|', (string) ( $assoc_args['libelles'] ?? '' ) ) ) as $libelle ) {
+			$parties = array_map( 'trim', explode( ';', $libelle ) );
+			if ( 3 === count( $parties ) ) {
+				list( $x, $y ) = socle_zone_projeter( (float) $parties[1], (float) $parties[2], $clat, $clon, $rayon );
+				$textes       .= sprintf( '<text class="socle-zone__lieu" x="%s" y="%s" text-anchor="middle">%s</text>', round( $x, 1 ), round( $y, 1 ), esc_html( $parties[0] ) );
+			}
+		}
+
+		$svg = sprintf(
+			"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 %d %d\">\n<!-- Contours : IGN Admin Express (licence ouverte Etalab). Généré par wp socle carte. -->\n<g class=\"socle-zone__terre\">%s</g>\n<g class=\"socle-zone__lieux\">%s</g>\n</svg>\n",
+			SOCLE_ZONE_LARGEUR,
+			SOCLE_ZONE_HAUTEUR,
+			implode( "\n", $chemins ),
+			$textes
+		);
+
+		wp_mkdir_p( socle_zone_dossier_fonds() );
+		$nom     = sanitize_file_name( $assoc_args['nom'] );
+		$fichier = socle_zone_dossier_fonds() . "/$nom.svg";
+		file_put_contents( $fichier, $svg ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_file_put_contents -- commande d'atelier.
+		WP_CLI::success( sprintf( 'Fond « %s » : %d communes, %d Ko (%s).', $nom, count( $chemins ), (int) ceil( strlen( $svg ) / 1024 ), $fichier ) );
+	}
+);
+
 WP_CLI::add_command(
 	'socle remplir-demo',
 	/**
@@ -394,6 +639,7 @@ WP_CLI::add_command(
 
 		$pages = 0;
 		if ( empty( $assoc_args['sans-contenus'] ) ) {
+			socle_demo_installer_cartes();
 			$pages = socle_demo_contenus();
 		}
 

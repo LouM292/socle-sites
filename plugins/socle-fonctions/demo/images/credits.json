@@ -1,0 +1,50 @@
+{
+	"accroche": {
+		"description": "raccord de tuyau en cuivre serré dans un étau",
+		"auteur": "Yudi Ding",
+		"lien_photo": "https://www.pexels.com/photo/close-up-of-plumber-working-with-copper-pipe-39885416/",
+		"source": "Pexels"
+	},
+	"pac": {
+		"description": "unité extérieure de pompe à chaleur contre le mur d’une maison",
+		"auteur": "Erik Mclean",
+		"lien_photo": "https://www.pexels.com/photo/energy-efficient-outdoor-hvac-installation-41253546/",
+		"source": "Pexels"
+	},
+	"douche": {
+		"description": "salle de bains avec douche à l’italienne",
+		"auteur": "Alexander F Ungerer",
+		"lien_photo": "https://www.pexels.com/photo/modern-minimalist-bathroom-with-walk-in-shower-31238728/",
+		"source": "Pexels"
+	},
+	"fuite": {
+		"description": "mains gantées qui serrent un raccord de canalisation",
+		"auteur": "Sergei Starostin",
+		"lien_photo": "https://www.pexels.com/photo/professional-plumber-installing-a-radiator-pipe-29226620/",
+		"source": "Pexels"
+	},
+	"ballon": {
+		"description": "chauffe-eau installé dans un placard",
+		"auteur": "Alexey Vecherin",
+		"lien_photo": "https://www.pexels.com/photo/gray-water-heater-in-the-bathroom-9551366/",
+		"source": "Pexels"
+	},
+	"chauffage": {
+		"description": "main qui règle la vanne thermostatique d’un radiateur",
+		"auteur": "BOOM Photography",
+		"lien_photo": "https://www.pexels.com/photo/hand-of-a-person-turning-the-radiator-valve-12644994/",
+		"source": "Pexels"
+	},
+	"plancher": {
+		"description": "collecteur de plancher chauffant",
+		"auteur": "Pavel Danilyuk",
+		"lien_photo": "https://www.pexels.com/photo/steel-underground-heating-manifolds-7937299/",
+		"source": "Pexels"
+	},
+	"equipe": {
+		"description": "camionnette utilitaire blanche chargée de matériel",
+		"auteur": "Pavel Danilyuk",
+		"lien_photo": "https://www.pexels.com/photo/man-opening-a-door-of-a-delivery-van-6407433/",
+		"source": "Pexels"
+	}
+}
