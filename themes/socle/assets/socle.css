@@ -142,3 +142,71 @@
 @media (max-width: 599px) {
 	.socle-accroche .socle-illustration { display: none; }
 }
+
+/* Titre souligné d'un court filet d'accent (style « Titre avec filet »). */
+.wp-block-heading.is-style-filet::after {
+	content: ""; display: block; width: 3rem; height: 3px; margin-top: .75rem;
+	background: var(--wp--custom--etiquette, var(--wp--preset--color--accent));
+}
+.wp-block-heading.is-style-filet.has-text-align-center::after { margin-inline: auto; }
+
+/* Pictogrammes : une classe socle-icone-<nom> sur un groupe ou un paragraphe
+   (maison, equipe, zone, garantie, horloge, cle). Le dessin prend la couleur d'accent. */
+:where([class*="socle-icone-"])::before {
+	content: ""; display: block; flex: none; width: 2.5rem; height: 2.5rem; margin-bottom: .75rem;
+	background: var(--wp--custom--etiquette, var(--wp--preset--color--accent));
+	-webkit-mask: var(--socle-icone) center / contain no-repeat; mask: var(--socle-icone) center / contain no-repeat;
+}
+.socle-icone-maison { --socle-icone: url(icones/maison.svg); }
+.socle-icone-equipe { --socle-icone: url(icones/equipe.svg); }
+.socle-icone-zone { --socle-icone: url(icones/zone.svg); }
+.socle-icone-garantie { --socle-icone: url(icones/garantie.svg); }
+.socle-icone-horloge { --socle-icone: url(icones/horloge.svg); }
+.socle-icone-cle { --socle-icone: url(icones/cle.svg); }
+
+/* Chiffres clés : cartes avec pictogramme, chiffre et libellé. */
+.socle-chiffres > .wp-block-column {
+	border: 1px solid var(--wp--custom--filet); padding: var(--wp--preset--spacing--40);
+}
+.socle-chiffres .socle-chiffre__valeur { margin: 0; font-family: var(--wp--preset--font-family--titres); font-size: 1.5rem; font-weight: 700; line-height: 1.2; }
+.socle-chiffres .socle-chiffre__libelle { margin: .35rem 0 0; color: var(--wp--preset--color--muted); }
+
+/* Photo avec badges posés dessus (chiffres ou atouts). Sur mobile, les badges passent sous la photo. */
+.socle-photo-badges { position: relative; }
+.socle-photo-badges .wp-block-image { margin: 0; }
+.socle-photo-badges .wp-block-image img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+.socle-photo-badges .socle-badge-flottant {
+	display: grid; grid-template-columns: auto 1fr; column-gap: .75rem; align-items: center;
+	margin: .75rem 0 0; padding: .7rem 1rem; line-height: 1.3; font-size: .9rem; color: var(--wp--preset--color--muted);
+	background: var(--wp--preset--color--base); border: 1px solid var(--wp--preset--color--accent);
+	box-shadow: 0 .75rem 1.5rem rgb(0 0 0 / .25);
+}
+.socle-photo-badges .socle-badge-flottant::before { grid-row: span 2; width: 1.75rem; height: 1.75rem; margin: 0; }
+.socle-photo-badges .socle-badge-flottant strong { display: block; color: var(--wp--preset--color--contrast); font-family: var(--wp--preset--font-family--titres); font-size: 1.05rem; }
+@media (min-width: 782px) {
+	.socle-photo-badges { margin-inline: 1.5rem; }
+	.socle-photo-badges .socle-badge-flottant { position: absolute; margin: 0; max-width: 15rem; font-size: .85rem; padding: .55rem .85rem; }
+	.socle-photo-badges .socle-badge-flottant:nth-of-type(1) { top: 8%; left: -1.5rem; }
+	.socle-photo-badges .socle-badge-flottant:nth-of-type(2) { top: 42%; right: -1.5rem; }
+	.socle-photo-badges .socle-badge-flottant:nth-of-type(3) { bottom: 6%; left: 8%; }
+}
+
+/* Liste en pastilles (domaines d'un chantier, mots-clés). */
+.is-style-pastilles { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: .5rem; }
+.is-style-pastilles li {
+	margin: 0; padding: .35rem .8rem; border: 1px solid var(--wp--preset--color--accent);
+	font-family: var(--wp--preset--font-family--technique); font-size: .8rem; letter-spacing: .06em;
+}
+
+/* Chantier à la une : avant / après à gauche, description à droite. */
+.socle-chantier-une { background: var(--wp--preset--color--base); border: 1px solid var(--wp--custom--filet); }
+.socle-chantier-une > .wp-block-column:last-child { padding: var(--wp--preset--spacing--40); }
+.socle-chantier-une .socle-avant-apres figcaption { padding: 0 var(--wp--preset--spacing--30) var(--wp--preset--spacing--30); }
+@media (min-width: 782px) {
+	.socle-chantier-une > .wp-block-column:last-child { padding-left: 0; }
+	.socle-chantier-une .socle-avant-apres figcaption { padding: 0; }
+}
+
+/* Marques posées : liste en texte, sans logo. */
+.socle-marques p { max-width: 44rem; margin-inline: auto; }
+.socle-marques .socle-marques__note { font-size: .875rem; color: var(--wp--custom--claire--discret, var(--wp--preset--color--muted)); }
