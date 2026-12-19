@@ -9,7 +9,7 @@
 # Utilisation (PowerShell, depuis le dossier du depot) :
 #   .\scripts\synchroniser-demo.ps1
 #   .\scripts\synchroniser-demo.ps1 -Message "Accueil : nouveau titre"
-#   .\scripts\synchroniser-demo.ps1 -Site "$env:USERPROFILE\Studio\demo-plombier"
+#   .\scripts\synchroniser-demo.ps1 -Site "$env:USERPROFILE\Studio\demo-paysagiste"   # demo Feuillance
 #
 # En cas de conflit (vous et Claude avez modifie la meme ligne), rien n'est perdu :
 # vos modifications partent sur une branche "lou/modifs-..." et le script vous dit quoi demander a Claude.

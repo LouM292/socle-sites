@@ -241,7 +241,7 @@ WP_CLI::add_command(
 
 		$images = socle_export_images( $inconnus );
 		if ( $images ) {
-			WP_CLI::warning( "$images image(s) ajoutée(s) dans WordPress copiée(s) dans " . substr( socle_demo_dossier(), strlen( SOCLE_FONCTIONS_DIR ) + 1 ) . "/images/a-integrer : demandez à Claude de les intégrer à la démo (format, crédits)." );
+			WP_CLI::warning( "$images image(s) ajoutée(s) dans WordPress copiée(s) dans " . substr( socle_demo_dossier(), strlen( SOCLE_FONCTIONS_DIR ) + 1 ) . '/images/a-integrer : demandez à Claude de les intégrer à la démo (format, crédits).' );
 		}
 
 		foreach ( array( 'realisation', 'wp_navigation' ) as $type ) {
