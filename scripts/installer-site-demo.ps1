@@ -49,6 +49,8 @@ foreach ($l in $Liens) {
     }
 }
 
+# Site en francais (Studio cree les sites en anglais) : les tests verifient lang="fr".
+studio wp --path $Site language core install fr_FR --activate
 studio wp --path $Site theme activate socle
 studio wp --path $Site plugin activate socle-fonctions
 studio wp --path $Site socle remplir-demo --demo=$Demo
