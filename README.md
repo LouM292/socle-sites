@@ -38,10 +38,29 @@ Puis `studio wp --path "$env:USERPROFILE\Studio\demo-plombier" socle remplir-dem
 
 ## Démo Cuivrance
 
-`studio wp --path "$env:USERPROFILE\Studio\demo-plombier" socle remplir-demo` crée ou réécrit : la fiche, les 8 pages (accueil, prestations, pompe à chaleur, l'entreprise, zone, devis, mentions légales, confidentialité), 7 réalisations illustrées (dont une avec avant / après), le menu et la page d'accueil. Option `--sans-contenus` pour ne toucher qu'à la fiche et à l'identité.
+`studio wp --path "$env:USERPROFILE\Studio\demo-plombier" socle remplir-demo` crée ou réécrit : la fiche, les 8 pages (accueil, prestations, pompe à chaleur, l'entreprise, zone, devis, mentions légales, confidentialité), 7 réalisations illustrées (dont une avec avant / après), le menu et la page d'accueil. Option `--sans-contenus` pour ne toucher qu'à la fiche et à l'identité. Ce qui a été modifié dans WordPress depuis le dernier remplissage est gardé (avertissement dans le terminal) ; `--ecraser` force la réécriture.
 Les textes viennent de `plugins/socle-fonctions/demo/pages/*.html`, les photos de `plugins/socle-fonctions/demo/images/` (dossier à retirer des copies livrées aux clients).
 
 Les 10 photos sont des photos libres Pexels (usage commercial autorisé), marquées « Photo d'illustration » avec le nom de l'auteur ; la liste des crédits est dans `demo/images/credits.json` et s'affiche dans les mentions légales. Pour changer une photo : `python scripts/photos-demo.py pexels <nom> <numéro Pexels> "description" "Auteur" <adresse de la page>` (recadre, allège en WebP et met à jour les crédits), puis relancer `socle remplir-demo`, qui remplace l'image dans la médiathèque.
+
+## Alterner modifications dans WordPress et dans le code
+
+Vous pouvez modifier la démo directement dans WordPress (pages, couleurs et polices dans Apparence > Éditeur > Styles, en-tête, pied de page), puis Claude reprend dans le code, et ainsi de suite. Une seule commande, depuis le dossier du dépôt, sur la branche `main` :
+
+```powershell
+.\scripts\synchroniser-demo.ps1 -Message "Accueil : nouveau titre"
+```
+
+Elle enchaîne quatre étapes :
+
+1. `socle exporter-demo` réécrit dans le dépôt ce qui a changé dans WordPress : `demo/pages/*.html`, `styles/<identité>.json`, `parts/*.html` et `templates/*.html` (la copie de l'en-tête ou du modèle gardée par WordPress est ensuite effacée, le fichier du thème ayant le même contenu). Les photos de démo redeviennent des repères `{{image:…}}`, `{{id:…}}`, etc.
+2. Un commit avec vos modifications.
+3. `git pull` (les modifications de Claude) puis `git push` (les vôtres).
+4. `socle remplir-demo` recharge le site avec le résultat.
+
+Limites : les réalisations et le menu ne s'exportent pas (la commande le signale, demandez à Claude de reporter le changement) ; une page ajoutée dans WordPress non plus (demandez à Claude de l'ajouter à la démo). Une image ajoutée dans la médiathèque est copiée dans `demo/images/a-integrer` pour que Claude l'intègre (WebP, crédits). Si vous et Claude avez modifié la même ligne, le script met vos modifications à l'abri sur une branche `lou/modifs-…` et vous dit quoi demander à Claude.
+
+Avant de demander une modification à Claude, lancez le script : Claude part toujours de ce qui est sur GitHub.
 
 ## Règles à respecter (avant / après, chiffres, marques)
 

@@ -9,6 +9,31 @@
 defined( 'ABSPATH' ) || exit;
 
 /**
+ * Styles du site (Apparence > Éditeur > Styles) rattachés au thème actif.
+ *
+ * @return WP_Post|null
+ */
+function socle_demo_styles_site() {
+	$existants = get_posts(
+		array(
+			'post_type'      => 'wp_global_styles',
+			'post_status'    => 'publish',
+			'posts_per_page' => 1,
+			'no_found_rows'  => true,
+			// phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_tax_query -- commande d'atelier, une seule requête.
+			'tax_query'      => array(
+				array(
+					'taxonomy' => 'wp_theme',
+					'field'    => 'name',
+					'terms'    => get_stylesheet(),
+				),
+			),
+		)
+	);
+	return $existants ? $existants[0] : null;
+}
+
+/**
  * Applique une identité du thème (fichier styles/<identite>.json) comme styles du site.
  * Équivaut à choisir l'identité dans Apparence > Éditeur > Styles.
  *
@@ -45,23 +70,8 @@ function socle_appliquer_identite( $identite ) {
 	// au thème et filtrerait le CSS de l'identité. On fait donc ce rattachement nous-mêmes.
 	kses_remove_filters();
 	$contenu   = wp_slash( wp_json_encode( $styles_site ) );
-	$existants = get_posts(
-		array(
-			'post_type'      => 'wp_global_styles',
-			'post_status'    => 'publish',
-			'posts_per_page' => 1,
-			'fields'         => 'ids',
-			'no_found_rows'  => true,
-			// phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_tax_query -- commande d'atelier, une seule requête.
-			'tax_query'      => array(
-				array(
-					'taxonomy' => 'wp_theme',
-					'field'    => 'name',
-					'terms'    => get_stylesheet(),
-				),
-			),
-		)
-	);
+	$existant  = socle_demo_styles_site();
+	$existants = $existant ? array( $existant->ID ) : array();
 
 	if ( $existants ) {
 		$id = wp_update_post(
@@ -87,8 +97,57 @@ function socle_appliquer_identite( $identite ) {
 		}
 	}
 	WP_Theme_JSON_Resolver::clean_cached_data();
+	if ( is_wp_error( $id ) ) {
+		return $id;
+	}
+	socle_demo_retenir( $id );
+	update_option( 'socle_demo_identite', $identite );
+	return true;
+}
 
-	return is_wp_error( $id ) ? $id : true;
+/**
+ * Empreinte d'un contenu de démo, retenue à chaque remplissage ou export.
+ * Si le contenu actuel ne correspond plus, c'est qu'il a été modifié dans WordPress.
+ *
+ * @param int $id Identifiant du contenu.
+ * @return void
+ */
+function socle_demo_retenir( $id ) {
+	$post = get_post( $id );
+	if ( $post ) {
+		update_post_meta( $post->ID, '_socle_demo_contenu', md5( $post->post_content ) );
+	}
+}
+
+/**
+ * Le contenu a-t-il été modifié dans WordPress depuis le dernier remplissage ou export ?
+ * Sans empreinte (site rempli avant cette version), on le considère comme intact.
+ *
+ * @param WP_Post|null $post Contenu.
+ * @return bool
+ */
+function socle_demo_modifie( $post ) {
+	if ( ! $post ) {
+		return false;
+	}
+	$empreinte = get_post_meta( $post->ID, '_socle_demo_contenu', true );
+	return $empreinte && md5( $post->post_content ) !== $empreinte;
+}
+
+/**
+ * Faut-il garder un contenu modifié au lieu de le réécrire ? Prévient dans le terminal.
+ *
+ * @param WP_Post|null $post    Contenu existant.
+ * @param bool         $ecraser Option --ecraser.
+ * @param string       $conseil Ce qu'il faut faire.
+ * @return bool
+ */
+function socle_demo_garder( $post, $ecraser, $conseil = 'lancez d’abord « wp socle exporter-demo »' ) {
+	if ( $ecraser || ! socle_demo_modifie( $post ) ) {
+		return false;
+	}
+	WP_CLI::warning( sprintf( '« %s » a été modifié dans WordPress : gardé tel quel (%s, ou --ecraser pour le remplacer).', $post->post_title, $conseil ) );
+	return true;
 }
 
 /**
@@ -233,10 +292,11 @@ function socle_demo_bloc_avant_apres( $avant, $apres, $credit_avant = array(), $
 /**
  * Crée ou met à jour une page de la démo, repérée par son adresse.
  *
- * @param array $page Titre, adresse, page parente, gabarit, extrait, contenu.
+ * @param array $page    Titre, adresse, page parente, gabarit, extrait, contenu.
+ * @param bool  $ecraser Réécrire même une page modifiée dans WordPress.
  * @return int
  */
-function socle_demo_page( $page ) {
+function socle_demo_page( $page, $ecraser = false ) {
 	$parent  = $page['parent'] ?? 0;
 	$chemin  = $parent ? get_page_uri( $parent ) . '/' . $page['slug'] : $page['slug'];
 	$trouvee = get_page_by_path( $chemin );
@@ -251,11 +311,15 @@ function socle_demo_page( $page ) {
 		'menu_order'    => $page['ordre'] ?? 0,
 		'page_template' => $page['gabarit'] ?? '',
 	);
+	if ( $trouvee && socle_demo_garder( $trouvee, $ecraser ) ) {
+		return (int) $trouvee->ID;
+	}
 	if ( $trouvee ) {
 		$donnees['ID'] = $trouvee->ID;
-		return (int) wp_update_post( wp_slash( $donnees ) );
 	}
-	return (int) wp_insert_post( wp_slash( $donnees ) );
+	$id = (int) ( $trouvee ? wp_update_post( wp_slash( $donnees ) ) : wp_insert_post( wp_slash( $donnees ) ) );
+	socle_demo_retenir( $id );
+	return $id;
 }
 
 /**
@@ -273,8 +337,12 @@ function socle_demo_installer_cartes() {
 
 /**
  * Pages, réalisations, images et menu de la démo Cuivrance.
+ * Les contenus modifiés dans WordPress depuis le dernier remplissage ou export sont gardés.
+ *
+ * @param bool $ecraser Réécrire aussi les contenus modifiés.
+ * @return int Nombre de pages.
  */
-function socle_demo_contenus() {
+function socle_demo_contenus( $ecraser = false ) {
 	kses_remove_filters();
 
 	$credits = socle_demo_credits();
@@ -336,7 +404,8 @@ function socle_demo_contenus() {
 				'extrait' => $page[3],
 				'contenu' => $lire( $page[0] ),
 				'ordre'   => $i,
-			)
+			),
+			$ecraser
 		);
 	}
 	$p['pompe-a-chaleur'] = socle_demo_page(
@@ -347,7 +416,8 @@ function socle_demo_contenus() {
 			'gabarit' => 'page-sans-titre',
 			'extrait' => 'Installation de pompe à chaleur air-eau autour de Brest : visite, devis détaillé, pose et mise en service par le même artisan (démonstration).',
 			'contenu' => $lire( 'pompe-a-chaleur' ),
-		)
+		),
+		$ecraser
 	);
 
 	update_option( 'show_on_front', 'page' );
@@ -375,7 +445,10 @@ function socle_demo_contenus() {
 			. socle_demo_bloc_avant_apres( $id_avant, $id_image, $credits[ $r[4] ?? '' ] ?? array(), $credits[ $image ] ?? array() ) . "\n\n"
 			. "<!-- wp:gallery {\"linkTo\":\"none\"} -->\n<figure class=\"wp-block-gallery has-nested-images columns-default is-cropped\"><!-- wp:image {\"id\":$id_image,\"sizeSlug\":\"large\",\"linkDestination\":\"none\"} -->\n<figure class=\"wp-block-image size-large\"><img src=\"" . esc_url( $url ) . "\" alt=\"$alt\" class=\"wp-image-$id_image\"/><figcaption class=\"wp-element-caption\">" . socle_demo_legende( $credits[ $image ] ) . "</figcaption></figure>\n<!-- /wp:image --></figure>\n<!-- /wp:gallery -->";
 		$existante                               = get_page_by_path( sanitize_title( $titre ), OBJECT, 'realisation' );
-		$donnees                                 = array(
+		if ( $existante && socle_demo_garder( $existante, $ecraser, 'les réalisations ne s’exportent pas : demandez à Claude de reporter le changement' ) ) {
+			continue;
+		}
+		$donnees = array(
 			'post_type'    => 'realisation',
 			'post_status'  => 'publish',
 			'post_title'   => $titre,
@@ -391,6 +464,7 @@ function socle_demo_contenus() {
 		if ( $id && $id_image ) {
 			set_post_thumbnail( $id, $id_image );
 		}
+		socle_demo_retenir( $id );
 	}
 
 	// Menu principal (le bloc Navigation de l'en-tête prend le dernier menu publié).
@@ -426,11 +500,11 @@ function socle_demo_contenus() {
 		'post_name'    => 'menu-principal',
 		'post_content' => $menu,
 	);
-	if ( $nav ) {
-		$donnees['ID'] = $nav->ID;
-		wp_update_post( wp_slash( $donnees ) );
-	} else {
-		wp_insert_post( wp_slash( $donnees ) );
+	if ( ! $nav || ! socle_demo_garder( $nav, $ecraser, 'le menu ne s’exporte pas : demandez à Claude de reporter le changement' ) ) {
+		if ( $nav ) {
+			$donnees['ID'] = $nav->ID;
+		}
+		socle_demo_retenir( $nav ? wp_update_post( wp_slash( $donnees ) ) : wp_insert_post( wp_slash( $donnees ) ) );
 	}
 
 	// Contenus d'exemple de WordPress : passés en brouillon pour ne pas apparaître.
@@ -633,9 +707,14 @@ WP_CLI::add_command(
 	/**
 	 * Remplit la fiche avec l'entreprise fictive de démonstration, active le mode démo,
 	 * applique l'identité choisie et crée les pages, réalisations et menu de la démo.
-	 * Attention : les pages de démo existantes sont réécrites.
+	 * Les pages, réalisations, menu et styles modifiés dans WordPress depuis le dernier
+	 * remplissage ou export sont gardés (lancez « wp socle exporter-demo » pour les enregistrer
+	 * dans le dépôt).
 	 *
 	 * ## OPTIONS
+	 *
+	 * [--ecraser]
+	 * : Réécrit aussi les contenus modifiés dans WordPress (les modifications sont perdues).
 	 *
 	 * [--sans-contenus]
 	 * : Ne remplit que la fiche et l'identité, sans toucher aux pages.
@@ -671,16 +750,22 @@ WP_CLI::add_command(
 		update_option( 'blogdescription', 'Plomberie · Chauffage · Pays de Brest' );
 		update_option( 'socle_type_schema', 'Plumber' );
 
+		$ecraser  = ! empty( $assoc_args['ecraser'] );
 		$identite = $assoc_args['identite'] ?? 'ciel-encre';
-		$resultat = socle_appliquer_identite( $identite );
-		if ( is_wp_error( $resultat ) ) {
-			WP_CLI::warning( $resultat->get_error_message() );
+		// Styles modifiés dans l'éditeur : gardés, sauf si on demande une autre identité.
+		if ( socle_demo_garder( socle_demo_styles_site(), $ecraser || get_option( 'socle_demo_identite' ) !== $identite ) ) {
+			$identite .= ' (avec vos modifications)';
+		} else {
+			$resultat = socle_appliquer_identite( $identite );
+			if ( is_wp_error( $resultat ) ) {
+				WP_CLI::warning( $resultat->get_error_message() );
+			}
 		}
 
 		$pages = 0;
 		if ( empty( $assoc_args['sans-contenus'] ) ) {
 			socle_demo_installer_cartes();
-			$pages = socle_demo_contenus();
+			$pages = socle_demo_contenus( $ecraser );
 		}
 
 		$contenus = $pages ? ", $pages pages et 7 réalisations" : '';
