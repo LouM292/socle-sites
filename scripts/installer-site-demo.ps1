@@ -50,6 +50,8 @@ foreach ($l in $Liens) {
 
 studio wp --path $Site theme activate socle
 studio wp --path $Site plugin activate socle-fonctions
+# Site en francais (les tests verifient lang="fr-FR"). Sans effet si c'est deja fait.
+studio wp --path $Site language core install fr_FR --activate
 studio wp --path $Site socle remplir-demo --demo=$Demo
 studio wp --path $Site rewrite structure '/%postname%/'
 
