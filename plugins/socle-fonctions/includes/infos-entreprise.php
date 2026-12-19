@@ -25,6 +25,7 @@ function socle_champs_infos() {
 		'horaires'    => __( 'Horaires', 'socle-fonctions' ),
 		'zone'        => __( 'Zone d’intervention', 'socle-fonctions' ),
 		'siret'       => __( 'SIRET', 'socle-fonctions' ),
+		'exploitant'  => __( 'Nom et prénom de l’exploitant, suivis de « EI » (entreprise individuelle : affichés seulement dans les mentions légales)', 'socle-fonctions' ),
 	);
 }
 
@@ -32,7 +33,8 @@ function socle_champs_infos() {
  * Valeur d'un champ de la fiche, ou d'une valeur calculée.
  *
  * Valeurs calculées : telephone_lien (tel:+33…), email_lien (mailto:…),
- * adresse_complete, annee (année en cours, pour le pied de page).
+ * adresse_complete, annee (année en cours, pour le pied de page),
+ * description_realisations (introduction de la page des réalisations).
  *
  * @param string $cle Clé du champ.
  * @return string
@@ -68,6 +70,9 @@ function socle_info( $cle ) {
 			);
 		case 'annee':
 			return wp_date( 'Y' );
+		case 'description_realisations':
+			$description = (string) get_option( 'socle_description_realisations', '' );
+			return '' !== $description ? $description : __( 'Quelques chantiers récents : la commune, le type de travaux et ce que nous avons fait.', 'socle-fonctions' );
 	}
 
 	return (string) ( $infos[ $cle ] ?? '' );
@@ -87,6 +92,10 @@ add_action(
 				'label'              => __( 'Infos entreprise', 'socle-fonctions' ),
 				'get_value_callback' => static function ( array $args ) {
 					$valeur = socle_info( (string) ( $args['key'] ?? '' ) );
+					// Champs obligatoires des mentions légales laissés vides : rappel visible plutôt qu'une ligne blanche.
+					if ( '' === $valeur && in_array( $args['key'] ?? '', array( 'exploitant', 'siret' ), true ) ) {
+						return esc_html__( '[À COMPLÉTER dans Réglages > Infos entreprise]', 'socle-fonctions' );
+					}
 					// Les horaires sur plusieurs lignes restent lisibles.
 					return 'horaires' === ( $args['key'] ?? '' ) ? nl2br( esc_html( $valeur ) ) : esc_html( $valeur );
 				},
@@ -188,3 +197,29 @@ function socle_afficher_page_infos() {
 	</div>
 	<?php
 }
+
+/**
+ * Fiche sans téléphone (activité joignable par e-mail et formulaire seulement) :
+ * les boutons « Appeler » disparaissent, celui de l'en-tête devient « Demander un devis ».
+ * Un bouton porte la classe socle-appel ; socle-appel--sinon-devis le transforme au lieu de l'effacer.
+ */
+add_filter(
+	'render_block_core/button',
+	static function ( $html, $block ) {
+		$classes = ' ' . ( $block['attrs']['className'] ?? '' ) . ' ';
+		if ( ! str_contains( $classes, ' socle-appel ' ) || '' !== socle_info( 'telephone' ) ) {
+			return $html;
+		}
+		if ( ! str_contains( $classes, ' socle-appel--sinon-devis ' ) ) {
+			return '';
+		}
+		$devis = get_page_by_path( 'devis' );
+		return sprintf(
+			'<div class="wp-block-button socle-bouton-devis"><a class="wp-block-button__link wp-element-button" href="%s">%s</a></div>',
+			esc_url( $devis ? get_permalink( $devis ) : home_url( '/devis/' ) ),
+			esc_html__( 'Demander un devis', 'socle-fonctions' )
+		);
+	},
+	10,
+	2
+);

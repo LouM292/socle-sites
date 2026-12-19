@@ -16,6 +16,7 @@ test.describe( 'Accueil', () => {
 	} );
 
 	test( 'le téléphone vient de la fiche Infos entreprise', async ( { page } ) => {
+		test.skip( process.env.SOCLE_DEMO === 'Atenumis', 'Le site ATENUMIS n’affiche pas de téléphone (voir atenumis.spec.js).' );
 		await page.goto( '/' );
 		const bouton = page.locator( 'header .socle-appel a' );
 		await expect( bouton ).toHaveAttribute( 'href', /^tel:\+33\d{9}$/ );
@@ -24,6 +25,7 @@ test.describe( 'Accueil', () => {
 	} );
 
 	test( 'mode démo : bandeau visible et site non indexé', async ( { page } ) => {
+		test.skip( process.env.SOCLE_DEMO === 'Atenumis', 'Le site ATENUMIS est une vraie entreprise : pas de mode démo.' );
 		await page.goto( '/' );
 		await expect( page.locator( '.socle-bandeau-demo' ) ).toContainText( 'Site de démonstration' );
 		await expect( page.locator( 'meta[name="robots"]' ) ).toHaveAttribute( 'content', /noindex/ );
@@ -34,7 +36,7 @@ test.describe( 'Accueil', () => {
 		const brut = await page.locator( 'script[type="application/ld+json"]' ).first().textContent();
 		const donnees = JSON.parse( brut );
 		expect( donnees[ '@type' ] ).toBeTruthy();
-		expect( donnees.telephone ).toBeTruthy();
+		expect( donnees.telephone || donnees.email ).toBeTruthy();
 	} );
 } );
 

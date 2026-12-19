@@ -590,3 +590,6 @@ body {
 	.socle-index__ligne:hover { transform: none; }
 	.socle-defilement .wp-block-post-template { scroll-behavior: auto; }
 }
+
+/* Lignes de la fiche laissées vides (pas de téléphone, pas d’adresse) : rien d’affiché. */
+.socle-pied p:empty { display: none; }

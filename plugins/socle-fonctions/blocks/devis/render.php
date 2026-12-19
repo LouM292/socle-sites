@@ -14,6 +14,7 @@ $socle_types    = socle_devis_lire_types( '' !== $attributes['types'] ? $attribu
 $socle_communes = array_filter( array_map( 'trim', explode( ',', (string) $attributes['communes'] ) ) );
 $socle_delai    = '' !== $attributes['delaiReponse'] ? $attributes['delaiReponse'] : __( 'Réponse sous 48 h ouvrées.', 'socle-fonctions' );
 $socle_merci    = '' !== $attributes['messageMerci'] ? $attributes['messageMerci'] : __( 'Nous avons bien reçu votre demande et nous vous recontactons rapidement. Pour une urgence, appelez-nous directement.', 'socle-fonctions' );
+$socle_services = ! empty( $attributes['services'] ); // Prestataire de services (pas de chantier ni de lieu à visiter).
 $socle_etat     = socle_devis_etat();
 $socle_erreurs  = $socle_etat['erreurs'];
 $socle_valeurs  = $socle_etat['valeurs'];
@@ -129,7 +130,7 @@ $socle_ancres = array(
 
 		<div class="socle-devis__grille">
 			<div class="socle-devis__champ">
-				<label for="socle-commune"><?php esc_html_e( 'Commune du chantier *', 'socle-fonctions' ); ?></label>
+				<label for="socle-commune"><?php echo esc_html( $socle_services ? __( 'Votre commune *', 'socle-fonctions' ) : __( 'Commune du chantier *', 'socle-fonctions' ) ); ?></label>
 				<?php $socle_erreur( 'commune' ); ?>
 				<input type="text" id="socle-commune" name="commune" required autocomplete="address-level2" value="<?php echo esc_attr( $socle_val( 'commune' ) ); ?>"<?php echo $socle_communes ? ' list="socle-communes"' : ''; ?><?php echo $socle_aria( 'commune' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- échappé dans la fonction. ?>>
 				<?php if ( $socle_communes ) : ?>
@@ -140,6 +141,7 @@ $socle_ancres = array(
 					</datalist>
 				<?php endif; ?>
 			</div>
+			<?php if ( ! $socle_services ) : ?>
 			<div class="socle-devis__champ">
 				<label for="socle-logement"><?php esc_html_e( 'Type de lieu', 'socle-fonctions' ); ?></label>
 				<select id="socle-logement" name="logement">
@@ -149,11 +151,12 @@ $socle_ancres = array(
 					<?php endforeach; ?>
 				</select>
 			</div>
+			<?php endif; ?>
 		</div>
 
 		<div class="socle-devis__champ">
 			<label for="socle-message"><?php esc_html_e( 'Décrivez votre besoin *', 'socle-fonctions' ); ?>
-				<span class="socle-devis__aide" id="socle-aide-message"><?php esc_html_e( 'Ce qui se passe, depuis quand, l’équipement concerné (marque, âge) si vous le connaissez.', 'socle-fonctions' ); ?></span>
+				<span class="socle-devis__aide" id="socle-aide-message"><?php echo esc_html( $socle_services ? __( 'Votre activité, ce que vous attendez, votre site actuel s’il existe.', 'socle-fonctions' ) : __( 'Ce qui se passe, depuis quand, l’équipement concerné (marque, âge) si vous le connaissez.', 'socle-fonctions' ) ); ?></span>
 			</label>
 			<?php $socle_erreur( 'message' ); ?>
 			<textarea id="socle-message" name="message" required minlength="10" maxlength="3000" rows="5"<?php echo $socle_aria( 'message', 'socle-aide-message' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- échappé dans la fonction. ?>><?php echo esc_textarea( $socle_val( 'message' ) ); ?></textarea>
