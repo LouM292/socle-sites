@@ -18,7 +18,7 @@
 <!-- /wp:heading -->
 
 <!-- wp:paragraph {"className":"is-style-etiquette"} -->
-<p class="is-style-etiquette"><?php esc_html_e( '(03) Faire défiler →', 'socle' ); ?></p>
+<p class="is-style-etiquette"><?php esc_html_e( 'Faire défiler →', 'socle' ); ?></p>
 <!-- /wp:paragraph --></div>
 <!-- /wp:group -->
 

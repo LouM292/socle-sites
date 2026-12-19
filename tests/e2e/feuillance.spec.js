@@ -66,7 +66,7 @@ test.describe( 'Pages de la démo Feuillance', () => {
 		}
 	} );
 
-	test( 'identité Minéral : polices locales, fond graphite, pas de police externe', async ( { page } ) => {
+	test( 'identité Minéral : polices locales, fond pierre claire, pas de police externe', async ( { page } ) => {
 		const externes = [];
 		page.on( 'request', ( r ) => /^https?:/.test( r.url() ) && ! /localhost|127\.0\.0\.1/.test( r.url() ) && externes.push( r.url() ) );
 		await page.goto( '/' );
@@ -74,7 +74,7 @@ test.describe( 'Pages de la démo Feuillance', () => {
 			fond: getComputedStyle( document.body ).backgroundColor,
 			police: getComputedStyle( document.body ).fontFamily,
 		} ) );
-		expect( styles.fond ).toBe( 'rgb(20, 22, 19)' );
+		expect( styles.fond ).toBe( 'rgb(243, 241, 235)' );
 		expect( styles.police ).toMatch( /Space Grotesk/ );
 		expect( externes ).toEqual( [] );
 	} );

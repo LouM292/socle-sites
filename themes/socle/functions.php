@@ -47,6 +47,13 @@ add_action(
 		register_block_style(
 			'core/group',
 			array(
+				'name'  => 'section-sombre',
+				'label' => __( 'Section sombre', 'socle' ),
+			)
+		);
+		register_block_style(
+			'core/group',
+			array(
 				'name'  => 'section-accent',
 				'label' => __( 'Bandeau d’accent', 'socle' ),
 			)

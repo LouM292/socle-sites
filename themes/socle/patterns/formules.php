@@ -15,7 +15,7 @@
 <div class="wp-block-group alignfull" style="padding-top:var(--wp--preset--spacing--50);padding-bottom:var(--wp--preset--spacing--60)"><!-- wp:columns {"align":"wide","className":"socle-ouverture"} -->
 <div class="wp-block-columns alignwide socle-ouverture"><!-- wp:column {"width":"25%"} -->
 <div class="wp-block-column" style="flex-basis:25%"><!-- wp:paragraph {"className":"is-style-etiquette"} -->
-<p class="is-style-etiquette"><?php esc_html_e( '(01) Contrats', 'socle' ); ?></p>
+<p class="is-style-etiquette"><?php esc_html_e( 'Contrats', 'socle' ); ?></p>
 <!-- /wp:paragraph --></div>
 <!-- /wp:column -->
 

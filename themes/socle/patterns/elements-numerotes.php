@@ -15,7 +15,7 @@
 <div class="wp-block-group alignfull" id="construire" style="padding-top:var(--wp--preset--spacing--50);padding-bottom:var(--wp--preset--spacing--60)"><!-- wp:columns {"align":"wide","style":{"spacing":{"blockGap":{"left":"var:preset|spacing|50"}}}} -->
 <div class="wp-block-columns alignwide"><!-- wp:column {"width":"33%"} -->
 <div class="wp-block-column" style="flex-basis:33%"><!-- wp:paragraph {"className":"is-style-etiquette"} -->
-<p class="is-style-etiquette"><?php esc_html_e( '(01) Savoir-faire', 'socle' ); ?></p>
+<p class="is-style-etiquette"><?php esc_html_e( 'Savoir-faire', 'socle' ); ?></p>
 <!-- /wp:paragraph -->
 
 <!-- wp:heading -->

@@ -13,7 +13,7 @@
 ?>
 <!-- wp:group {"align":"full","className":"is-style-section-claire","style":{"spacing":{"padding":{"top":"var:preset|spacing|60","bottom":"var:preset|spacing|60"}}},"layout":{"type":"constrained"}} -->
 <div class="wp-block-group alignfull is-style-section-claire" style="padding-top:var(--wp--preset--spacing--60);padding-bottom:var(--wp--preset--spacing--60)"><!-- wp:paragraph {"align":"wide","className":"is-style-etiquette"} -->
-<p class="alignwide is-style-etiquette"><?php esc_html_e( '(05) Ils en parlent · Avis fictifs – démonstration', 'socle' ); ?></p>
+<p class="alignwide is-style-etiquette"><?php esc_html_e( 'Ils en parlent · Avis fictifs – démonstration', 'socle' ); ?></p>
 <!-- /wp:paragraph -->
 
 <!-- wp:quote {"align":"wide","className":"socle-citation-geante"} -->

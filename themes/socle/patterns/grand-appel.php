@@ -3,7 +3,7 @@
  * Title: Grand appel final
  * Slug: socle/grand-appel
  * Categories: socle-sections
- * Description: Titre géant « On en parle ? », téléphone, e-mail et zone tirés de la fiche, bouton vers le devis. À placer en fin de page.
+ * Description: Panneau d’accent arrondi « On en parle ? », téléphone, e-mail et zone tirés de la fiche, bouton vers le devis. À placer en fin de page.
  * Keywords: contact, devis, appel, fin de page
  * Viewport Width: 1440
  *
@@ -11,13 +11,14 @@
  */
 
 ?>
-<!-- wp:group {"align":"full","className":"is-style-section-accent socle-grand-appel","style":{"spacing":{"padding":{"top":"var:preset|spacing|60","bottom":"var:preset|spacing|60"}}},"layout":{"type":"constrained"}} -->
-<div class="wp-block-group alignfull is-style-section-accent socle-grand-appel" style="padding-top:var(--wp--preset--spacing--60);padding-bottom:var(--wp--preset--spacing--60)"><!-- wp:heading {"align":"wide","className":"socle-titre-grand"} -->
-<h2 class="wp-block-heading alignwide socle-titre-grand"><?php esc_html_e( 'On en parle ?', 'socle' ); ?></h2>
+<!-- wp:group {"align":"full","className":"socle-grand-appel","style":{"spacing":{"padding":{"top":"var:preset|spacing|50","bottom":"var:preset|spacing|30"}}},"layout":{"type":"constrained"}} -->
+<div class="wp-block-group alignfull socle-grand-appel" style="padding-top:var(--wp--preset--spacing--50);padding-bottom:var(--wp--preset--spacing--30)"><!-- wp:group {"align":"wide","className":"socle-grand-appel__panneau","layout":{"type":"default"}} -->
+<div class="wp-block-group alignwide socle-grand-appel__panneau"><!-- wp:heading {"className":"socle-titre-grand"} -->
+<h2 class="wp-block-heading socle-titre-grand"><?php esc_html_e( 'On en parle ?', 'socle' ); ?></h2>
 <!-- /wp:heading -->
 
-<!-- wp:columns {"verticalAlignment":"bottom","align":"wide","style":{"spacing":{"margin":{"top":"var:preset|spacing|50"}}}} -->
-<div class="wp-block-columns alignwide are-vertically-aligned-bottom" style="margin-top:var(--wp--preset--spacing--50)"><!-- wp:column {"verticalAlignment":"bottom","width":"42%","className":"socle-grand-appel__coordonnees"} -->
+<!-- wp:columns {"verticalAlignment":"bottom","style":{"spacing":{"margin":{"top":"var:preset|spacing|50"}}}} -->
+<div class="wp-block-columns are-vertically-aligned-bottom" style="margin-top:var(--wp--preset--spacing--50)"><!-- wp:column {"verticalAlignment":"bottom","width":"42%","className":"socle-grand-appel__coordonnees"} -->
 <div class="wp-block-column is-vertically-aligned-bottom socle-grand-appel__coordonnees" style="flex-basis:42%"><!-- wp:buttons {"layout":{"type":"flex","orientation":"vertical"}} -->
 <div class="wp-block-buttons"><!-- wp:button {"className":"socle-appel socle-grand-appel__lien","metadata":{"bindings":{"text":{"source":"socle/infos","args":{"key":"telephone"}},"url":{"source":"socle/infos","args":{"key":"telephone_lien"}}}}} -->
 <div class="wp-block-button socle-appel socle-grand-appel__lien"><a class="wp-block-button__link wp-element-button" href="#"><?php esc_html_e( 'Téléphone', 'socle' ); ?></a></div>
@@ -47,4 +48,5 @@
 <!-- /wp:buttons --></div>
 <!-- /wp:column --></div>
 <!-- /wp:columns --></div>
+<!-- /wp:group --></div>
 <!-- /wp:group -->

@@ -13,7 +13,7 @@
 ?>
 <!-- wp:group {"align":"full","style":{"spacing":{"padding":{"top":"var:preset|spacing|50","bottom":"var:preset|spacing|60"}}},"layout":{"type":"constrained"}} -->
 <div class="wp-block-group alignfull" style="padding-top:var(--wp--preset--spacing--50);padding-bottom:var(--wp--preset--spacing--60)"><!-- wp:paragraph {"align":"wide","className":"is-style-etiquette"} -->
-<p class="alignwide is-style-etiquette"><?php esc_html_e( '(01) En chiffres · Chiffres fictifs – démonstration', 'socle' ); ?></p>
+<p class="alignwide is-style-etiquette"><?php esc_html_e( 'En chiffres · Chiffres fictifs – démonstration', 'socle' ); ?></p>
 <!-- /wp:paragraph -->
 
 <!-- wp:columns {"align":"wide","className":"socle-chiffres-geants"} -->

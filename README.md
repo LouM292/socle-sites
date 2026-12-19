@@ -21,20 +21,21 @@ Nom commercial pas encore choisi : « Socle » est un nom de code, il ne changer
 
 Puis `studio wp --path "$env:USERPROFILE\Studio\demo-plombier" socle remplir-demo` pour les contenus de la démo, et `npm install` si `@axe-core/playwright` manque.
 
-## Ce qui existe (version 0.4.0)
+## Ce qui existe (version 0.4.1)
 
 - Fiche « Infos entreprise » (Réglages > Infos entreprise), modifiable par un compte Éditeur, affichée partout grâce aux liaisons de blocs (`socle/infos`).
 - Formulaire de devis qualifiant (bloc « Formulaire de devis ») : types de demande et précisions réglables, contrôles côté serveur, messages d'erreur accessibles, anti-spam sans service tiers (champ piège, délai minimal, 5 envois par heure), demandes gardées dans le site (menu « Demandes ») et envoyées par e-mail, suppression automatique après 3 ans. Sortie vers un outil externe prévue mais désactivée (option `socle_devis_webhook`, action `socle_demande_enregistree`).
 - Carte de zone d'intervention (bloc « Carte de zone ») : dessin SVG calculé à partir des coordonnées des communes, sans Google Maps.
 - Avant / après (bloc « Avant / après », 3e et dernier bloc sur mesure) : deux photos comparées avec un curseur natif, utilisable à la souris, au doigt et au clavier ; sans JavaScript, les photos s'affichent côte à côte. Aussi disponible dans le gabarit des réalisations (rien ne s'affiche tant que les deux photos ne sont pas choisies).
 - 31 sections (Apparence > Éditeur > Compositions > « Sections du socle ») : accroche, titre de page, prestations, engagements, chiffres clés, réalisations récentes, chantier à la une (avant / après), avis, zone, bandeau devis, étapes, questions fréquentes, présentation, histoire avec photo à badges, marques posées, texte et liste, coordonnées, devis et contact ; et 13 sections « éditoriales » ajoutées pour la démo paysagiste : photo plein cadre, index des savoir-faire, réalisations qui défilent à l'horizontale, méthode en étapes, grande citation, en-tête géant, éléments numérotés, mosaïque de photos, repères de prix, formules, calendrier des saisons, chiffres géants, grand appel final (coordonnées tirées de la fiche).
+- Styles de sections (bloc Groupe) : « Section claire », « Section sombre », « Bandeau d’accent ».
 - Styles de blocs : « Titre avec filet » (titre souligné d'un trait d'accent), « Pastilles » (liste), pictogrammes maison, équipe, zone, garantie, horloge et clé (classe `socle-icone-<nom>` sur un groupe, une colonne ou un paragraphe).
 - Gabarits : page, page sans titre, réalisations (liste et fiche), page 404 utile ; barre « Appeler / Devis » fixe sur mobile.
 - Type de contenu « Réalisation » avec gabarit verrouillé.
 - SEO de base sans extension : description de page tirée de l'extrait, plan du site nettoyé, données structurées (type réglable, `Plumber` pour la démo).
 - Mode démo : bandeau, exclusion des moteurs de recherche, avertissement sur le formulaire.
 - Sécurité : édition de fichiers désactivée, XML-RPC coupé, mises à jour automatiques forcées.
-- Trois identités : « Ciel et encre » (charte de la démo depuis le 19/12 : bleu ciel #AEC2E3, bleu encre, blanc, touches de cuivre, coins arrondis), « Cuivre et encre » (ancienne charte sombre) « Clair et net » (couleurs seulement) et « Minéral » (charte de Feuillance : graphite #141613, pierre #E8E4DA, vert lichen #C8D96F, Space Grotesk et JetBrains Mono, titres géants en capitales, angles droits). `socle remplir-demo --identite=cuivre-encre` remet l'ancienne. Une identité peut ajouter sa propre feuille de style dans `themes/socle/assets/identites/<identité>.css`.
+- Trois identités : « Ciel et encre » (charte de la démo depuis le 19/12 : bleu ciel #AEC2E3, bleu encre, blanc, touches de cuivre, coins arrondis), « Cuivre et encre » (ancienne charte sombre), « Clair et net » (couleurs seulement) et « Minéral » (charte de Feuillance, refaite le 19/12 pour plus de modernité et de clarté : fond pierre claire #F3F1EB, cartes blanches à coins arrondis, texte graphite #141613, vert lichen #C8D96F pour les boutons en pastille et les surlignages, Space Grotesk seule, pied de page et une section sombres). `socle remplir-demo --identite=cuivre-encre` remet l'ancienne. Une identité peut ajouter sa propre feuille de style dans `themes/socle/assets/identites/<identité>.css`.
 
 ## Démo Cuivrance
 

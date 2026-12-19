@@ -15,7 +15,7 @@
 <div class="wp-block-group alignfull is-style-section-claire" style="padding-top:var(--wp--preset--spacing--60);padding-bottom:var(--wp--preset--spacing--60)"><!-- wp:columns {"verticalAlignment":"center","align":"wide","style":{"spacing":{"blockGap":{"left":"var:preset|spacing|60"}}}} -->
 <div class="wp-block-columns alignwide are-vertically-aligned-center"><!-- wp:column {"verticalAlignment":"center","width":"42%"} -->
 <div class="wp-block-column is-vertically-aligned-center" style="flex-basis:42%"><!-- wp:paragraph {"className":"is-style-etiquette"} -->
-<p class="is-style-etiquette"><?php esc_html_e( '(02) Repères de prix', 'socle' ); ?></p>
+<p class="is-style-etiquette"><?php esc_html_e( 'Repères de prix', 'socle' ); ?></p>
 <!-- /wp:paragraph -->
 
 <!-- wp:heading -->
