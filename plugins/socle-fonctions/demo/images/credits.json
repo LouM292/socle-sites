@@ -58,5 +58,11 @@
 		"auteur": "William Lemmon",
 		"lien_photo": "https://www.pexels.com/photo/modern-renovated-bathroom-with-gray-vanity-41511229/",
 		"source": "Pexels"
+	},
+	"sdb-marbre": {
+		"description": "salle de bains moderne en marbre blanc",
+		"auteur": "Max Vakhtbovych",
+		"lien_photo": "https://www.pexels.com/fr-fr/photo/lumineux-leger-creatif-mur-6980656/",
+		"source": "Pexels"
 	}
 }
