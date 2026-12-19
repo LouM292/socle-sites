@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 1200" role="img" aria-label="Photo à remplacer">
+<rect width="900" height="1200" fill="#8b8e84"/>
+<g stroke="#a3a69b" stroke-width="2"><path d="M0 0L900 1200M900 0L0 1200"/></g>
+<rect x="270" y="560" width="360" height="80" fill="#8b8e84"/>
+<text x="450" y="612" font-family="monospace" font-size="30" letter-spacing="4" text-anchor="middle" fill="#141613">PHOTO À REMPLACER</text>
+</svg>

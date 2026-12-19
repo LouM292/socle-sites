@@ -1,0 +1,71 @@
+/*
+ * Identité « Minéral » (démo paysagiste Feuillance) : graphite, pierre, vert lichen.
+ * Chargée seulement quand cette identité est active (voir functions.php).
+ * Lignes droites, aucun arrondi, étiquettes en JetBrains Mono, titres géants en Space Grotesk.
+ */
+
+/* Étiquettes en petites capitales monospaces. */
+.is-style-etiquette, .has-technique-font-family { font-family: var(--wp--preset--font-family--technique); font-size: .75rem; letter-spacing: .08em; text-transform: uppercase; }
+
+/* Bandeau de démonstration. */
+body .socle-bandeau-demo { background: var(--wp--preset--color--accent); color: var(--wp--preset--color--accent-contrast); font-family: var(--wp--preset--font-family--technique); font-size: .72rem; letter-spacing: .08em; text-transform: uppercase; }
+
+/* En-tête : nom espacé, menu en petites capitales, appel en vert lichen. */
+.socle-entete { border-bottom: 1px solid var(--wp--custom--filet); padding-block: 1.5rem !important; }
+.socle-entete .wp-block-site-tagline { display: none; }
+.socle-entete .wp-block-navigation { gap: 2rem; }
+.socle-entete .wp-block-navigation a { text-decoration: none; }
+.socle-entete .wp-block-navigation a:hover, .socle-entete .wp-block-navigation .current-menu-item > a { color: var(--wp--preset--color--accent); }
+.socle-entete .socle-appel .wp-element-button { padding: .85rem 1.15rem; }
+.wp-block-navigation__responsive-container.is-menu-open { background: var(--wp--preset--color--base) !important; color: var(--wp--preset--color--contrast) !important; }
+.wp-block-navigation__responsive-container.is-menu-open .wp-block-navigation__container { gap: 1.5rem; font-size: 1.1rem; }
+
+/* Accueil : l'en-tête se pose sur la grande photo, sans fond ni filet. */
+.wp-site-blocks { position: relative; }
+.wp-site-blocks:has(> main .socle-heros:first-child) > .wp-block-template-part:first-child { position: absolute; inset: 0 0 auto; z-index: 5; }
+.wp-site-blocks:has(> main .socle-heros:first-child) > .wp-block-template-part:first-child .socle-entete { border-bottom: 0; }
+
+/* Pied de page compact, en graphite. */
+.socle-pied { border-top: 1px solid var(--wp--custom--filet); font-size: .95rem; }
+.socle-pied .wp-block-heading { font-family: var(--wp--preset--font-family--technique); font-size: .75rem !important; letter-spacing: .08em; text-transform: uppercase; color: var(--wp--preset--color--accent); font-weight: 400; }
+.socle-pied .socle-nom { text-transform: uppercase; letter-spacing: .32em; font-weight: 600 !important; }
+
+/* Barre d'action mobile. */
+.wp-block-buttons.socle-barre-mobile { background: var(--wp--preset--color--base); }
+
+/* Sections : claire = pierre, accent = lichen. */
+.is-style-section-claire .wp-element-button:hover { background: var(--wp--preset--color--accent) !important; color: var(--wp--preset--color--accent-contrast) !important; }
+.is-style-section-accent .wp-block-button:not(.is-style-outline) .wp-element-button:hover { background: var(--wp--preset--color--contrast); color: var(--wp--preset--color--base); }
+.is-style-section-accent .has-muted-color { color: var(--wp--preset--color--accent-contrast) !important; opacity: .8; }
+
+/* En-tête de page des gabarits (réalisations, 404) : titre géant. */
+.socle-accroche .wp-block-query-title { max-width: none; }
+.single-realisation .socle-accroche .wp-block-post-title { font-size: clamp(2.5rem, 6vw, 5.5rem); }
+
+/* Réalisations (liste) : grandes photos verticales, commune en étiquette. */
+.socle-realisations .wp-block-post-featured-image img { aspect-ratio: 3 / 4 !important; border-radius: 0; }
+.socle-realisations .wp-block-post-title { font-family: var(--wp--preset--font-family--titres); font-size: 1.35rem; font-weight: 400; letter-spacing: -.02em; }
+.socle-realisations .wp-block-post-excerpt { color: var(--wp--preset--color--accent); }
+
+/* Questions fréquentes : lignes, pas de cartes. */
+.socle-faq { gap: 0; }
+.socle-faq .wp-block-details { background: none; border: 0; border-top: 1px solid var(--wp--custom--filet); border-radius: 0; padding: 0; }
+.socle-faq .wp-block-details:last-child { border-bottom: 1px solid var(--wp--custom--filet); }
+.socle-faq .wp-block-details summary { font-weight: 400; font-size: 1.3rem; letter-spacing: -.01em; padding-block: 1.4rem; }
+.socle-faq .wp-block-details > :not(summary) { color: var(--wp--preset--color--muted); max-width: 46rem; margin-bottom: 1.5rem; }
+.is-style-section-claire .socle-faq .wp-block-details > :not(summary) { color: var(--wp--custom--claire--discret); }
+
+/* Formulaire de devis : champs à angles droits, tuiles nettes. */
+.socle-devis { --socle-devis-rayon: 0px; }
+.socle-devis button[type="submit"] { font-family: var(--wp--preset--font-family--technique); }
+.socle-carte-formulaire { box-shadow: none; border: 1px solid var(--wp--custom--filet); }
+.socle-contact { background: var(--wp--preset--color--accent); color: var(--wp--preset--color--accent-contrast); }
+.socle-contact__ligne { border-top-color: rgb(20 22 19 / .2); }
+.socle-contact .socle-contact__libelle { font-family: var(--wp--preset--font-family--technique); }
+.socle-contact .socle-contact__lien .wp-element-button { font-family: var(--wp--preset--font-family--texte); text-transform: none; letter-spacing: 0; }
+
+/* Pas d'ombres portées dans cette identité. */
+.socle-services > .wp-block-column, .socle-etapes > .wp-block-column { box-shadow: none; }
+
+/* Liens soulignés finement. */
+:where(.wp-block-post-content) p a:where(:not(.wp-element-button)) { text-underline-offset: .2em; text-decoration-thickness: 1px; }

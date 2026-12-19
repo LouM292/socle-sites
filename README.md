@@ -21,20 +21,20 @@ Nom commercial pas encore choisi : « Socle » est un nom de code, il ne changer
 
 Puis `studio wp --path "$env:USERPROFILE\Studio\demo-plombier" socle remplir-demo` pour les contenus de la démo, et `npm install` si `@axe-core/playwright` manque.
 
-## Ce qui existe (version 0.3.0)
+## Ce qui existe (version 0.4.0)
 
 - Fiche « Infos entreprise » (Réglages > Infos entreprise), modifiable par un compte Éditeur, affichée partout grâce aux liaisons de blocs (`socle/infos`).
 - Formulaire de devis qualifiant (bloc « Formulaire de devis ») : types de demande et précisions réglables, contrôles côté serveur, messages d'erreur accessibles, anti-spam sans service tiers (champ piège, délai minimal, 5 envois par heure), demandes gardées dans le site (menu « Demandes ») et envoyées par e-mail, suppression automatique après 3 ans. Sortie vers un outil externe prévue mais désactivée (option `socle_devis_webhook`, action `socle_demande_enregistree`).
 - Carte de zone d'intervention (bloc « Carte de zone ») : dessin SVG calculé à partir des coordonnées des communes, sans Google Maps.
 - Avant / après (bloc « Avant / après », 3e et dernier bloc sur mesure) : deux photos comparées avec un curseur natif, utilisable à la souris, au doigt et au clavier ; sans JavaScript, les photos s'affichent côte à côte. Aussi disponible dans le gabarit des réalisations (rien ne s'affiche tant que les deux photos ne sont pas choisies).
-- 18 sections (Apparence > Éditeur > Compositions > « Sections du socle ») : accroche, titre de page, prestations, engagements, chiffres clés, réalisations récentes, chantier à la une (avant / après), avis, zone, bandeau devis, étapes, questions fréquentes, présentation, histoire avec photo à badges, marques posées, texte et liste, coordonnées, devis et contact.
+- 31 sections (Apparence > Éditeur > Compositions > « Sections du socle ») : accroche, titre de page, prestations, engagements, chiffres clés, réalisations récentes, chantier à la une (avant / après), avis, zone, bandeau devis, étapes, questions fréquentes, présentation, histoire avec photo à badges, marques posées, texte et liste, coordonnées, devis et contact ; et 13 sections « éditoriales » ajoutées pour la démo paysagiste : photo plein cadre, index des savoir-faire, réalisations qui défilent à l'horizontale, méthode en étapes, grande citation, en-tête géant, éléments numérotés, mosaïque de photos, repères de prix, formules, calendrier des saisons, chiffres géants, grand appel final (coordonnées tirées de la fiche).
 - Styles de blocs : « Titre avec filet » (titre souligné d'un trait d'accent), « Pastilles » (liste), pictogrammes maison, équipe, zone, garantie, horloge et clé (classe `socle-icone-<nom>` sur un groupe, une colonne ou un paragraphe).
 - Gabarits : page, page sans titre, réalisations (liste et fiche), page 404 utile ; barre « Appeler / Devis » fixe sur mobile.
 - Type de contenu « Réalisation » avec gabarit verrouillé.
 - SEO de base sans extension : description de page tirée de l'extrait, plan du site nettoyé, données structurées (type réglable, `Plumber` pour la démo).
 - Mode démo : bandeau, exclusion des moteurs de recherche, avertissement sur le formulaire.
 - Sécurité : édition de fichiers désactivée, XML-RPC coupé, mises à jour automatiques forcées.
-- Trois identités : « Ciel et encre » (charte de la démo depuis le 19/12 : bleu ciel #AEC2E3, bleu encre, blanc, touches de cuivre, coins arrondis), « Cuivre et encre » (ancienne charte sombre) et « Clair et net » (couleurs seulement). `socle remplir-demo --identite=cuivre-encre` remet l'ancienne.
+- Trois identités : « Ciel et encre » (charte de la démo depuis le 19/12 : bleu ciel #AEC2E3, bleu encre, blanc, touches de cuivre, coins arrondis), « Cuivre et encre » (ancienne charte sombre) « Clair et net » (couleurs seulement) et « Minéral » (charte de Feuillance : graphite #141613, pierre #E8E4DA, vert lichen #C8D96F, Space Grotesk et JetBrains Mono, titres géants en capitales, angles droits). `socle remplir-demo --identite=cuivre-encre` remet l'ancienne. Une identité peut ajouter sa propre feuille de style dans `themes/socle/assets/identites/<identité>.css`.
 
 ## Démo Cuivrance
 
@@ -42,6 +42,12 @@ Puis `studio wp --path "$env:USERPROFILE\Studio\demo-plombier" socle remplir-dem
 Les textes viennent de `plugins/socle-fonctions/demo/pages/*.html`, les photos de `plugins/socle-fonctions/demo/images/` (dossier à retirer des copies livrées aux clients).
 
 Les 11 photos sont des photos libres Pexels (usage commercial autorisé), marquées « Photo d'illustration » avec le nom de l'auteur ; la liste des crédits est dans `demo/images/credits.json` et s'affiche dans les mentions légales. Pour changer une photo : `python scripts/photos-demo.py pexels <nom> <numéro Pexels> "description" "Auteur" <adresse de la page>` (recadre, allège en WebP et met à jour les crédits), puis relancer `socle remplir-demo`, qui remplace l'image dans la médiathèque.
+
+## Démo Feuillance (paysagiste)
+
+Deuxième démo, multipage, sur un site Studio séparé nommé `demo-paysagiste` (le créer dans Studio, puis `.\scripts\installer-site-demo.ps1 -Demo feuillance`). La commande de remplissage prend l'option `--demo` : `studio wp --path "$env:USERPROFILE\Studio\demo-paysagiste" socle remplir-demo --demo=feuillance`. Sans l'option, elle garde la démo déjà installée sur le site.
+
+Elle crée : la fiche (Feuillance, entreprise fictive, Brest et 25 km autour), 7 pages (accueil, créer un jardin, entretenir, l'atelier, votre projet, mentions légales, confidentialité), 7 réalisations, le menu, l'identité « Minéral » et la carte `brest-25`. Textes dans `plugins/socle-fonctions/demo/feuillance/pages/`, photos et crédits dans `demo/feuillance/images/` (11 photos libres Pexels). Pour changer une photo : `python scripts/photos-demo.py --demo=feuillance pexels <nom> …`. Tarifs, chiffres, avis et réalisations sont marqués comme fictifs.
 
 ## Alterner modifications dans WordPress et dans le code
 
@@ -83,7 +89,7 @@ La démo embarque déjà le fond `brest` (`plugins/socle-fonctions/demo/cartes/`
 
 ## Tests
 
-68 tests Playwright (34 par format, mobile et ordinateur) : pages, titres, accessibilité automatique (axe, niveau AA), liens, descriptions, carte, réalisations, photos créditées, avant / après (souris, clavier, sans JavaScript), chiffres et marques signalés, barre mobile, formulaire (erreurs, anti-spam, envoi). Chaque passage enregistre 2 demandes « Test automatique » dans le site (à supprimer de temps en temps dans « Demandes »).
+Tests Playwright : `npm test` repère la démo installée sur le site et ne lance que ses tests (les autres sont « skipped »). Cuivrance : 68 tests (34 par format, mobile et ordinateur) : pages, titres, accessibilité automatique (axe, niveau AA), liens, descriptions, carte, réalisations, photos créditées, avant / après (souris, clavier, sans JavaScript), chiffres et marques signalés, barre mobile, formulaire (erreurs, anti-spam, envoi). Feuillance : 53 tests (pages, accessibilité AA, liens, menu, polices locales, photos créditées, mentions fictives, carte à 25 km, grand appel, formulaire). Chaque passage enregistre 2 demandes « Test automatique » dans le site (à supprimer de temps en temps dans « Demandes »).
 
 ## Ce qui reste à faire
 

@@ -1,0 +1,68 @@
+{
+	"taille": {
+		"description": "taille d’une haie à la cisaille",
+		"auteur": "Magda Ehlers",
+		"lien_photo": "https://www.pexels.com/photo/gardener-trimming-hedges-with-shears-outdoors-38936334/",
+		"source": "Pexels"
+	},
+	"heros": {
+		"description": "maison contemporaine, pelouse et allée de dalles",
+		"auteur": "Max Vakhtbovych",
+		"lien_photo": "https://www.pexels.com/photo/yard-of-contemporary-house-with-trees-outside-fence-7031581/",
+		"source": "Pexels"
+	},
+	"pas-japonais": {
+		"description": "pas japonais posés dans le gravier",
+		"auteur": "Pew Nguyen",
+		"lien_photo": "https://www.pexels.com/photo/tranquil-outdoor-walkway-with-stepping-stones-34909165/",
+		"source": "Pexels"
+	},
+	"dalles": {
+		"description": "dalles de béton en pas japonais dans un jardin ombragé",
+		"auteur": "Minh Fan",
+		"lien_photo": "https://www.pexels.com/photo/serene-garden-path-with-stone-steps-37788388/",
+		"source": "Pexels"
+	},
+	"muret": {
+		"description": "muret de pierre et buis taillés en boule",
+		"auteur": "Karen F",
+		"lien_photo": "https://www.pexels.com/photo/beautifully-manicured-garden-with-stone-wall-38843820/",
+		"source": "Pexels"
+	},
+	"escalier": {
+		"description": "escalier de pierre entre deux murets fleuris",
+		"auteur": "Marian Florinel Condruz",
+		"lien_photo": "https://www.pexels.com/photo/stone-garden-steps-with-colorful-flowers-30498806/",
+		"source": "Pexels"
+	},
+	"bassin": {
+		"description": "bassin et cascade entre les rochers",
+		"auteur": "Liz Earl",
+		"lien_photo": "https://www.pexels.com/photo/pond-with-cascades-decorating-garden-18288723/",
+		"source": "Pexels"
+	},
+	"terrasse": {
+		"description": "terrasse en bois et chaises longues",
+		"auteur": "Diana ✨",
+		"lien_photo": "https://www.pexels.com/photo/tranquil-outdoor-deck-with-wooden-lounge-chairs-33312430/",
+		"source": "Pexels"
+	},
+	"eclairage": {
+		"description": "jardin éclairé à la nuit tombée",
+		"auteur": "David Pickup",
+		"lien_photo": "https://www.pexels.com/photo/cozy-backyard-garden-illuminated-at-night-37460233/",
+		"source": "Pexels"
+	},
+	"massifs": {
+		"description": "massifs et graminées devant une maison",
+		"auteur": "Mingyang LIU",
+		"lien_photo": "https://www.pexels.com/photo/modern-suburban-house-with-lush-landscaping-33350017/",
+		"source": "Pexels"
+	},
+	"plantation": {
+		"description": "mains qui plantent un jeune plant",
+		"auteur": "Greta Hoffman",
+		"lien_photo": "https://www.pexels.com/photo/person-planting-a-green-plant-on-the-soil-7728921/",
+		"source": "Pexels"
+	}
+}

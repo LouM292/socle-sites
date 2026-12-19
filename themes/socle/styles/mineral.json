@@ -1,0 +1,240 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/theme.json",
+  "version": 3,
+  "title": "Minéral",
+  "settings": {
+    "layout": {
+      "contentSize": "760px",
+      "wideSize": "1360px"
+    },
+    "color": {
+      "palette": [
+        {
+          "slug": "base",
+          "name": "Fond (graphite)",
+          "color": "#141613"
+        },
+        {
+          "slug": "base-2",
+          "name": "Fond secondaire (graphite clair)",
+          "color": "#1e211c"
+        },
+        {
+          "slug": "contrast",
+          "name": "Texte (pierre)",
+          "color": "#e8e4da"
+        },
+        {
+          "slug": "muted",
+          "name": "Texte discret",
+          "color": "#a9ac9f"
+        },
+        {
+          "slug": "accent",
+          "name": "Accent (vert lichen)",
+          "color": "#c8d96f"
+        },
+        {
+          "slug": "accent-contrast",
+          "name": "Texte sur accent (graphite)",
+          "color": "#141613"
+        }
+      ]
+    },
+    "custom": {
+      "identite": "mineral",
+      "carte": {
+        "mer": "#1e211c",
+        "terre": "#2b2f28",
+        "limite": "#4b4f45",
+        "desservie": "#5d6638"
+      },
+      "filet": "#3a3e36",
+      "accentClair": "#c8d96f",
+      "etiquette": "#c8d96f",
+      "cuivre": "#c8d96f",
+      "rayon": "0px",
+      "claire": {
+        "fond": "#e8e4da",
+        "texte": "#141613",
+        "discret": "#4b4f45",
+        "accent": "#141613",
+        "filet": "#b9b5aa"
+      }
+    },
+    "typography": {
+      "fontFamilies": [
+        {
+          "slug": "texte",
+          "name": "Texte (Space Grotesk)",
+          "fontFamily": "\"Space Grotesk\", system-ui, -apple-system, \"Segoe UI\", Roboto, Arial, sans-serif",
+          "fontFace": [
+            {
+              "fontFamily": "Space Grotesk",
+              "fontStyle": "normal",
+              "fontWeight": "300 700",
+              "fontDisplay": "swap",
+              "src": [
+                "file:./assets/fonts/space-grotesk.woff2"
+              ]
+            }
+          ]
+        },
+        {
+          "slug": "titres",
+          "name": "Titres (Space Grotesk)",
+          "fontFamily": "\"Space Grotesk\", system-ui, -apple-system, \"Segoe UI\", Roboto, Arial, sans-serif"
+        },
+        {
+          "slug": "technique",
+          "name": "Étiquettes (JetBrains Mono)",
+          "fontFamily": "\"JetBrains Mono\", ui-monospace, Consolas, monospace",
+          "fontFace": [
+            {
+              "fontFamily": "JetBrains Mono",
+              "fontStyle": "normal",
+              "fontWeight": "400",
+              "fontDisplay": "swap",
+              "src": [
+                "file:./assets/fonts/jetbrains-mono-400.woff2"
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "styles": {
+    "spacing": {
+      "padding": {
+        "left": "clamp(1.25rem, 4vw, 3.5rem)",
+        "right": "clamp(1.25rem, 4vw, 3.5rem)"
+      }
+    },
+    "typography": {
+      "fontFamily": "var:preset|font-family|texte",
+      "fontSize": "1.0625rem",
+      "lineHeight": "1.55"
+    },
+    "elements": {
+      "heading": {
+        "typography": {
+          "fontFamily": "var:preset|font-family|titres",
+          "fontWeight": "400",
+          "lineHeight": "1.05",
+          "letterSpacing": "-0.03em"
+        }
+      },
+      "h1": {
+        "typography": {
+          "fontSize": "clamp(3rem, 9vw, 8rem)",
+          "fontWeight": "500",
+          "lineHeight": "0.86",
+          "letterSpacing": "-0.055em",
+          "textTransform": "uppercase"
+        }
+      },
+      "h2": {
+        "typography": {
+          "fontSize": "clamp(2rem, 3.6vw, 3.25rem)"
+        }
+      },
+      "h3": {
+        "typography": {
+          "fontSize": "1.5rem",
+          "fontWeight": "500",
+          "letterSpacing": "-0.02em"
+        }
+      },
+      "link": {
+        "color": {
+          "text": "var:preset|color|contrast"
+        },
+        ":hover": {
+          "color": {
+            "text": "var:preset|color|accent"
+          }
+        }
+      },
+      "button": {
+        "border": {
+          "radius": "0"
+        },
+        "typography": {
+          "fontFamily": "var:preset|font-family|technique",
+          "fontSize": "0.8125rem",
+          "fontWeight": "400",
+          "letterSpacing": "0.08em",
+          "textTransform": "uppercase"
+        },
+        "spacing": {
+          "padding": {
+            "top": "1rem",
+            "bottom": "1rem",
+            "left": "1.4rem",
+            "right": "1.4rem"
+          }
+        },
+        "color": {
+          "background": "var:preset|color|accent",
+          "text": "var:preset|color|accent-contrast"
+        },
+        ":hover": {
+          "color": {
+            "background": "var:preset|color|contrast",
+            "text": "var:preset|color|base"
+          }
+        }
+      }
+    },
+    "blocks": {
+      "core/site-title": {
+        "typography": {
+          "fontFamily": "var:preset|font-family|titres",
+          "fontWeight": "600",
+          "fontSize": "1.25rem",
+          "textTransform": "uppercase",
+          "letterSpacing": "0.32em"
+        },
+        "elements": {
+          "link": {
+            "color": {
+              "text": "var:preset|color|contrast"
+            },
+            "typography": {
+              "textDecoration": "none"
+            }
+          }
+        }
+      },
+      "core/navigation": {
+        "typography": {
+          "fontFamily": "var:preset|font-family|technique",
+          "fontSize": "0.8125rem",
+          "letterSpacing": "0.08em",
+          "textTransform": "uppercase"
+        }
+      },
+      "core/button": {
+        "variations": {
+          "outline": {
+            "border": {
+              "color": "currentColor",
+              "width": "1px",
+              "style": "solid"
+            },
+            "color": {
+              "background": "transparent",
+              "text": "var:preset|color|contrast"
+            }
+          }
+        }
+      },
+      "core/separator": {
+        "color": {
+          "text": "var(--wp--custom--filet)"
+        }
+      }
+    }
+  }
+}

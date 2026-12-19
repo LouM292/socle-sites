@@ -9,6 +9,7 @@ Usage :
     python scripts/photos-demo.py pexels pac <id> "description" "Auteur" <adresse de la page> [--ratio 4:3] [--haut 0.5]
 
 --haut : position verticale du recadrage (0 = garder le haut, 0.5 = centre, 1 = garder le bas).
+--demo=feuillance : range la photo dans la démo paysagiste (demo/feuillance/images) au lieu de Cuivrance.
 
 Clé : variable UNSPLASH_ACCESS_KEY (Access Key de l'application Unsplash).
 Sans elle, l'en-tête d'authentification doit être ajouté par le réseau.
@@ -24,8 +25,18 @@ import urllib.request
 from PIL import Image
 
 RACINE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-DOSSIER = os.path.join(RACINE, "plugins", "socle-fonctions", "demo", "images")
+DEMOS = os.path.join(RACINE, "plugins", "socle-fonctions", "demo")
+DOSSIER = os.path.join(DEMOS, "images")
 CREDITS = os.path.join(DOSSIER, "credits.json")
+
+
+def choisir_demo(demo):
+    """Cuivrance (par défaut) range ses photos dans demo/images, les autres démos dans demo/<nom>/images."""
+    global DOSSIER, CREDITS
+    if demo and demo != "cuivrance":
+        DOSSIER = os.path.join(DEMOS, demo, "images")
+        os.makedirs(DOSSIER, exist_ok=True)
+    CREDITS = os.path.join(DOSSIER, "credits.json")
 UTM = "utm_source=socle_demo&utm_medium=referral"
 
 
@@ -97,9 +108,11 @@ if __name__ == "__main__":
         chercher(sys.argv[2], int(sys.argv[3]) if len(sys.argv) > 3 else 1)
     elif len(sys.argv) >= 5 and sys.argv[1] == "importer":
         options = dict(arg.lstrip("-").split("=", 1) for arg in sys.argv[5:])
+        choisir_demo(options.get("demo"))
         importer(sys.argv[2], sys.argv[3], sys.argv[4], options.get("ratio", "4:3"), int(options.get("largeur", 1200)), float(options.get("haut", 0.5)))
     elif len(sys.argv) >= 7 and sys.argv[1] == "pexels":
         options = dict(arg.lstrip("-").split("=", 1) for arg in sys.argv[7:])
+        choisir_demo(options.get("demo"))
         importer_pexels(*sys.argv[2:7], options.get("ratio", "4:3"), int(options.get("largeur", 1200)), float(options.get("haut", 0.5)))
     else:
         print(__doc__)

@@ -82,6 +82,26 @@ add_action(
 	}
 );
 
+// Feuille propre à l'identité active, si elle en a une (assets/identites/<identité>.css) :
+// l'identité la déclare dans settings.custom.identite. Chargée sur le site et dans l'éditeur.
+add_action(
+	'enqueue_block_assets',
+	static function () {
+		$identite = sanitize_file_name( (string) wp_get_global_settings( array( 'custom', 'identite' ) ) );
+		$fichier  = "/assets/identites/$identite.css";
+		if ( '' === $identite || ! is_readable( get_template_directory() . $fichier ) ) {
+			return;
+		}
+		$version = wp_get_theme( 'socle' )->get( 'Version' );
+		// Sur le site, après la feuille commune (dans l'éditeur, elle est déjà chargée par add_editor_style).
+		$avant = is_admin() ? array() : array( 'socle' );
+		if ( $avant ) {
+			wp_register_style( 'socle', get_template_directory_uri() . '/assets/socle.css', array(), $version );
+		}
+		wp_enqueue_style( "socle-identite-$identite", get_template_directory_uri() . $fichier, $avant, $version );
+	}
+);
+
 // Précharge les polices du texte et des titres de l'identité active : texte affiché plus tôt, sans saut de mise en page.
 add_action(
 	'wp_head',

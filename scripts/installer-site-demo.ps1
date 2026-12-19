@@ -5,13 +5,22 @@
 #   .\scripts\installer-site-demo.ps1
 #   .\scripts\installer-site-demo.ps1 -Site "$env:USERPROFILE\Studio\demo-plombier"
 #   .\scripts\installer-site-demo.ps1 -Copie   # copie au lieu de lien, si le lien ne marche pas
+#   .\scripts\installer-site-demo.ps1 -Demo feuillance   # demo paysagiste, site Studio "demo-paysagiste"
 #
 # Prerequis : le site existe deja dans Studio, et la commande "studio" fonctionne.
 
 param(
-    [string]$Site = "$env:USERPROFILE\Studio\demo-plombier",
+    [ValidateSet('cuivrance', 'feuillance')]
+    [string]$Demo = 'cuivrance',
+    [string]$Site = '',
     [switch]$Copie
 )
+
+# Un site Studio par demo : demo-plombier (Cuivrance), demo-paysagiste (Feuillance).
+if (-not $Site) {
+    $Dossier = if ($Demo -eq 'feuillance') { 'demo-paysagiste' } else { 'demo-plombier' }
+    $Site = "$env:USERPROFILE\Studio\$Dossier"
+}
 
 $ErrorActionPreference = 'Stop'
 $Depot = Split-Path -Parent $PSScriptRoot
@@ -41,7 +50,7 @@ foreach ($l in $Liens) {
 
 studio wp --path $Site theme activate socle
 studio wp --path $Site plugin activate socle-fonctions
-studio wp --path $Site socle remplir-demo
+studio wp --path $Site socle remplir-demo --demo=$Demo
 studio wp --path $Site rewrite structure '/%postname%/'
 
 Write-Host ""
