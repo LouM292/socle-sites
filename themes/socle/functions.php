@@ -65,6 +65,20 @@ add_action(
 				'label' => __( 'Liste à coches', 'socle' ),
 			)
 		);
+		register_block_style(
+			'core/list',
+			array(
+				'name'  => 'pastilles',
+				'label' => __( 'Pastilles', 'socle' ),
+			)
+		);
+		register_block_style(
+			'core/heading',
+			array(
+				'name'  => 'filet',
+				'label' => __( 'Titre avec filet', 'socle' ),
+			)
+		);
 	}
 );
 

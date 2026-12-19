@@ -15,6 +15,7 @@
 	<!-- Nom imposé par WordPress pour les dépendances d'un script de bloc. -->
 	<rule ref="WordPress.Files.FileName.NotHyphenatedLowercase">
 		<exclude-pattern>*/blocks/*/editor.asset.php</exclude-pattern>
+		<exclude-pattern>*/blocks/*/view.asset.php</exclude-pattern>
 	</rule>
 	<rule ref="PHPCompatibilityWP"/>
 	<rule ref="WordPress.WP.I18n">
