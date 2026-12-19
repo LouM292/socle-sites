@@ -3,15 +3,15 @@
 .socle-zone svg { display: block; width: 100%; height: auto; overflow: hidden; }
 .socle-zone__cadre { fill: none; stroke: currentColor; stroke-opacity: .25; }
 .socle-zone__grille { stroke: currentColor; stroke-opacity: .08; }
-.socle-zone__rayon { fill: var(--wp--preset--color--accent); fill-opacity: .08; stroke: var(--wp--preset--color--accent); stroke-width: 1.5; }
+.socle-zone__rayon { fill: var(--wp--custom--cuivre, var(--wp--preset--color--accent)); fill-opacity: .08; stroke: var(--wp--custom--cuivre, var(--wp--preset--color--accent)); stroke-width: 1.5; }
 .socle-zone__point { fill: currentColor; }
-.socle-zone__point--centre { fill: var(--wp--preset--color--accent); }
+.socle-zone__point--centre { fill: var(--wp--custom--cuivre, var(--wp--preset--color--accent)); }
 .socle-zone__nom { fill: currentColor; font-family: var(--wp--preset--font-family--technique, monospace); font-size: 11px; letter-spacing: .06em; text-transform: uppercase; }
 .socle-zone__nom--centre { font-size: 14px; font-weight: 700; }
 .socle-zone__legende { fill: currentColor; font-family: var(--wp--preset--font-family--technique, monospace); font-size: 10px; letter-spacing: .08em; }
 .socle-zone__echelle { stroke: currentColor; stroke-width: 1.5; }
 .socle-zone__liste { list-style: none; padding: 0; margin: 1.25rem 0 0; display: flex; flex-wrap: wrap; gap: .35rem 1.25rem; }
-.socle-zone__liste li::before { content: "·"; margin-right: .5rem; color: var(--wp--preset--color--accent); font-weight: 700; }
+.socle-zone__liste li::before { content: "·"; margin-right: .5rem; color: var(--wp--custom--cuivre, var(--wp--preset--color--accent)); font-weight: 700; }
 /* Fond de carte réel (wp socle carte) : mer, terre, communes desservies. */
 .socle-zone--fond .socle-zone__grille { display: none; }
 .socle-zone__mer { fill: var(--wp--custom--carte--mer, color-mix(in srgb, currentColor 4%, transparent)); }
