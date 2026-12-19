@@ -1,7 +1,9 @@
-<!-- wp:group {"align":"full","className":"socle-accroche","style":{"spacing":{"padding":{"top":"var:preset|spacing|50","bottom":"var:preset|spacing|50"}}},"layout":{"type":"constrained"}} -->
-<div class="wp-block-group alignfull socle-accroche" style="padding-top:var(--wp--preset--spacing--50);padding-bottom:var(--wp--preset--spacing--50)">
-<!-- wp:group {"align":"wide","layout":{"type":"default"}} -->
-<div class="wp-block-group alignwide">
+<!-- wp:group {"align":"full","className":"socle-accroche socle-entete-page","style":{"spacing":{"padding":{"top":"var:preset|spacing|50","bottom":"var:preset|spacing|50"}}},"layout":{"type":"constrained"}} -->
+<div class="wp-block-group alignfull socle-accroche socle-entete-page" style="padding-top:var(--wp--preset--spacing--50);padding-bottom:var(--wp--preset--spacing--50)">
+<!-- wp:columns {"verticalAlignment":"center","align":"wide","style":{"spacing":{"blockGap":{"left":"var:preset|spacing|60"}}}} -->
+<div class="wp-block-columns alignwide are-vertically-aligned-center">
+<!-- wp:column {"verticalAlignment":"center","width":"58%"} -->
+<div class="wp-block-column is-vertically-aligned-center" style="flex-basis:58%">
 <!-- wp:paragraph {"className":"is-style-etiquette"} -->
 <p class="is-style-etiquette">Prestations</p>
 <!-- /wp:paragraph -->
@@ -21,24 +23,62 @@
 <!-- /wp:button -->
 </div>
 <!-- /wp:buttons -->
+<!-- wp:list {"className":"is-style-pastilles socle-puces"} -->
+<ul class="wp-block-list is-style-pastilles socle-puces">
+<!-- wp:list-item -->
+<li>Urgences 7 j/7</li>
+<!-- /wp:list-item -->
+<!-- wp:list-item -->
+<li>Devis gratuit</li>
+<!-- /wp:list-item -->
+<!-- wp:list-item -->
+<li>Garantie décennale</li>
+<!-- /wp:list-item -->
+</ul>
+<!-- /wp:list -->
 </div>
-<!-- /wp:group -->
+<!-- /wp:column -->
+<!-- wp:column {"verticalAlignment":"center","width":"42%","className":"socle-entete-page__visuel"} -->
+<div class="wp-block-column is-vertically-aligned-center socle-entete-page__visuel" style="flex-basis:42%">
+<!-- wp:image {"id":{{id:plancher}},"sizeSlug":"large","linkDestination":"none"} -->
+<figure class="wp-block-image size-large"><img src="{{image:plancher}}" alt="{{alt:plancher}}" class="wp-image-{{id:plancher}}"/><figcaption class="wp-element-caption">{{legende:plancher}}</figcaption></figure>
+<!-- /wp:image -->
+</div>
+<!-- /wp:column -->
+</div>
+<!-- /wp:columns -->
 </div>
 <!-- /wp:group -->
 
-<!-- wp:group {"anchor":"depannage","align":"full","style":{"spacing":{"padding":{"top":"var:preset|spacing|60","bottom":"var:preset|spacing|60"}}},"layout":{"type":"constrained"}} -->
-<div id="depannage" class="wp-block-group alignfull" style="padding-top:var(--wp--preset--spacing--60);padding-bottom:var(--wp--preset--spacing--60)">
-<!-- wp:heading -->
-<h2 class="wp-block-heading">Dépannage et fuites</h2>
+<!-- wp:group {"align":"full","backgroundColor":"base-2","style":{"spacing":{"padding":{"top":"var:preset|spacing|60","bottom":"var:preset|spacing|60"}}},"layout":{"type":"constrained"}} -->
+<div class="wp-block-group alignfull has-base-2-background-color has-background" style="padding-top:var(--wp--preset--spacing--60);padding-bottom:var(--wp--preset--spacing--60)">
+<!-- wp:group {"anchor":"depannage","align":"wide","className":"socle-service","layout":{"type":"default"}} -->
+<div id="depannage" class="wp-block-group alignwide socle-service">
+<!-- wp:columns {"verticalAlignment":"center","align":"wide","className":"socle-media-texte","style":{"spacing":{"blockGap":{"left":"var:preset|spacing|60"}}}} -->
+<div class="wp-block-columns alignwide are-vertically-aligned-center socle-media-texte">
+<!-- wp:column {"verticalAlignment":"center","width":"50%","className":"socle-media-texte__visuel"} -->
+<div class="wp-block-column is-vertically-aligned-center socle-media-texte__visuel" style="flex-basis:50%">
+<!-- wp:image {"id":{{id:fuite}},"sizeSlug":"large","linkDestination":"none"} -->
+<figure class="wp-block-image size-large"><img src="{{image:fuite}}" alt="{{alt:fuite}}" class="wp-image-{{id:fuite}}"/><figcaption class="wp-element-caption">{{legende:fuite}}</figcaption></figure>
+<!-- /wp:image -->
+</div>
+<!-- /wp:column -->
+<!-- wp:column {"verticalAlignment":"center","width":"50%"} -->
+<div class="wp-block-column is-vertically-aligned-center" style="flex-basis:50%">
+<!-- wp:paragraph {"className":"is-style-etiquette"} -->
+<p class="is-style-etiquette">01 — Dépannage</p>
+<!-- /wp:paragraph -->
+<!-- wp:heading {"className":"is-style-filet"} -->
+<h2 class="wp-block-heading is-style-filet">Dépannage et fuites</h2>
 <!-- /wp:heading -->
 <!-- wp:paragraph -->
-<p>Une fuite, un WC bouché, plus d’eau chaude ? Nous intervenons sous 24 h dans toute la zone, 7 jours sur 7 pour les urgences.</p>
+<p>Une fuite, un WC bouché, plus d’eau chaude ? Nous intervenons <strong>sous 24 h</strong> dans toute la zone, 7 jours sur 7 pour les urgences.</p>
 <!-- /wp:paragraph -->
 <!-- wp:paragraph -->
-<p>Sur place, nous cherchons la cause avant de réparer, et nous annonçons le prix avant d’intervenir.</p>
+<p>Sur place, nous cherchons la cause avant de réparer, et nous <strong>annonçons le prix avant d’intervenir</strong>.</p>
 <!-- /wp:paragraph -->
-<!-- wp:list {"className":"is-style-coches"} -->
-<ul class="wp-block-list is-style-coches">
+<!-- wp:list {"className":"is-style-coches socle-coches-2col"} -->
+<ul class="wp-block-list is-style-coches socle-coches-2col">
 <!-- wp:list-item -->
 <li>Recherche et réparation de fuite</li>
 <!-- /wp:list-item -->
@@ -49,23 +89,48 @@
 <li>Dépannage de chauffe-eau et de chaudière</li>
 <!-- /wp:list-item -->
 <!-- wp:list-item -->
-<li>Remplacement de robinetterie et de mécanismes de chasse</li>
+<li>Robinetterie et mécanismes de chasse</li>
 <!-- /wp:list-item -->
 </ul>
 <!-- /wp:list -->
+<!-- wp:buttons -->
+<div class="wp-block-buttons">
+<!-- wp:button {"className":"socle-appel","metadata":{"bindings":{"url":{"source":"socle/infos","args":{"key":"telephone_lien"}}}}} -->
+<div class="wp-block-button socle-appel"><a class="wp-block-button__link wp-element-button" href="#">Appeler pour une urgence</a></div>
+<!-- /wp:button -->
+</div>
+<!-- /wp:buttons -->
+</div>
+<!-- /wp:column -->
+</div>
+<!-- /wp:columns -->
 </div>
 <!-- /wp:group -->
 
-<!-- wp:group {"anchor":"chauffage","align":"full","className":"is-style-section-claire","style":{"spacing":{"padding":{"top":"var:preset|spacing|60","bottom":"var:preset|spacing|60"}}},"layout":{"type":"constrained"}} -->
-<div id="chauffage" class="wp-block-group alignfull is-style-section-claire" style="padding-top:var(--wp--preset--spacing--60);padding-bottom:var(--wp--preset--spacing--60)">
-<!-- wp:heading -->
-<h2 class="wp-block-heading">Chauffage et pompes à chaleur</h2>
+<!-- wp:group {"anchor":"chauffage","align":"wide","className":"socle-service","layout":{"type":"default"}} -->
+<div id="chauffage" class="wp-block-group alignwide socle-service">
+<!-- wp:columns {"verticalAlignment":"center","align":"wide","className":"socle-media-texte socle-media-texte--inverse","style":{"spacing":{"blockGap":{"left":"var:preset|spacing|60"}}}} -->
+<div class="wp-block-columns alignwide are-vertically-aligned-center socle-media-texte socle-media-texte--inverse">
+<!-- wp:column {"verticalAlignment":"center","width":"50%","className":"socle-media-texte__visuel"} -->
+<div class="wp-block-column is-vertically-aligned-center socle-media-texte__visuel" style="flex-basis:50%">
+<!-- wp:image {"id":{{id:chauffage}},"sizeSlug":"large","linkDestination":"none"} -->
+<figure class="wp-block-image size-large"><img src="{{image:chauffage}}" alt="{{alt:chauffage}}" class="wp-image-{{id:chauffage}}"/><figcaption class="wp-element-caption">{{legende:chauffage}}</figcaption></figure>
+<!-- /wp:image -->
+</div>
+<!-- /wp:column -->
+<!-- wp:column {"verticalAlignment":"center","width":"50%"} -->
+<div class="wp-block-column is-vertically-aligned-center" style="flex-basis:50%">
+<!-- wp:paragraph {"className":"is-style-etiquette"} -->
+<p class="is-style-etiquette">02 — Chauffage</p>
+<!-- /wp:paragraph -->
+<!-- wp:heading {"className":"is-style-filet"} -->
+<h2 class="wp-block-heading is-style-filet">Chauffage et pompes à chaleur</h2>
 <!-- /wp:heading -->
 <!-- wp:paragraph -->
-<p>Remplacer une vieille chaudière, passer à la pompe à chaleur, entretenir son installation : nous vous conseillons la solution adaptée à votre logement et à votre budget.</p>
+<p>Remplacer une vieille chaudière, passer à la pompe à chaleur, entretenir son installation : nous vous conseillons <strong>la solution adaptée à votre logement et à votre budget</strong>, aides comprises.</p>
 <!-- /wp:paragraph -->
-<!-- wp:list {"className":"is-style-coches"} -->
-<ul class="wp-block-list is-style-coches">
+<!-- wp:list {"className":"is-style-coches socle-coches-2col"} -->
+<ul class="wp-block-list is-style-coches socle-coches-2col">
 <!-- wp:list-item -->
 <li>Pompes à chaleur air-eau</li>
 <!-- /wp:list-item -->
@@ -80,57 +145,80 @@
 <!-- /wp:list-item -->
 </ul>
 <!-- /wp:list -->
-<!-- wp:paragraph -->
-<p><a href="/prestations/pompe-a-chaleur/">Tout savoir sur l’installation d’une pompe à chaleur →</a></p>
+<!-- wp:paragraph {"className":"socle-lien-fleche"} -->
+<p class="socle-lien-fleche"><a href="/prestations/pompe-a-chaleur/">Tout savoir sur l’installation d’une pompe à chaleur</a></p>
 <!-- /wp:paragraph -->
+</div>
+<!-- /wp:column -->
+</div>
+<!-- /wp:columns -->
 </div>
 <!-- /wp:group -->
 
-<!-- wp:group {"anchor":"salles-de-bains","align":"full","style":{"spacing":{"padding":{"top":"var:preset|spacing|60","bottom":"var:preset|spacing|60"}}},"layout":{"type":"constrained"}} -->
-<div id="salles-de-bains" class="wp-block-group alignfull" style="padding-top:var(--wp--preset--spacing--60);padding-bottom:var(--wp--preset--spacing--60)">
-<!-- wp:heading -->
-<h2 class="wp-block-heading">Salles de bains</h2>
+<!-- wp:group {"anchor":"salles-de-bains","align":"wide","className":"socle-service","layout":{"type":"default"}} -->
+<div id="salles-de-bains" class="wp-block-group alignwide socle-service">
+<!-- wp:columns {"verticalAlignment":"center","align":"wide","className":"socle-media-texte","style":{"spacing":{"blockGap":{"left":"var:preset|spacing|60"}}}} -->
+<div class="wp-block-columns alignwide are-vertically-aligned-center socle-media-texte">
+<!-- wp:column {"verticalAlignment":"center","width":"50%","className":"socle-media-texte__visuel"} -->
+<div class="wp-block-column is-vertically-aligned-center socle-media-texte__visuel" style="flex-basis:50%">
+<!-- wp:image {"id":{{id:sdb-apres}},"sizeSlug":"large","linkDestination":"none"} -->
+<figure class="wp-block-image size-large"><img src="{{image:sdb-apres}}" alt="{{alt:sdb-apres}}" class="wp-image-{{id:sdb-apres}}"/><figcaption class="wp-element-caption">{{legende:sdb-apres}}</figcaption></figure>
+<!-- /wp:image -->
+</div>
+<!-- /wp:column -->
+<!-- wp:column {"verticalAlignment":"center","width":"50%"} -->
+<div class="wp-block-column is-vertically-aligned-center" style="flex-basis:50%">
+<!-- wp:paragraph {"className":"is-style-etiquette"} -->
+<p class="is-style-etiquette">03 — Salles de bains</p>
+<!-- /wp:paragraph -->
+<!-- wp:heading {"className":"is-style-filet"} -->
+<h2 class="wp-block-heading is-style-filet">Salles de bains</h2>
 <!-- /wp:heading -->
 <!-- wp:paragraph -->
-<p>De la simple douche à l’italienne à la rénovation complète, nous coordonnons le chantier de bout en bout, avec un planning annoncé dès le devis.</p>
+<p>De la simple douche à l’italienne à la rénovation complète, nous coordonnons le chantier de bout en bout, avec <strong>un planning annoncé dès le devis</strong>.</p>
 <!-- /wp:paragraph -->
-<!-- wp:list {"className":"is-style-coches"} -->
-<ul class="wp-block-list is-style-coches">
+<!-- wp:list {"className":"is-style-coches socle-coches-2col"} -->
+<ul class="wp-block-list is-style-coches socle-coches-2col">
 <!-- wp:list-item -->
 <li>Douche à l’italienne</li>
 <!-- /wp:list-item -->
 <!-- wp:list-item -->
-<li>Adaptation pour les personnes âgées ou à mobilité réduite</li>
+<li>Adaptation pour les seniors</li>
 <!-- /wp:list-item -->
 <!-- wp:list-item -->
 <li>Rénovation complète clé en main</li>
 <!-- /wp:list-item -->
 <!-- wp:list-item -->
-<li>Remplacement de baignoire par une douche</li>
+<li>Baignoire remplacée par une douche</li>
 <!-- /wp:list-item -->
 </ul>
 <!-- /wp:list -->
+<!-- wp:paragraph {"className":"socle-lien-fleche"} -->
+<p class="socle-lien-fleche"><a href="/realisations/salle-de-bains-des-annees-70-renovee-de-a-a-z/">Voir une rénovation avant / après</a></p>
+<!-- /wp:paragraph -->
+</div>
+<!-- /wp:column -->
+</div>
+<!-- /wp:columns -->
+</div>
+<!-- /wp:group -->
 </div>
 <!-- /wp:group -->
 
 <!-- wp:group {"align":"full","className":"is-style-section-claire","style":{"spacing":{"padding":{"top":"var:preset|spacing|60","bottom":"var:preset|spacing|60"}}},"layout":{"type":"constrained"}} -->
 <div class="wp-block-group alignfull is-style-section-claire" style="padding-top:var(--wp--preset--spacing--60);padding-bottom:var(--wp--preset--spacing--60)">
-<!-- wp:group {"align":"wide","className":"socle-entete-section","layout":{"type":"flex","flexWrap":"wrap","justifyContent":"space-between","verticalAlignment":"bottom"}} -->
-<div class="wp-block-group alignwide socle-entete-section">
-<!-- wp:heading -->
-<h2 class="wp-block-heading">Comment ça se passe</h2>
-<!-- /wp:heading -->
-<!-- wp:paragraph {"className":"is-style-etiquette"} -->
-<p class="is-style-etiquette">En 3 étapes</p>
+<!-- wp:paragraph {"align":"center","className":"is-style-etiquette"} -->
+<p class="has-text-align-center is-style-etiquette">En 3 étapes</p>
 <!-- /wp:paragraph -->
-</div>
-<!-- /wp:group -->
-<!-- wp:columns {"align":"wide","className":"socle-cartes"} -->
-<div class="wp-block-columns alignwide socle-cartes">
+<!-- wp:heading {"textAlign":"center","className":"is-style-filet"} -->
+<h2 class="wp-block-heading has-text-align-center is-style-filet">Comment ça se passe</h2>
+<!-- /wp:heading -->
+<!-- wp:columns {"align":"wide","className":"socle-etapes","style":{"spacing":{"blockGap":{"left":"var:preset|spacing|40"},"margin":{"top":"var:preset|spacing|50"}}}} -->
+<div class="wp-block-columns alignwide socle-etapes" style="margin-top:var(--wp--preset--spacing--50)">
 <!-- wp:column -->
 <div class="wp-block-column">
-<!-- wp:paragraph {"className":"is-style-etiquette"} -->
-<p class="is-style-etiquette">01</p>
+<!-- wp:paragraph {"className":"socle-etape__numero"} -->
+<p class="socle-etape__numero">1</p>
 <!-- /wp:paragraph -->
 <!-- wp:heading {"level":3} -->
 <h3 class="wp-block-heading">Vous appelez ou demandez un devis</h3>
@@ -142,8 +230,8 @@
 <!-- /wp:column -->
 <!-- wp:column -->
 <div class="wp-block-column">
-<!-- wp:paragraph {"className":"is-style-etiquette"} -->
-<p class="is-style-etiquette">02</p>
+<!-- wp:paragraph {"className":"socle-etape__numero"} -->
+<p class="socle-etape__numero">2</p>
 <!-- /wp:paragraph -->
 <!-- wp:heading {"level":3} -->
 <h3 class="wp-block-heading">Nous venons voir</h3>
@@ -155,8 +243,8 @@
 <!-- /wp:column -->
 <!-- wp:column -->
 <div class="wp-block-column">
-<!-- wp:paragraph {"className":"is-style-etiquette"} -->
-<p class="is-style-etiquette">03</p>
+<!-- wp:paragraph {"className":"socle-etape__numero"} -->
+<p class="socle-etape__numero">3</p>
 <!-- /wp:paragraph -->
 <!-- wp:heading {"level":3} -->
 <h3 class="wp-block-heading">Nous réalisons</h3>
@@ -171,11 +259,32 @@
 </div>
 <!-- /wp:group -->
 
-<!-- wp:group {"align":"full","style":{"spacing":{"padding":{"top":"var:preset|spacing|60","bottom":"var:preset|spacing|60"}}},"layout":{"type":"constrained"}} -->
-<div class="wp-block-group alignfull" style="padding-top:var(--wp--preset--spacing--60);padding-bottom:var(--wp--preset--spacing--60)">
-<!-- wp:heading -->
-<h2 class="wp-block-heading">Questions fréquentes</h2>
+<!-- wp:group {"align":"full","backgroundColor":"base-2","style":{"spacing":{"padding":{"top":"var:preset|spacing|60","bottom":"var:preset|spacing|60"}}},"layout":{"type":"constrained"}} -->
+<div class="wp-block-group alignfull has-base-2-background-color has-background" style="padding-top:var(--wp--preset--spacing--60);padding-bottom:var(--wp--preset--spacing--60)">
+<!-- wp:columns {"align":"wide","style":{"spacing":{"blockGap":{"left":"var:preset|spacing|60"}}}} -->
+<div class="wp-block-columns alignwide">
+<!-- wp:column {"width":"38%"} -->
+<div class="wp-block-column" style="flex-basis:38%">
+<!-- wp:paragraph {"className":"is-style-etiquette"} -->
+<p class="is-style-etiquette">Questions fréquentes</p>
+<!-- /wp:paragraph -->
+<!-- wp:heading {"className":"is-style-filet"} -->
+<h2 class="wp-block-heading is-style-filet">Vos questions, nos réponses</h2>
 <!-- /wp:heading -->
+<!-- wp:paragraph -->
+<p>Une autre question ? Le plus simple est de nous appeler : nous répondons tout de suite.</p>
+<!-- /wp:paragraph -->
+<!-- wp:buttons -->
+<div class="wp-block-buttons">
+<!-- wp:button {"className":"socle-appel","metadata":{"bindings":{"url":{"source":"socle/infos","args":{"key":"telephone_lien"}}}}} -->
+<div class="wp-block-button socle-appel"><a class="wp-block-button__link wp-element-button" href="#">Nous appeler</a></div>
+<!-- /wp:button -->
+</div>
+<!-- /wp:buttons -->
+</div>
+<!-- /wp:column -->
+<!-- wp:column {"width":"62%"} -->
+<div class="wp-block-column" style="flex-basis:62%">
 <!-- wp:group {"className":"socle-faq","layout":{"type":"constrained"}} -->
 <div class="wp-block-group socle-faq">
 <!-- wp:details -->
@@ -208,6 +317,10 @@
 <!-- /wp:details -->
 </div>
 <!-- /wp:group -->
+</div>
+<!-- /wp:column -->
+</div>
+<!-- /wp:columns -->
 </div>
 <!-- /wp:group -->
 
