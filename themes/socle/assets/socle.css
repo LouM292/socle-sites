@@ -57,8 +57,8 @@
 .is-style-coches li { position: relative; padding-left: 1.75rem; margin-bottom: .6rem; }
 .is-style-coches li::before {
 	content: ""; position: absolute; left: 0; top: .45em; width: .8rem; height: .45rem;
-	border-left: 2px solid var(--wp--custom--etiquette, var(--wp--preset--color--accent));
-	border-bottom: 2px solid var(--wp--custom--etiquette, var(--wp--preset--color--accent));
+	border-left: 2px solid var(--wp--custom--cuivre, var(--wp--custom--etiquette, var(--wp--preset--color--accent)));
+	border-bottom: 2px solid var(--wp--custom--cuivre, var(--wp--custom--etiquette, var(--wp--preset--color--accent)));
 	transform: rotate(-45deg);
 }
 
@@ -146,15 +146,15 @@
 /* Titre souligné d'un court filet d'accent (style « Titre avec filet »). */
 .wp-block-heading.is-style-filet::after {
 	content: ""; display: block; width: 3rem; height: 3px; margin-top: .75rem;
-	background: var(--wp--custom--etiquette, var(--wp--preset--color--accent));
+	background: var(--wp--custom--cuivre, var(--wp--custom--etiquette, var(--wp--preset--color--accent)));
 }
 .wp-block-heading.is-style-filet.has-text-align-center::after { margin-inline: auto; }
 
 /* Pictogrammes : une classe socle-icone-<nom> sur un groupe ou un paragraphe
-   (maison, equipe, zone, garantie, horloge, cle). Le dessin prend la couleur d'accent. */
+   (maison, equipe, zone, garantie, horloge, cle, devis, proprete, feuille). Le dessin prend la couleur d'accent. */
 :where([class*="socle-icone-"])::before {
 	content: ""; display: block; flex: none; width: 2.5rem; height: 2.5rem; margin-bottom: .75rem;
-	background: var(--wp--custom--etiquette, var(--wp--preset--color--accent));
+	background: var(--wp--custom--cuivre, var(--wp--custom--etiquette, var(--wp--preset--color--accent)));
 	-webkit-mask: var(--socle-icone) center / contain no-repeat; mask: var(--socle-icone) center / contain no-repeat;
 }
 .socle-icone-maison { --socle-icone: url(icones/maison.svg); }
@@ -163,6 +163,9 @@
 .socle-icone-garantie { --socle-icone: url(icones/garantie.svg); }
 .socle-icone-horloge { --socle-icone: url(icones/horloge.svg); }
 .socle-icone-cle { --socle-icone: url(icones/cle.svg); }
+.socle-icone-devis { --socle-icone: url(icones/devis.svg); }
+.socle-icone-proprete { --socle-icone: url(icones/proprete.svg); }
+.socle-icone-feuille { --socle-icone: url(icones/feuille.svg); }
 
 /* Chiffres clés : cartes avec pictogramme, chiffre et libellé. */
 .socle-chiffres > .wp-block-column {
@@ -178,7 +181,7 @@
 .socle-photo-badges .socle-badge-flottant {
 	display: grid; grid-template-columns: auto 1fr; column-gap: .75rem; align-items: center;
 	margin: .75rem 0 0; padding: .7rem 1rem; line-height: 1.3; font-size: .9rem; color: var(--wp--preset--color--muted);
-	background: var(--wp--preset--color--base); border: 1px solid var(--wp--preset--color--accent);
+	background: var(--wp--preset--color--base-2); border: 1px solid var(--wp--custom--filet); border-left: 3px solid var(--wp--custom--cuivre, var(--wp--preset--color--accent)); border-radius: var(--wp--custom--rayon, 0);
 	box-shadow: 0 .75rem 1.5rem rgb(0 0 0 / .25);
 }
 .socle-photo-badges .socle-badge-flottant::before { grid-row: span 2; width: 1.75rem; height: 1.75rem; margin: 0; }
@@ -204,9 +207,80 @@
 .socle-chantier-une .socle-avant-apres figcaption { padding: 0 var(--wp--preset--spacing--30) var(--wp--preset--spacing--30); }
 @media (min-width: 782px) {
 	.socle-chantier-une > .wp-block-column:last-child { padding-left: 0; }
-	.socle-chantier-une .socle-avant-apres figcaption { padding: 0; }
+	.socle-chantier-une .socle-avant-apres figcaption { padding: .25rem var(--wp--preset--spacing--30) .75rem; }
 }
 
 /* Marques posées : liste en texte, sans logo. */
 .socle-marques p { max-width: 44rem; margin-inline: auto; }
 .socle-marques .socle-marques__note { font-size: .875rem; color: var(--wp--custom--claire--discret, var(--wp--preset--color--muted)); }
+
+/* ——— Cartes modernes (identités qui définissent --wp--custom--rayon) ——— */
+
+/* Prestations : cartes avec photo, titre, texte et lien fléché. */
+.socle-services > .wp-block-column {
+	display: flex; flex-direction: column; overflow: hidden;
+	background: var(--wp--preset--color--base-2); border: 1px solid var(--wp--custom--filet);
+	border-radius: var(--wp--custom--rayon, 0); box-shadow: 0 1px 2px rgb(14 26 43 / .06);
+}
+.socle-services > .wp-block-column > * { margin-inline: var(--wp--preset--spacing--40); }
+.socle-services .wp-block-image { position: relative; margin: 0 0 var(--wp--preset--spacing--30) !important; }
+.socle-services .wp-block-image img { display: block; width: 100%; aspect-ratio: 16 / 10; object-fit: cover; }
+.socle-services .wp-block-image figcaption {
+	position: absolute; right: .5rem; bottom: .5rem; margin: 0; padding: .15rem .45rem; font-size: .7rem;
+	background: rgb(255 255 255 / .9); color: #0e1a2b; border-radius: 4px;
+}
+.socle-services .wp-block-image figcaption a { color: inherit; }
+.socle-services h3 { margin-block: 0 .5rem; font-size: 1.35rem; }
+.socle-services p { margin-block: 0 .75rem; }
+.socle-services .socle-lien-fleche { margin-top: auto; padding-bottom: var(--wp--preset--spacing--40); }
+@media (prefers-reduced-motion: no-preference) {
+	.socle-services > .wp-block-column { transition: transform .2s ease, box-shadow .2s ease; }
+	.socle-services > .wp-block-column:hover { transform: translateY(-3px); box-shadow: 0 .75rem 1.75rem rgb(14 26 43 / .12); }
+}
+
+/* Lien fléché : texte en gras, flèche qui glisse au survol. */
+.socle-lien-fleche a { font-weight: 700; text-decoration: none; }
+.socle-lien-fleche a::after { content: "→"; display: inline-block; margin-left: .35em; transition: transform .15s ease; }
+.socle-lien-fleche a:hover, .socle-lien-fleche a:focus-visible { text-decoration: underline; }
+.socle-lien-fleche a:hover::after { transform: translateX(3px); }
+
+/* Atouts : pictogramme à gauche, titre et phrase à droite. */
+.socle-atouts > .wp-block-column {
+	display: flex; gap: .85rem; align-items: flex-start; padding: var(--wp--preset--spacing--30);
+	background: var(--wp--preset--color--base-2); border-radius: var(--wp--custom--rayon, 0);
+}
+.socle-atouts > .wp-block-column::before { width: 2rem; height: 2rem; margin: 0; }
+.socle-atouts p { margin: 0; line-height: 1.4; }
+.socle-atouts strong { display: block; margin-bottom: .15rem; }
+
+/* Avis : cartes blanches, guillemet d'accent. */
+.socle-avis > .wp-block-column {
+	position: relative; padding: var(--wp--preset--spacing--40);
+	background: var(--wp--preset--color--base-2); border: 1px solid var(--wp--custom--filet);
+	border-radius: var(--wp--custom--rayon, 0);
+}
+.socle-avis > .wp-block-column::before {
+	content: "“"; display: block; height: 2.25rem; margin-bottom: .25rem;
+	font-family: Georgia, serif; font-size: 4.5rem; line-height: 1;
+	color: var(--wp--custom--cuivre, var(--wp--preset--color--accent));
+}
+.socle-avis .wp-block-quote { border: 0; padding: 0; margin: 0; font-size: 1.15rem; line-height: 1.5; }
+.socle-avis .wp-block-quote cite {
+	display: block; margin-top: var(--wp--preset--spacing--30); padding-top: var(--wp--preset--spacing--30);
+	border-top: 1px solid var(--wp--custom--filet); font-size: .9rem; font-style: normal; font-weight: 600;
+}
+
+/* Coins arrondis communs (images, cartes) selon l'identité. */
+.socle-chiffres > .wp-block-column,
+.socle-chantier-une,
+.socle-photo-badges .wp-block-image img,
+.socle-illustration img,
+.socle-realisations .wp-block-post-featured-image img,
+.socle-avant-apres__photo { border-radius: var(--wp--custom--rayon, 0); }
+.socle-chantier-une { overflow: hidden; }
+.socle-avant-apres.est-actif .socle-avant-apres__cadre { border-radius: var(--wp--custom--rayon, 0); }
+.socle-avant-apres.est-actif .socle-avant-apres__photo { border-radius: 0; }
+.socle-chiffres > .wp-block-column { background: color-mix(in srgb, var(--wp--preset--color--base-2) 55%, transparent); }
+
+/* Sections pleine largeur collées les unes aux autres (pas de bande de fond entre deux sections). */
+:where(.wp-block-post-content, .entry-content) > .alignfull { margin-block: 0; }

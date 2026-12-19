@@ -34,7 +34,7 @@ Puis `studio wp --path "$env:USERPROFILE\Studio\demo-plombier" socle remplir-dem
 - SEO de base sans extension : description de page tirée de l'extrait, plan du site nettoyé, données structurées (type réglable, `Plumber` pour la démo).
 - Mode démo : bandeau, exclusion des moteurs de recherche, avertissement sur le formulaire.
 - Sécurité : édition de fichiers désactivée, XML-RPC coupé, mises à jour automatiques forcées.
-- Deux identités : « Cuivre et encre » (charte de la démo) et « Clair et net » (couleurs seulement).
+- Trois identités : « Ciel et encre » (charte de la démo depuis le 19/12 : bleu ciel #AEC2E3, bleu encre, blanc, touches de cuivre, coins arrondis), « Cuivre et encre » (ancienne charte sombre) et « Clair et net » (couleurs seulement). `socle remplir-demo --identite=cuivre-encre` remet l'ancienne.
 
 ## Démo Cuivrance
 

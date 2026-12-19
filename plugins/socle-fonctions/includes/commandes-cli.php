@@ -643,7 +643,7 @@ WP_CLI::add_command(
 	 * [--identite=<identite>]
 	 * : Identité du thème à appliquer (fichier styles/<identite>.json).
 	 * ---
-	 * default: cuivre-encre
+	 * default: ciel-encre
 	 * ---
 	 *
 	 * @param array $args       Arguments positionnels (aucun).
@@ -671,7 +671,7 @@ WP_CLI::add_command(
 		update_option( 'blogdescription', 'Plomberie · Chauffage · Pays de Brest' );
 		update_option( 'socle_type_schema', 'Plumber' );
 
-		$identite = $assoc_args['identite'] ?? 'cuivre-encre';
+		$identite = $assoc_args['identite'] ?? 'ciel-encre';
 		$resultat = socle_appliquer_identite( $identite );
 		if ( is_wp_error( $resultat ) ) {
 			WP_CLI::warning( $resultat->get_error_message() );
