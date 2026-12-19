@@ -68,14 +68,28 @@ test.describe( 'Contenus fictifs signalés', () => {
 		await expect( page.getByText( 'Avis fictifs – démonstration' ) ).toBeVisible();
 	} );
 
-	test( 'six réalisations, illustrations et mention « fictive »', async ( { page } ) => {
+	test( 'les chiffres clés sont marqués comme fictifs', async ( { page } ) => {
+		await page.goto( '/' );
+		await expect( page.getByText( 'Chiffres fictifs – démonstration' ) ).toBeVisible();
+		await expect( page.locator( '.socle-chiffres > .wp-block-column' ) ).toHaveCount( 3 );
+	} );
+
+	test( 'marques citées en texte, sans logo, sans prétendre à un partenariat', async ( { page } ) => {
+		await page.goto( '/prestations/' );
+		const marques = page.locator( '.socle-marques' );
+		await expect( marques ).toContainText( 'aucun lien avec ces marques' );
+		await expect( marques.locator( 'img, svg' ) ).toHaveCount( 0 );
+		await expect( marques ).not.toContainText( /partenaire/i );
+	} );
+
+	test( 'sept réalisations, illustrations et mention « fictive »', async ( { page } ) => {
 		await page.goto( '/realisations/' );
 		const cartes = page.locator( '.socle-realisations .wp-block-post' );
-		await expect( cartes ).toHaveCount( 6 );
+		await expect( cartes ).toHaveCount( 7 );
 		await cartes.first().locator( 'h2 a' ).click();
 		await expect( page.locator( 'main' ) ).toContainText( 'Réalisation fictive' );
 		await expect( page.locator( 'main img' ).first() ).toHaveAttribute( 'alt', /^Photo d’illustration/ );
-		await expect( page.locator( 'main figcaption' ).first() ).toContainText( /Photo d’illustration : .+ \/ (Pexels|Unsplash)/ );
+		await expect( page.locator( 'main figcaption' ).first() ).toContainText( /(Photo|Montage) d’illustration.+ \/ (Pexels|Unsplash)/ );
 	} );
 
 	test( 'photos d’illustration créditées : accroche, entreprise, mentions légales', async ( { page } ) => {
@@ -89,6 +103,45 @@ test.describe( 'Contenus fictifs signalés', () => {
 		await page.goto( '/mentions-legales/' );
 		await expect( page.getByRole( 'heading', { name: 'Crédits photo' } ) ).toBeVisible();
 		expect( await page.locator( 'main a[href*="/photo"]' ).count() ).toBeGreaterThanOrEqual( 8 );
+	} );
+} );
+
+test.describe( 'Avant / après', () => {
+	test( 'le curseur se déplace à la souris et au clavier, la mention d’illustration est visible', async ( { page } ) => {
+		await page.goto( '/' );
+		const bloc = page.locator( '.socle-avant-apres' ).first();
+		await expect( bloc ).toHaveClass( /est-actif/ );
+		await expect( bloc.locator( 'figcaption' ) ).toContainText( 'pas un chantier réel' );
+		await expect( bloc.locator( 'img' ) ).toHaveCount( 2 );
+		const curseur = bloc.getByRole( 'slider', { name: /Comparer les photos Avant et Après/ } );
+		await expect( curseur ).toHaveAttribute( 'aria-valuetext', 'Avant visible à 50 %' );
+
+		await curseur.focus();
+		await page.keyboard.press( 'ArrowRight' );
+		await expect( curseur ).toHaveValue( '51' );
+		await page.keyboard.press( 'Home' );
+		await expect( curseur ).toHaveAttribute( 'aria-valuetext', 'Avant visible à 0 %' );
+		await expect( bloc ).toHaveAttribute( 'style', /--position:\s*0%/ );
+
+		const cadre = await bloc.locator( '.socle-avant-apres__cadre' ).boundingBox();
+		await page.mouse.click( cadre.x + cadre.width * 0.75, cadre.y + cadre.height / 2 );
+		expect( Number( await curseur.inputValue() ) ).toBeGreaterThan( 65 );
+	} );
+
+	test( 'sans JavaScript, les deux photos restent visibles côte à côte', async ( { browser } ) => {
+		const contexte = await browser.newContext( { javaScriptEnabled: false } );
+		const page = await contexte.newPage();
+		await page.goto( '/' );
+		const bloc = page.locator( '.socle-avant-apres' ).first();
+		await expect( bloc.locator( 'img' ).nth( 0 ) ).toBeVisible();
+		await expect( bloc.locator( 'img' ).nth( 1 ) ).toBeVisible();
+		await expect( bloc.locator( 'input[type="range"]' ) ).toBeHidden();
+		await contexte.close();
+	} );
+
+	test( 'la réalisation de démonstration montre aussi l’avant / après', async ( { page } ) => {
+		await page.goto( '/realisations/salle-de-bains-des-annees-70-renovee-de-a-a-z/' );
+		await expect( page.locator( 'main .socle-avant-apres' ) ).toHaveCount( 1 );
 	} );
 } );
 

@@ -21,12 +21,14 @@ Nom commercial pas encore choisi : « Socle » est un nom de code, il ne changer
 
 Puis `studio wp --path "$env:USERPROFILE\Studio\demo-plombier" socle remplir-demo` pour les contenus de la démo, et `npm install` si `@axe-core/playwright` manque.
 
-## Ce qui existe (version 0.2.0)
+## Ce qui existe (version 0.3.0)
 
 - Fiche « Infos entreprise » (Réglages > Infos entreprise), modifiable par un compte Éditeur, affichée partout grâce aux liaisons de blocs (`socle/infos`).
 - Formulaire de devis qualifiant (bloc « Formulaire de devis ») : types de demande et précisions réglables, contrôles côté serveur, messages d'erreur accessibles, anti-spam sans service tiers (champ piège, délai minimal, 5 envois par heure), demandes gardées dans le site (menu « Demandes ») et envoyées par e-mail, suppression automatique après 3 ans. Sortie vers un outil externe prévue mais désactivée (option `socle_devis_webhook`, action `socle_demande_enregistree`).
 - Carte de zone d'intervention (bloc « Carte de zone ») : dessin SVG calculé à partir des coordonnées des communes, sans Google Maps.
-- 14 sections (Apparence > Éditeur > Compositions > « Sections du socle ») : accroche, titre de page, prestations, engagements, réalisations récentes, avis, zone, bandeau devis, étapes, questions fréquentes, présentation, texte et liste, coordonnées, devis et contact.
+- Avant / après (bloc « Avant / après », 3e et dernier bloc sur mesure) : deux photos comparées avec un curseur natif, utilisable à la souris, au doigt et au clavier ; sans JavaScript, les photos s'affichent côte à côte. Aussi disponible dans le gabarit des réalisations (rien ne s'affiche tant que les deux photos ne sont pas choisies).
+- 18 sections (Apparence > Éditeur > Compositions > « Sections du socle ») : accroche, titre de page, prestations, engagements, chiffres clés, réalisations récentes, chantier à la une (avant / après), avis, zone, bandeau devis, étapes, questions fréquentes, présentation, histoire avec photo à badges, marques posées, texte et liste, coordonnées, devis et contact.
+- Styles de blocs : « Titre avec filet » (titre souligné d'un trait d'accent), « Pastilles » (liste), pictogrammes maison, équipe, zone, garantie, horloge et clé (classe `socle-icone-<nom>` sur un groupe, une colonne ou un paragraphe).
 - Gabarits : page, page sans titre, réalisations (liste et fiche), page 404 utile ; barre « Appeler / Devis » fixe sur mobile.
 - Type de contenu « Réalisation » avec gabarit verrouillé.
 - SEO de base sans extension : description de page tirée de l'extrait, plan du site nettoyé, données structurées (type réglable, `Plumber` pour la démo).
@@ -36,10 +38,17 @@ Puis `studio wp --path "$env:USERPROFILE\Studio\demo-plombier" socle remplir-dem
 
 ## Démo Cuivrance
 
-`studio wp --path "$env:USERPROFILE\Studio\demo-plombier" socle remplir-demo` crée ou réécrit : la fiche, les 8 pages (accueil, prestations, pompe à chaleur, l'entreprise, zone, devis, mentions légales, confidentialité), 6 réalisations illustrées, le menu et la page d'accueil. Option `--sans-contenus` pour ne toucher qu'à la fiche et à l'identité.
+`studio wp --path "$env:USERPROFILE\Studio\demo-plombier" socle remplir-demo` crée ou réécrit : la fiche, les 8 pages (accueil, prestations, pompe à chaleur, l'entreprise, zone, devis, mentions légales, confidentialité), 7 réalisations illustrées (dont une avec avant / après), le menu et la page d'accueil. Option `--sans-contenus` pour ne toucher qu'à la fiche et à l'identité.
 Les textes viennent de `plugins/socle-fonctions/demo/pages/*.html`, les photos de `plugins/socle-fonctions/demo/images/` (dossier à retirer des copies livrées aux clients).
 
-Les 8 photos sont des photos libres Pexels (usage commercial autorisé), marquées « Photo d'illustration » avec le nom de l'auteur ; la liste des crédits est dans `demo/images/credits.json` et s'affiche dans les mentions légales. Pour changer une photo : `python scripts/photos-demo.py pexels <nom> <numéro Pexels> "description" "Auteur" <adresse de la page>` (recadre, allège en WebP et met à jour les crédits), puis relancer `socle remplir-demo`, qui remplace l'image dans la médiathèque.
+Les 10 photos sont des photos libres Pexels (usage commercial autorisé), marquées « Photo d'illustration » avec le nom de l'auteur ; la liste des crédits est dans `demo/images/credits.json` et s'affiche dans les mentions légales. Pour changer une photo : `python scripts/photos-demo.py pexels <nom> <numéro Pexels> "description" "Auteur" <adresse de la page>` (recadre, allège en WebP et met à jour les crédits), puis relancer `socle remplir-demo`, qui remplace l'image dans la médiathèque.
+
+## Règles à respecter (avant / après, chiffres, marques)
+
+- **Avant / après** : uniquement des photos des propres chantiers du client, sans retouche du résultat (sinon pratique commerciale trompeuse, Code de la consommation, art. L121-2). Accord écrit du propriétaire pour photographier et publier son logement ; pas de visage, de plaque ni d'adresse reconnaissable. Dans la démo, les deux photos viennent de deux salles de bains différentes : la légende le dit.
+- **Chiffres clés** (ancienneté, nombre de chantiers, effectif) : vrais et vérifiables, pour la même raison. Dans la démo, ils sont marqués « Chiffres fictifs ».
+- **Marques** : en texte seulement. Pas de logo sans accord écrit de la marque (droit des marques), et le mot « partenaire » seulement s'il existe un vrai contrat. Labels (RGE, Qualibat…) : seulement si l'entreprise les détient, avec un justificatif.
+- **Photo ancienne ou d'archives** : citer la source et vérifier les droits (archives municipales : demander l'autorisation de réutilisation).
 
 ## Carte de zone avec un vrai fond
 
@@ -55,7 +64,7 @@ La démo embarque déjà le fond `brest` (`plugins/socle-fonctions/demo/cartes/`
 
 ## Tests
 
-58 tests Playwright (29 par format, mobile et ordinateur) : pages, titres, accessibilité automatique (axe, niveau AA), liens, descriptions, carte, réalisations, photos créditées, barre mobile, formulaire (erreurs, anti-spam, envoi). Chaque passage enregistre 2 demandes « Test automatique » dans le site (à supprimer de temps en temps dans « Demandes »).
+68 tests Playwright (34 par format, mobile et ordinateur) : pages, titres, accessibilité automatique (axe, niveau AA), liens, descriptions, carte, réalisations, photos créditées, avant / après (souris, clavier, sans JavaScript), chiffres et marques signalés, barre mobile, formulaire (erreurs, anti-spam, envoi). Chaque passage enregistre 2 demandes « Test automatique » dans le site (à supprimer de temps en temps dans « Demandes »).
 
 ## Ce qui reste à faire
 
