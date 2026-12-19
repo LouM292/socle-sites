@@ -1,21 +1,15 @@
-// Repère la démo installée sur le site testé (Cuivrance ou Feuillance),
-// pour ne lancer que les tests de cette démo.
+// Ne lance que les tests de la démo installée sur le site testé.
+// La démo est repérée une seule fois, avant tous les tests, par tests/verifier-site.js.
 const { test } = require( '@playwright/test' );
-
-let demo = null;
 
 /**
  * Ne garde les tests du fichier que si le site testé porte cette démo.
  *
- * @param {string} nom Nom de la démo, tel qu'il apparaît dans le titre du site.
+ * @param {string} nom Nom de la démo : Cuivrance ou Feuillance.
  */
 function seulementPour( nom ) {
-	test.beforeEach( async ( { request } ) => {
-		if ( null === demo ) {
-			const page = await ( await request.get( '/' ) ).text();
-			const titre = ( page.match( /<title>([^<]*)<\/title>/ ) || [ '', '' ] )[ 1 ];
-			demo = titre.includes( 'Feuillance' ) ? 'Feuillance' : 'Cuivrance';
-		}
+	test.beforeEach( () => {
+		const demo = process.env.SOCLE_DEMO;
 		test.skip( demo !== nom, `Démo ${ nom } non installée sur ce site (démo actuelle : ${ demo }).` );
 	} );
 }

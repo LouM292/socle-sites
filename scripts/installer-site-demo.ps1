@@ -54,4 +54,4 @@ studio wp --path $Site socle remplir-demo --demo=$Demo
 studio wp --path $Site rewrite structure '/%postname%/'
 
 Write-Host ""
-Write-Host "Termine. Verifiez le site dans Studio, puis lancez : npm test"
+Write-Host "Termine. Verifiez le site dans Studio, puis lancez : .\scripts\tester-demo.ps1 -Demo $Demo"

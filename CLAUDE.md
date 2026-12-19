@@ -18,6 +18,7 @@ Chaque site client reçoit une copie figée de ce socle ; aucun site client ne d
 ## Vérifier avant de dire « c'est fait »
 
 - `npm test` (tests Playwright) contre le site Studio : `$env:SOCLE_URL="http://localhost:8881"; npm test`
+  ou, plus simple : `.\scripts\tester-demo.ps1 -Demo cuivrance` / `-Demo feuillance` (trouve l'adresse du site Studio).
 - `composer lint` (règles WordPress pour le PHP).
 - Un commit par changement cohérent, message en français.
 
