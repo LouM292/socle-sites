@@ -2,6 +2,9 @@
 // Prérequis : studio wp --path ... socle remplir-demo (crée les pages, réalisations et menu).
 const { test, expect } = require( '@playwright/test' );
 const AxeBuilder = require( '@axe-core/playwright' ).default;
+const { seulementPour } = require( './demo-active' );
+
+seulementPour( 'Cuivrance' );
 
 const PAGES = [
 	'/',
