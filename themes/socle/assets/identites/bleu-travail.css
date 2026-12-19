@@ -155,3 +155,19 @@
 .socle-accroche > .alignwide .is-style-etiquette, .socle-accroche > .alignwide .is-style-etiquette a { color: var(--wp--preset--color--accent); }
 .socle-accroche > .alignwide .has-muted-color { color: #d6def2 !important; }
 .socle-accroche > .alignwide a:where(:not(.wp-element-button)) { color: #fff; }
+
+/* Fiche d'une réalisation : captures entières (pas de recadrage), légende sous l'image. */
+.single-realisation main .wp-block-gallery.is-cropped .wp-block-image { align-self: flex-start; flex-direction: column; }
+.single-realisation main .wp-block-gallery.is-cropped .wp-block-image img { height: auto; object-fit: contain; }
+.single-realisation main .wp-block-gallery .wp-block-image figcaption {
+	position: static; background: none; color: var(--wp--preset--color--muted); text-shadow: none; padding: .4rem 0 0; font-size: .8rem; text-align: left; max-height: none; overflow: visible;
+}
+.single-realisation main .wp-block-gallery .wp-block-image figcaption::before { content: none; }
+@media (min-width: 782px) {
+	.single-realisation main .wp-block-gallery.has-nested-images { display: grid; grid-template-columns: minmax(0, 2.2fr) minmax(0, 1fr); gap: 1.25rem; align-items: start; }
+	.single-realisation main .wp-block-gallery.has-nested-images > .wp-block-image { width: auto !important; margin: 0 !important; }
+	.single-realisation main .wp-block-gallery.has-nested-images > .wp-block-image:nth-child(2) { grid-column: 2; grid-row: 1 / span 2; }
+}
+
+/* Barre mobile sans téléphone : le bouton Devis, seul, passe en jaune. */
+.socle-barre-mobile .wp-block-button:only-child .wp-element-button { background: var(--wp--preset--color--accent); border-color: var(--wp--preset--color--accent); color: var(--wp--preset--color--contrast); }

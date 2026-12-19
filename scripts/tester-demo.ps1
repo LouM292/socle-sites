@@ -3,12 +3,13 @@
 # Utilisation (PowerShell, depuis le dossier du depot) :
 #   .\scripts\tester-demo.ps1                     # demo plombier (Cuivrance), site "demo-plombier"
 #   .\scripts\tester-demo.ps1 -Demo feuillance    # demo paysagiste, site "demo-paysagiste"
+#   .\scripts\tester-demo.ps1 -Demo atenumis      # site de l'atelier, site "atenumis"
 #   .\scripts\tester-demo.ps1 -Site "$env:USERPROFILE\Studio\autre-site"
 #
 # Prerequis : le site est demarre dans Studio (bouton "Start" / "Demarrer").
 
 param(
-    [ValidateSet('cuivrance', 'feuillance')]
+    [ValidateSet('cuivrance', 'feuillance', 'atenumis')]
     [string]$Demo = 'cuivrance',
     [string]$Site = ''
 )
@@ -17,7 +18,7 @@ $Depot = Split-Path -Parent $PSScriptRoot
 Set-Location $Depot
 
 if (-not $Site) {
-    $Dossier = if ($Demo -eq 'feuillance') { 'demo-paysagiste' } else { 'demo-plombier' }
+    $Dossier = switch ($Demo) { 'feuillance' { 'demo-paysagiste' } 'atenumis' { 'atenumis' } default { 'demo-plombier' } }
     $Site = "$env:USERPROFILE\Studio\$Dossier"
 }
 if (-not (Test-Path "$Site\wp-content")) {

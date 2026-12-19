@@ -92,6 +92,10 @@ add_action(
 				'label'              => __( 'Infos entreprise', 'socle-fonctions' ),
 				'get_value_callback' => static function ( array $args ) {
 					$valeur = socle_info( (string) ( $args['key'] ?? '' ) );
+					// Champs obligatoires des mentions légales laissés vides : rappel visible plutôt qu'une ligne blanche.
+					if ( '' === $valeur && in_array( $args['key'] ?? '', array( 'exploitant', 'siret' ), true ) ) {
+						return esc_html__( '[À COMPLÉTER dans Réglages > Infos entreprise]', 'socle-fonctions' );
+					}
 					// Les horaires sur plusieurs lignes restent lisibles.
 					return 'horaires' === ( $args['key'] ?? '' ) ? nl2br( esc_html( $valeur ) ) : esc_html( $valeur );
 				},

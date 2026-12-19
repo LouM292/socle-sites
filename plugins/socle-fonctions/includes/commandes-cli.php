@@ -490,10 +490,10 @@ function socle_demo_contenus( $ecraser = false ) {
 			$id_photo = $ids[ $nom_photo ] ?? 0;
 			$photos  .= "<!-- wp:image {\"id\":$id_photo,\"sizeSlug\":\"large\",\"linkDestination\":\"none\"} -->\n<figure class=\"wp-block-image size-large\"><img src=\"" . esc_url( (string) wp_get_attachment_image_url( $id_photo, 'large' ) ) . '" alt="' . esc_attr( $images[ $nom_photo ] ?? '' ) . "\" class=\"wp-image-$id_photo\"/><figcaption class=\"wp-element-caption\">" . socle_demo_legende( $credits[ $nom_photo ] ?? array() ) . "</figcaption></figure>\n<!-- /wp:image -->";
 		}
-		$contenu = "<!-- wp:paragraph {\"placeholder\":\"Commune, type de travaux, durée du chantier…\"} -->\n<p>" . esc_html( $texte ) . ' <em>' . esc_html( $config['mention_realisation'] ?? 'Réalisation fictive, photo d’illustration non contractuelle.' ) . "</em></p>\n<!-- /wp:paragraph -->\n\n"
+		$contenu   = "<!-- wp:paragraph {\"placeholder\":\"Commune, type de travaux, durée du chantier…\"} -->\n<p>" . esc_html( $texte ) . ' <em>' . esc_html( $config['mention_realisation'] ?? 'Réalisation fictive, photo d’illustration non contractuelle.' ) . "</em></p>\n<!-- /wp:paragraph -->\n\n"
 			. socle_demo_bloc_avant_apres( $id_avant, $id_image, $credits[ $r[4] ?? '' ] ?? array(), $credits[ $image ] ?? array() ) . "\n\n"
 			. "<!-- wp:gallery {\"linkTo\":\"none\"} -->\n<figure class=\"wp-block-gallery has-nested-images columns-default is-cropped\">$photos</figure>\n<!-- /wp:gallery -->";
-		$existante                               = get_page_by_path( sanitize_title( $titre ), OBJECT, 'realisation' );
+		$existante = get_page_by_path( sanitize_title( $titre ), OBJECT, 'realisation' );
 		if ( $existante && socle_demo_garder( $existante, $ecraser, 'les réalisations ne s’exportent pas : demandez à Claude de reporter le changement' ) ) {
 			continue;
 		}

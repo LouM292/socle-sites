@@ -6,19 +6,20 @@
 #   .\scripts\installer-site-demo.ps1 -Site "$env:USERPROFILE\Studio\demo-plombier"
 #   .\scripts\installer-site-demo.ps1 -Copie   # copie au lieu de lien, si le lien ne marche pas
 #   .\scripts\installer-site-demo.ps1 -Demo feuillance   # demo paysagiste, site Studio "demo-paysagiste"
+#   .\scripts\installer-site-demo.ps1 -Demo atenumis     # site de l'atelier, site Studio "atenumis"
 #
 # Prerequis : le site existe deja dans Studio, et la commande "studio" fonctionne.
 
 param(
-    [ValidateSet('cuivrance', 'feuillance')]
+    [ValidateSet('cuivrance', 'feuillance', 'atenumis')]
     [string]$Demo = 'cuivrance',
     [string]$Site = '',
     [switch]$Copie
 )
 
-# Un site Studio par demo : demo-plombier (Cuivrance), demo-paysagiste (Feuillance).
+# Un site Studio par demo : demo-plombier (Cuivrance), demo-paysagiste (Feuillance), atenumis (site de l'atelier).
 if (-not $Site) {
-    $Dossier = if ($Demo -eq 'feuillance') { 'demo-paysagiste' } else { 'demo-plombier' }
+    $Dossier = switch ($Demo) { 'feuillance' { 'demo-paysagiste' } 'atenumis' { 'atenumis' } default { 'demo-plombier' } }
     $Site = "$env:USERPROFILE\Studio\$Dossier"
 }
 
