@@ -1,71 +1,105 @@
 /*
- * Identité « Minéral » (démo paysagiste Feuillance) : graphite, pierre, vert lichen.
+ * Identité « Minéral » (démo paysagiste Feuillance) : pierre claire, graphite, vert lichen.
  * Chargée seulement quand cette identité est active (voir functions.php).
- * Lignes droites, aucun arrondi, étiquettes en JetBrains Mono, titres géants en Space Grotesk.
+ * Fonds clairs, cartes blanches à coins arrondis, boutons en pastille, une section sombre pour rythmer.
  */
 
-/* Étiquettes en petites capitales monospaces. */
-.is-style-etiquette, .has-technique-font-family { font-family: var(--wp--preset--font-family--technique); font-size: .75rem; letter-spacing: .08em; text-transform: uppercase; }
+/* Étiquettes : pastilles avec un point vert lichen. */
+.is-style-etiquette {
+	display: inline-flex; align-items: center; gap: .5rem; width: fit-content;
+	padding: .38rem .85rem; border-radius: 999px; background: var(--socle-carte);
+	font-family: var(--wp--preset--font-family--texte); font-size: .8rem; font-weight: 600; letter-spacing: .02em; text-transform: none;
+	color: var(--wp--custom--etiquette);
+}
+.is-style-etiquette::before { content: ""; flex: none; width: .5rem; height: .5rem; border-radius: 50%; background: var(--wp--preset--color--accent); }
+.is-style-section-accent .is-style-etiquette::before, .socle-grand-appel__panneau .is-style-etiquette::before { background: var(--wp--preset--color--accent-contrast); }
+.is-style-etiquette.alignwide { margin-inline: auto; }
+/* Étiquettes qui servent de texte (mentions fictives, horaires, fil d'Ariane) : sans pastille. */
+:is(.socle-defilement, .socle-grand-appel__coordonnees, .socle-grand-appel) .is-style-etiquette,
+.socle-entete-geant > .is-style-etiquette:first-child, .socle-entete-geant .wp-block-column > .is-style-etiquette:first-child,
+p.is-style-etiquette.socle-mention {
+	display: block; width: auto; padding: 0; background: none; font-weight: 500; letter-spacing: 0; color: var(--socle-discret);
+}
+:is(.socle-defilement, .socle-grand-appel__coordonnees, .socle-grand-appel) .is-style-etiquette::before,
+.socle-entete-geant > .is-style-etiquette:first-child::before, .socle-entete-geant .wp-block-column > .is-style-etiquette:first-child::before,
+p.is-style-etiquette.socle-mention::before { content: none; }
+.socle-grand-appel .is-style-etiquette { color: inherit; font-size: 1rem; }
 
 /* Bandeau de démonstration. */
-body .socle-bandeau-demo { background: var(--wp--preset--color--accent); color: var(--wp--preset--color--accent-contrast); font-family: var(--wp--preset--font-family--technique); font-size: .72rem; letter-spacing: .08em; text-transform: uppercase; }
+body .socle-bandeau-demo { background: var(--wp--preset--color--contrast); color: var(--wp--preset--color--base); font-size: .8rem; letter-spacing: 0; text-transform: none; }
 
-/* En-tête : nom espacé, menu en petites capitales, appel en vert lichen. */
-.socle-entete { border-bottom: 1px solid var(--wp--custom--filet); padding-block: 1.5rem !important; }
+/* En-tête : blanc, collant, menu lisible, appel en pastille. */
+.wp-block-template-part:has(> .socle-entete) { position: sticky; top: 0; z-index: 20; }
+.socle-entete { background: color-mix(in srgb, var(--wp--preset--color--base) 92%, transparent); backdrop-filter: blur(10px); border-bottom: 1px solid var(--wp--custom--filet); padding-block: 1rem !important; }
 .socle-entete .wp-block-site-tagline { display: none; }
-.socle-entete .wp-block-navigation { gap: 2rem; }
+.socle-entete .wp-block-site-title a::before { content: ""; display: inline-block; width: .6em; height: .6em; margin-right: .35em; border-radius: 50%; background: var(--wp--preset--color--accent); vertical-align: .02em; }
+.socle-entete .wp-block-navigation { gap: 1.75rem; }
 .socle-entete .wp-block-navigation a { text-decoration: none; }
-.socle-entete .wp-block-navigation a:hover, .socle-entete .wp-block-navigation .current-menu-item > a { color: var(--wp--preset--color--accent); }
-.socle-entete .socle-appel .wp-element-button { padding: .85rem 1.15rem; }
+.socle-entete .wp-block-navigation a:hover, .socle-entete .wp-block-navigation .current-menu-item > a { color: var(--wp--custom--accent-texte); text-decoration: underline; text-decoration-color: var(--wp--preset--color--accent); text-decoration-thickness: 3px; text-underline-offset: .45em; }
+.socle-entete .socle-appel .wp-element-button { padding: .7rem 1.2rem; }
 .wp-block-navigation__responsive-container.is-menu-open { background: var(--wp--preset--color--base) !important; color: var(--wp--preset--color--contrast) !important; }
-.wp-block-navigation__responsive-container.is-menu-open .wp-block-navigation__container { gap: 1.5rem; font-size: 1.1rem; }
+.wp-block-navigation__responsive-container.is-menu-open .wp-block-navigation__container { gap: 1.25rem; font-size: 1.35rem; font-weight: 600; }
 
-/* Accueil : l'en-tête se pose sur la grande photo, sans fond ni filet. */
-.wp-site-blocks { position: relative; }
-.wp-site-blocks:has(> main .socle-heros:first-child) > .wp-block-template-part:first-child { position: absolute; inset: 0 0 auto; z-index: 5; }
-.wp-site-blocks:has(> main .socle-heros:first-child) > .wp-block-template-part:first-child .socle-entete { border-bottom: 0; }
-
-/* Pied de page compact, en graphite. */
-.socle-pied { border-top: 1px solid var(--wp--custom--filet); font-size: .95rem; }
-.socle-pied .wp-block-heading { font-family: var(--wp--preset--font-family--technique); font-size: .75rem !important; letter-spacing: .08em; text-transform: uppercase; color: var(--wp--preset--color--accent); font-weight: 400; }
-.socle-pied .socle-nom { text-transform: uppercase; letter-spacing: .32em; font-weight: 600 !important; }
+/* Pied de page sombre. */
+.socle-pied.has-background { background: var(--wp--custom--sombre--fond) !important; color: var(--wp--custom--sombre--texte); font-size: .95rem; }
+.socle-pied a:not(.wp-element-button), .socle-pied :is(p, h2, h3, li) { color: inherit; }
+.socle-barre-mobile .is-style-outline .wp-element-button { color: var(--wp--preset--color--contrast); border-color: var(--wp--preset--color--contrast); }
+.socle-pied .wp-block-heading { color: var(--wp--preset--color--accent) !important; }
+.socle-pied .wp-block-heading { font-size: .85rem !important; letter-spacing: .02em; color: var(--wp--preset--color--accent); font-weight: 600; text-transform: none; }
+.socle-pied .socle-nom { font-weight: 700 !important; letter-spacing: -.03em; font-size: 1.3rem !important; }
+.socle-pied .has-muted-color { color: var(--wp--custom--sombre--discret) !important; }
 
 /* Barre d'action mobile. */
-.wp-block-buttons.socle-barre-mobile { background: var(--wp--preset--color--base); }
+.wp-block-buttons.socle-barre-mobile { background: var(--wp--preset--color--base-2); border-top: 1px solid var(--wp--custom--filet); }
 
-/* Sections : claire = pierre, accent = lichen. */
-.is-style-section-claire .wp-element-button:hover { background: var(--wp--preset--color--accent) !important; color: var(--wp--preset--color--accent-contrast) !important; }
-.is-style-section-accent .wp-block-button:not(.is-style-outline) .wp-element-button:hover { background: var(--wp--preset--color--contrast); color: var(--wp--preset--color--base); }
+/* Sections. */
+.is-style-section-claire .wp-block-button:not(.is-style-outline) .wp-element-button { background: var(--wp--preset--color--accent); color: var(--wp--preset--color--accent-contrast); }
+.is-style-section-claire .wp-element-button:hover { background: var(--wp--preset--color--contrast) !important; color: #fff !important; }
+.is-style-section-sombre .wp-element-button:hover { background: #fff !important; color: var(--wp--preset--color--contrast) !important; }
+.is-style-section-accent .wp-block-button:not(.is-style-outline) .wp-element-button { background: var(--wp--preset--color--contrast); color: #fff; }
 .is-style-section-accent .has-muted-color { color: var(--wp--preset--color--accent-contrast) !important; opacity: .8; }
+.is-style-outline .wp-element-button:hover { background: var(--wp--preset--color--contrast) !important; border-color: var(--wp--preset--color--contrast) !important; color: #fff !important; }
 
-/* En-tête de page des gabarits (réalisations, 404) : titre géant. */
+/* En-tête des gabarits (réalisations, 404). */
 .socle-accroche .wp-block-query-title { max-width: none; }
-.single-realisation .socle-accroche .wp-block-post-title { font-size: clamp(2.5rem, 6vw, 5.5rem); }
+.single-realisation .socle-accroche .wp-block-post-title { font-size: clamp(2.25rem, 5vw, 4.25rem); }
 
-/* Réalisations (liste) : grandes photos verticales, commune en étiquette. */
-.socle-realisations .wp-block-post-featured-image img { aspect-ratio: 3 / 4 !important; border-radius: 0; }
-.socle-realisations .wp-block-post-title { font-family: var(--wp--preset--font-family--titres); font-size: 1.35rem; font-weight: 400; letter-spacing: -.02em; }
-.socle-realisations .wp-block-post-excerpt { color: var(--wp--preset--color--accent); }
+/* Réalisations (liste) : cartes photo arrondies. */
+.socle-realisations .wp-block-post-featured-image img { aspect-ratio: 4 / 5 !important; border-radius: var(--socle-rayon); }
+.socle-realisations .wp-block-post-title { font-size: 1.25rem; font-weight: 600; letter-spacing: -.02em; }
+.socle-realisations .wp-block-post-excerpt { color: var(--socle-discret); }
+.single-realisation main figure img { border-radius: var(--socle-rayon); }
 
-/* Questions fréquentes : lignes, pas de cartes. */
-.socle-faq { gap: 0; }
-.socle-faq .wp-block-details { background: none; border: 0; border-top: 1px solid var(--wp--custom--filet); border-radius: 0; padding: 0; }
-.socle-faq .wp-block-details:last-child { border-bottom: 1px solid var(--wp--custom--filet); }
-.socle-faq .wp-block-details summary { font-weight: 400; font-size: 1.3rem; letter-spacing: -.01em; padding-block: 1.4rem; }
-.socle-faq .wp-block-details > :not(summary) { color: var(--wp--preset--color--muted); max-width: 46rem; margin-bottom: 1.5rem; }
-.is-style-section-claire .socle-faq .wp-block-details > :not(summary) { color: var(--wp--custom--claire--discret); }
+/* Questions fréquentes : cartes repliables. */
+.socle-faq { display: grid; gap: .75rem; }
+.socle-faq .wp-block-details { margin: 0; background: var(--socle-carte); border: 0; border-radius: calc(var(--socle-rayon) - 6px); padding: 0 1.5rem; }
+.socle-faq .wp-block-details summary { font-weight: 600; font-size: 1.15rem; padding-block: 1.25rem; }
+.socle-faq .wp-block-details > :not(summary) { color: var(--socle-discret); max-width: 46rem; margin: 0 0 1.25rem; }
 
-/* Formulaire de devis : champs à angles droits, tuiles nettes. */
-.socle-devis { --socle-devis-rayon: 0px; }
-.socle-devis button[type="submit"] { font-family: var(--wp--preset--font-family--technique); }
-.socle-carte-formulaire { box-shadow: none; border: 1px solid var(--wp--custom--filet); }
-.socle-contact { background: var(--wp--preset--color--accent); color: var(--wp--preset--color--accent-contrast); }
+/* Formulaire de devis et carte contact. */
+.socle-devis { --socle-devis-rayon: 12px; }
+.socle-carte-formulaire { box-shadow: none; border: 0; border-radius: var(--socle-rayon); }
+.socle-contact { border-radius: var(--socle-rayon); background: var(--wp--preset--color--accent); color: var(--wp--preset--color--accent-contrast); }
 .socle-contact__ligne { border-top-color: rgb(20 22 19 / .2); }
-.socle-contact .socle-contact__libelle { font-family: var(--wp--preset--font-family--technique); }
-.socle-contact .socle-contact__lien .wp-element-button { font-family: var(--wp--preset--font-family--texte); text-transform: none; letter-spacing: 0; }
+.socle-contact .socle-contact__lien .wp-element-button { text-transform: none; letter-spacing: 0; }
+
+/* Carte de zone dans une carte blanche. */
+.socle-zone svg { border-radius: var(--socle-rayon); }
 
 /* Pas d'ombres portées dans cette identité. */
 .socle-services > .wp-block-column, .socle-etapes > .wp-block-column { box-shadow: none; }
 
 /* Liens soulignés finement. */
 :where(.wp-block-post-content) p a:where(:not(.wp-element-button)) { text-underline-offset: .2em; text-decoration-thickness: 1px; }
+
+/* Signe +/− des questions dans une pastille vert lichen. */
+.socle-faq .wp-block-details summary::after {
+	display: grid; place-items: center; flex: none; width: 2rem; height: 2rem; border-radius: 50%;
+	background: var(--wp--preset--color--accent); color: var(--wp--preset--color--accent-contrast); font-size: 1.2rem;
+}
+
+/* Carte contact : pictogrammes en graphite, libellés lisibles, sticky sous l'en-tête collant. */
+.socle-contact [class*="socle-icone-"]::before { background: var(--wp--preset--color--accent-contrast); }
+.socle-contact .socle-contact__libelle { font-size: .85rem; letter-spacing: 0; text-transform: none; font-weight: 500; opacity: .75; }
+@media (min-width: 782px) { .socle-colonne-contact > .socle-contact { top: 6.5rem; } }
+.socle-entete-geant .socle-titre-page + * { margin-top: var(--wp--preset--spacing--40) !important; }

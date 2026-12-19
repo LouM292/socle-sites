@@ -11,23 +11,23 @@
       "palette": [
         {
           "slug": "base",
-          "name": "Fond (graphite)",
-          "color": "#141613"
+          "name": "Fond (pierre claire)",
+          "color": "#f3f1eb"
         },
         {
           "slug": "base-2",
-          "name": "Fond secondaire (graphite clair)",
-          "color": "#1e211c"
+          "name": "Fond des cartes (blanc)",
+          "color": "#ffffff"
         },
         {
           "slug": "contrast",
-          "name": "Texte (pierre)",
-          "color": "#e8e4da"
+          "name": "Texte (graphite)",
+          "color": "#141613"
         },
         {
           "slug": "muted",
           "name": "Texte discret",
-          "color": "#a9ac9f"
+          "color": "#565a51"
         },
         {
           "slug": "accent",
@@ -44,22 +44,32 @@
     "custom": {
       "identite": "mineral",
       "carte": {
-        "mer": "#1e211c",
-        "terre": "#2b2f28",
-        "limite": "#4b4f45",
-        "desservie": "#5d6638"
+        "mer": "#e3e7e2",
+        "terre": "#ffffff",
+        "limite": "#c9c5ba",
+        "desservie": "#c8d96f"
       },
-      "filet": "#3a3e36",
+      "filet": "#dedad0",
       "accentClair": "#c8d96f",
-      "etiquette": "#c8d96f",
+      "etiquette": "#141613",
       "cuivre": "#c8d96f",
-      "rayon": "0px",
+      "accentTexte": "#4d6316",
+      "rayon": "24px",
+      "carteFond": "#ffffff",
       "claire": {
-        "fond": "#e8e4da",
+        "fond": "#ffffff",
         "texte": "#141613",
-        "discret": "#4b4f45",
+        "discret": "#565a51",
         "accent": "#141613",
-        "filet": "#b9b5aa"
+        "filet": "#e6e2d8"
+      },
+      "sombre": {
+        "fond": "#141613",
+        "texte": "#f3f1eb",
+        "discret": "#b4b7aa",
+        "accent": "#c8d96f",
+        "filet": "#2e322b",
+        "carte": "#1e211c"
       }
     },
     "typography": {
@@ -87,19 +97,8 @@
         },
         {
           "slug": "technique",
-          "name": "Étiquettes (JetBrains Mono)",
-          "fontFamily": "\"JetBrains Mono\", ui-monospace, Consolas, monospace",
-          "fontFace": [
-            {
-              "fontFamily": "JetBrains Mono",
-              "fontStyle": "normal",
-              "fontWeight": "400",
-              "fontDisplay": "swap",
-              "src": [
-                "file:./assets/fonts/jetbrains-mono-400.woff2"
-              ]
-            }
-          ]
+          "name": "Étiquettes (Space Grotesk)",
+          "fontFamily": "\"Space Grotesk\", system-ui, -apple-system, \"Segoe UI\", Roboto, Arial, sans-serif"
         }
       ]
     }
@@ -114,35 +113,35 @@
     "typography": {
       "fontFamily": "var:preset|font-family|texte",
       "fontSize": "1.0625rem",
-      "lineHeight": "1.55"
+      "lineHeight": "1.6"
     },
     "elements": {
       "heading": {
         "typography": {
           "fontFamily": "var:preset|font-family|titres",
-          "fontWeight": "400",
-          "lineHeight": "1.05",
+          "fontWeight": "500",
+          "lineHeight": "1.08",
           "letterSpacing": "-0.03em"
         }
       },
       "h1": {
         "typography": {
-          "fontSize": "clamp(3rem, 9vw, 8rem)",
-          "fontWeight": "500",
-          "lineHeight": "0.86",
-          "letterSpacing": "-0.055em",
-          "textTransform": "uppercase"
+          "fontSize": "clamp(2.6rem, 6vw, 5.25rem)",
+          "fontWeight": "600",
+          "lineHeight": "1",
+          "letterSpacing": "-0.045em"
         }
       },
       "h2": {
         "typography": {
-          "fontSize": "clamp(2rem, 3.6vw, 3.25rem)"
+          "fontSize": "clamp(1.9rem, 3.4vw, 3rem)",
+          "fontWeight": "500"
         }
       },
       "h3": {
         "typography": {
-          "fontSize": "1.5rem",
-          "fontWeight": "500",
+          "fontSize": "1.375rem",
+          "fontWeight": "600",
           "letterSpacing": "-0.02em"
         }
       },
@@ -152,27 +151,27 @@
         },
         ":hover": {
           "color": {
-            "text": "var:preset|color|accent"
+            "text": "var(--wp--custom--accent-texte)"
           }
         }
       },
       "button": {
         "border": {
-          "radius": "0"
+          "radius": "999px"
         },
         "typography": {
-          "fontFamily": "var:preset|font-family|technique",
-          "fontSize": "0.8125rem",
-          "fontWeight": "400",
-          "letterSpacing": "0.08em",
-          "textTransform": "uppercase"
+          "fontFamily": "var:preset|font-family|texte",
+          "fontSize": "1rem",
+          "fontWeight": "600",
+          "letterSpacing": "-0.01em",
+          "textTransform": "none"
         },
         "spacing": {
           "padding": {
-            "top": "1rem",
-            "bottom": "1rem",
-            "left": "1.4rem",
-            "right": "1.4rem"
+            "top": "0.95rem",
+            "bottom": "0.95rem",
+            "left": "1.6rem",
+            "right": "1.6rem"
           }
         },
         "color": {
@@ -191,10 +190,10 @@
       "core/site-title": {
         "typography": {
           "fontFamily": "var:preset|font-family|titres",
-          "fontWeight": "600",
-          "fontSize": "1.25rem",
-          "textTransform": "uppercase",
-          "letterSpacing": "0.32em"
+          "fontWeight": "700",
+          "fontSize": "1.4rem",
+          "textTransform": "none",
+          "letterSpacing": "-0.04em"
         },
         "elements": {
           "link": {
@@ -209,10 +208,11 @@
       },
       "core/navigation": {
         "typography": {
-          "fontFamily": "var:preset|font-family|technique",
-          "fontSize": "0.8125rem",
-          "letterSpacing": "0.08em",
-          "textTransform": "uppercase"
+          "fontFamily": "var:preset|font-family|texte",
+          "fontSize": "0.98rem",
+          "fontWeight": "500",
+          "letterSpacing": "0",
+          "textTransform": "none"
         }
       },
       "core/button": {
@@ -220,7 +220,7 @@
           "outline": {
             "border": {
               "color": "currentColor",
-              "width": "1px",
+              "width": "1.5px",
               "style": "solid"
             },
             "color": {
