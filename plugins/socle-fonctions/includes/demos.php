@@ -1,6 +1,7 @@
 <?php
 /**
- * Démos de l'atelier : Cuivrance (plombier) et Feuillance (paysagiste), deux entreprises fictives.
+ * Démos de l'atelier : Cuivrance (plombier) et Feuillance (paysagiste), deux entreprises fictives,
+ * et le propre site de l'atelier, ATENUMIS, qui les présente en réalisations.
  * Chaque démo a sa fiche, son identité, ses pages, ses réalisations et son menu.
  * Commande : wp socle remplir-demo --demo=<nom> (outil d'atelier, jamais utilisé chez le client).
  *
@@ -15,7 +16,7 @@ defined( 'ABSPATH' ) || exit;
  * @return string[]
  */
 function socle_demos() {
-	return array( 'cuivrance', 'feuillance' );
+	return array( 'cuivrance', 'feuillance', 'atenumis' );
 }
 
 /**
@@ -43,8 +44,10 @@ function socle_demo_dossier( $demo = null ) {
  * Réglages d'une démo.
  *
  * - infos : fiche « Infos entreprise » ; site : nom et slogan ; schema : type schema.org ; identite : style par défaut.
+ * - fictive : false pour une vraie entreprise (pas de mode démo, fiche saisie dans WordPress gardée).
+ * - mention_realisation : phrase ajoutée au texte de chaque réalisation.
  * - pages : [ fichier, titre, gabarit, extrait, page parente (fichier) ] ; accueil et confidentialite : fichiers.
- * - realisations : [ titre, extrait (commune · type), photo, texte, photo avant (facultatif) ].
+ * - realisations : [ titre, extrait (commune · type), photo, texte, photo avant (facultatif), autres photos (facultatif) ].
  * - menu : [ libellé, fichier de page | adresse commençant par / ].
  *
  * @param string|null $demo Nom de la démo (démo du site par défaut).
@@ -52,6 +55,58 @@ function socle_demo_dossier( $demo = null ) {
  */
 function socle_demo_config( $demo = null ) {
 	$demo = $demo ?? socle_demo_nom();
+
+	if ( 'atenumis' === $demo ) {
+		return array(
+			'nom'                     => 'ATENUMIS',
+			'fictive'                 => false,
+			// Discrétion : ni téléphone, ni adresse, ni nom de personne affichés ; le nom de l'exploitant
+			// (obligatoire) se saisit dans Réglages > Infos entreprise et n'apparaît que dans les mentions légales.
+			'infos'                   => array(
+				'nom'         => 'ATENUMIS',
+				'activite'    => 'Sites internet, automatisation et maintenance informatique',
+				'telephone'   => '',
+				'email'       => 'contact@atenumis.fr',
+				'adresse'     => '',
+				'code_postal' => '',
+				'ville'       => '',
+				'horaires'    => 'Sur rendez-vous, en visio ou chez vous',
+				'zone'        => 'Pays de Brest, et partout en France à distance',
+				'siret'       => '',
+				'exploitant'  => '',
+			),
+			'site'                    => array( 'ATENUMIS', 'Sites internet · Automatisation · Maintenance' ),
+			'schema'                  => 'ProfessionalService',
+			'identite'                => 'bleu-travail',
+			'description_realisation' => 'Sites internet réalisés par l’atelier ATENUMIS : démonstrations pour des artisans fictifs, avec captures d’écran.',
+			'mention_realisation'     => 'Site de démonstration : l’entreprise, ses avis et ses réalisations sont fictifs.',
+			'accueil'                 => 'accueil',
+			'confidentialite'         => 'confidentialite',
+			'pages'                   => array(
+				array( 'accueil', 'Accueil', 'page-sans-titre', 'ATENUMIS, atelier numérique des artisans et petites entreprises : sites internet clairs et rapides, automatisation des tâches, maintenance et outils sur-mesure.' ),
+				array( 'sites-internet', 'Sites internet', 'page-sans-titre', 'Sites vitrines multipages pour artisans et TPE : rapides, lisibles sur téléphone, formulaire de devis intégré, modifiables par vous. Le site reste à votre nom.' ),
+				array( 'automatisation', 'Automatisation', 'page-sans-titre', 'Demandes de devis triées, relances, rappels de rendez-vous, factures rangées : ATENUMIS automatise les tâches répétitives des petites entreprises.' ),
+				array( 'maintenance', 'Maintenance', 'page-sans-titre', 'Mises à jour, sauvegardes, surveillance et petites retouches de votre site internet, chaque mois, avec un seul interlocuteur.' ),
+				array( 'sur-mesure', 'Intégration et sur-mesure', 'page-sans-titre', 'Relier vos outils entre eux, reprendre un fichier Excel devenu ingérable, créer le petit outil qui vous manque : solutions sur-mesure pour TPE.' ),
+				array( 'methode', 'Méthode', 'page-sans-titre', 'Comment ATENUMIS travaille : échange, maquette, construction, mise en ligne. Vous restez propriétaire de votre site, sans service tiers imposé.' ),
+				array( 'devis', 'Demander un devis', 'page-sans-titre', 'Décrivez votre projet de site internet ou d’automatisation en deux minutes : ATENUMIS vous répond par e-mail avec une proposition.' ),
+				array( 'mentions-legales', 'Mentions légales', '', '' ),
+				array( 'confidentialite', 'Politique de confidentialité', '', '' ),
+			),
+			'realisations'            => array(
+				array( 'Cuivrance, plombier-chauffagiste', 'Démo · Plombier-chauffagiste · 8 pages', 'cuivrance-accueil', 'Un site pensé pour l’urgence : le numéro toujours visible, un bouton d’appel fixe sur téléphone, un formulaire de devis qui pose les bonnes questions, la carte des communes desservies et des réalisations avec avant / après.', '', array( 'cuivrance-mobile', 'cuivrance-devis' ) ),
+				array( 'Feuillance, paysagiste', 'Démo · Paysagiste · 7 pages', 'feuillance-accueil', 'Un site qui montre les jardins avant d’en parler : grandes photos, savoir-faire présentés en cartes, réalisations qui défilent, calendrier des saisons pour l’entretien et formulaire de projet.', '', array( 'feuillance-mobile', 'feuillance-jardin' ) ),
+			),
+			'menu'                    => array(
+				array( 'Sites internet', 'sites-internet' ),
+				array( 'Automatisation', 'automatisation' ),
+				array( 'Maintenance', 'maintenance' ),
+				array( 'Sur-mesure', 'sur-mesure' ),
+				array( 'Réalisations', '/realisations/' ),
+				array( 'Méthode', 'methode' ),
+			),
+		);
+	}
 
 	if ( 'feuillance' === $demo ) {
 		return array(

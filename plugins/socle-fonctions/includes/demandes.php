@@ -243,7 +243,7 @@ function socle_devis_traiter() {
 		}
 	}
 	if ( mb_strlen( $v['commune'] ) < 2 ) {
-		$erreurs['commune'] = __( 'Indiquez la commune du chantier.', 'socle-fonctions' );
+		$erreurs['commune'] = __( 'Indiquez votre commune.', 'socle-fonctions' );
 	}
 	if ( mb_strlen( $v['message'] ) < 10 ) {
 		$erreurs['message'] = __( 'Décrivez votre besoin en quelques mots (10 caractères au moins).', 'socle-fonctions' );

@@ -242,12 +242,36 @@ function socle_demo_credits() {
 }
 
 /**
+ * L'image est-elle une capture d'écran d'un site de l'atelier (et non une photo d'une banque d'images) ?
+ *
+ * @param array $credit Crédit de l'image.
+ * @return bool
+ */
+function socle_demo_est_capture( $credit ) {
+	return 'Capture' === ( $credit['source'] ?? '' );
+}
+
+/**
+ * Texte alternatif d'une image de démo : « Photo d'illustration : … » ou « Capture d'écran : … ».
+ *
+ * @param array $credit Crédit de l'image.
+ * @return string Texte brut.
+ */
+function socle_demo_alt( $credit ) {
+	return ( socle_demo_est_capture( $credit ) ? 'Capture d’écran : ' : 'Photo d’illustration : ' ) . ( $credit['description'] ?? '' );
+}
+
+/**
  * Légende courte d'une photo : mention d'illustration et crédit de l'auteur.
  *
  * @param array $credit Crédit de la photo.
  * @return string HTML.
  */
 function socle_demo_legende( $credit ) {
+	if ( socle_demo_est_capture( $credit ) ) {
+		/* translators: %s: description de la capture. */
+		return esc_html( sprintf( __( 'Capture d’écran : %s', 'socle-fonctions' ), $credit['description'] ?? '' ) );
+	}
 	return sprintf(
 		/* translators: 1: nom de l'auteur, 2: nom de la banque d'images. */
 		esc_html__( 'Photo d’illustration : %1$s / %2$s', 'socle-fonctions' ),
@@ -265,7 +289,13 @@ function socle_demo_legende( $credit ) {
 function socle_demo_liste_credits( $credits ) {
 	$items = '';
 	foreach ( $credits as $credit ) {
+		if ( socle_demo_est_capture( $credit ) ) {
+			continue;
+		}
 		$items .= '<!-- wp:list-item -->' . "\n" . '<li>' . esc_html( ucfirst( $credit['description'] ) ) . ' : <a href="' . esc_url( $credit['lien_photo'] ) . '">' . esc_html( $credit['auteur'] ) . '</a> sur ' . esc_html( $credit['source'] ?? 'Pexels' ) . '</li>' . "\n" . '<!-- /wp:list-item -->' . "\n";
+	}
+	if ( '' === $items ) {
+		return '';
 	}
 	return '<!-- wp:list -->' . "\n" . '<ul class="wp-block-list">' . "\n" . $items . '</ul>' . "\n" . '<!-- /wp:list -->';
 }
@@ -391,7 +421,7 @@ function socle_demo_contenus( $ecraser = false ) {
 	$images  = array();
 	$ids     = array();
 	foreach ( $credits as $nom => $credit ) {
-		$images[ $nom ] = 'Photo d’illustration : ' . $credit['description'];
+		$images[ $nom ] = socle_demo_alt( $credit );
 		$ids[ $nom ]    = socle_demo_image( $nom, $images[ $nom ], socle_demo_legende( $credit ) );
 	}
 
@@ -453,13 +483,16 @@ function socle_demo_contenus( $ecraser = false ) {
 	// Réalisations fictives, de la plus récente à la plus ancienne.
 	foreach ( $config['realisations'] as $i => $r ) {
 		list( $titre, $extrait, $image, $texte ) = $r;
-		$id_avant                                = isset( $r[4] ) ? ( $ids[ $r[4] ] ?? 0 ) : 0;
+		$id_avant                                = empty( $r[4] ) ? 0 : ( $ids[ $r[4] ] ?? 0 );
 		$id_image                                = $ids[ $image ] ?? 0;
-		$url                                     = (string) wp_get_attachment_image_url( $id_image, 'large' );
-		$alt                                     = esc_attr( $images[ $image ] ?? '' );
-		$contenu                                 = "<!-- wp:paragraph {\"placeholder\":\"Commune, type de travaux, durée du chantier…\"} -->\n<p>" . esc_html( $texte ) . " <em>Réalisation fictive, photo d’illustration non contractuelle.</em></p>\n<!-- /wp:paragraph -->\n\n"
+		$photos                                  = '';
+		foreach ( array_merge( array( $image ), $r[5] ?? array() ) as $nom_photo ) {
+			$id_photo = $ids[ $nom_photo ] ?? 0;
+			$photos  .= "<!-- wp:image {\"id\":$id_photo,\"sizeSlug\":\"large\",\"linkDestination\":\"none\"} -->\n<figure class=\"wp-block-image size-large\"><img src=\"" . esc_url( (string) wp_get_attachment_image_url( $id_photo, 'large' ) ) . '" alt="' . esc_attr( $images[ $nom_photo ] ?? '' ) . "\" class=\"wp-image-$id_photo\"/><figcaption class=\"wp-element-caption\">" . socle_demo_legende( $credits[ $nom_photo ] ?? array() ) . "</figcaption></figure>\n<!-- /wp:image -->";
+		}
+		$contenu = "<!-- wp:paragraph {\"placeholder\":\"Commune, type de travaux, durée du chantier…\"} -->\n<p>" . esc_html( $texte ) . ' <em>' . esc_html( $config['mention_realisation'] ?? 'Réalisation fictive, photo d’illustration non contractuelle.' ) . "</em></p>\n<!-- /wp:paragraph -->\n\n"
 			. socle_demo_bloc_avant_apres( $id_avant, $id_image, $credits[ $r[4] ?? '' ] ?? array(), $credits[ $image ] ?? array() ) . "\n\n"
-			. "<!-- wp:gallery {\"linkTo\":\"none\"} -->\n<figure class=\"wp-block-gallery has-nested-images columns-default is-cropped\"><!-- wp:image {\"id\":$id_image,\"sizeSlug\":\"large\",\"linkDestination\":\"none\"} -->\n<figure class=\"wp-block-image size-large\"><img src=\"" . esc_url( $url ) . "\" alt=\"$alt\" class=\"wp-image-$id_image\"/><figcaption class=\"wp-element-caption\">" . socle_demo_legende( $credits[ $image ] ?? array() ) . "</figcaption></figure>\n<!-- /wp:image --></figure>\n<!-- /wp:gallery -->";
+			. "<!-- wp:gallery {\"linkTo\":\"none\"} -->\n<figure class=\"wp-block-gallery has-nested-images columns-default is-cropped\">$photos</figure>\n<!-- /wp:gallery -->";
 		$existante                               = get_page_by_path( sanitize_title( $titre ), OBJECT, 'realisation' );
 		if ( $existante && socle_demo_garder( $existante, $ecraser, 'les réalisations ne s’exportent pas : demandez à Claude de reporter le changement' ) ) {
 			continue;
@@ -731,7 +764,7 @@ WP_CLI::add_command(
 	 * ## OPTIONS
 	 *
 	 * [--demo=<demo>]
-	 * : Démo à installer : cuivrance (plombier) ou feuillance (paysagiste). Par défaut, celle déjà installée sur le site (Cuivrance la première fois).
+	 * : Démo à installer : cuivrance (plombier), feuillance (paysagiste) ou atenumis (site de l'atelier). Par défaut, celle déjà installée sur le site (Cuivrance la première fois).
 	 *
 	 * [--ecraser]
 	 * : Réécrit aussi les contenus modifiés dans WordPress (les modifications sont perdues).
@@ -740,7 +773,7 @@ WP_CLI::add_command(
 	 * : Ne remplit que la fiche et l'identité, sans toucher aux pages.
 	 *
 	 * [--identite=<identite>]
-	 * : Identité du thème à appliquer (fichier styles/<identite>.json). Par défaut, celle de la démo (ciel-encre ou mineral).
+	 * : Identité du thème à appliquer (fichier styles/<identite>.json). Par défaut, celle de la démo (ciel-encre, mineral ou bleu-travail).
 	 *
 	 * ## EXAMPLES
 	 *
@@ -758,8 +791,16 @@ WP_CLI::add_command(
 		update_option( 'socle_demo_nom', $demo );
 		$config = socle_demo_config( $demo );
 
-		update_option( 'socle_infos', $config['infos'] );
-		update_option( 'socle_demo', 1 );
+		$demo_fictive = $config['fictive'] ?? true;
+		if ( $demo_fictive ) {
+			update_option( 'socle_infos', $config['infos'] );
+		} else {
+			// Vraie entreprise : la fiche saisie dans WordPress est gardée, seuls les champs vides sont remplis.
+			$infos = get_option( 'socle_infos', array() );
+			$infos = is_array( $infos ) && ! $change ? $infos : array();
+			update_option( 'socle_infos', array_merge( $config['infos'], array_filter( $infos, 'strlen' ) ) );
+		}
+		update_option( 'socle_demo', $demo_fictive ? 1 : 0 );
 		update_option( 'blogname', $config['site'][0] );
 		update_option( 'blogdescription', $config['site'][1] );
 		update_option( 'socle_type_schema', $config['schema'] );
@@ -784,6 +825,10 @@ WP_CLI::add_command(
 		}
 
 		$contenus = $pages ? sprintf( ', %d pages et %d réalisations', $pages, count( $config['realisations'] ) ) : '';
-		WP_CLI::success( "Fiche de démonstration remplie ({$config['nom']}, entreprise fictive), mode démo actif, identité « $identite »$contenus." );
+		WP_CLI::success(
+			$demo_fictive
+				? "Fiche de démonstration remplie ({$config['nom']}, entreprise fictive), mode démo actif, identité « $identite »$contenus."
+				: "Site {$config['nom']} rempli (vraie entreprise : fiche gardée, mode démo coupé), identité « $identite »$contenus."
+		);
 	}
 );

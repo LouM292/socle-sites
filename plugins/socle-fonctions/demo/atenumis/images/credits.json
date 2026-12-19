@@ -1,0 +1,26 @@
+{
+	"cuivrance-accueil": {
+		"description": "page d’accueil de la démo Cuivrance (plombier fictif), sur ordinateur",
+		"source": "Capture"
+	},
+	"cuivrance-mobile": {
+		"description": "page d’accueil de la démo Cuivrance, sur téléphone",
+		"source": "Capture"
+	},
+	"cuivrance-devis": {
+		"description": "page de demande de devis de la démo Cuivrance",
+		"source": "Capture"
+	},
+	"feuillance-accueil": {
+		"description": "page d’accueil de la démo Feuillance (paysagiste fictif), sur ordinateur",
+		"source": "Capture"
+	},
+	"feuillance-mobile": {
+		"description": "page d’accueil de la démo Feuillance, sur téléphone",
+		"source": "Capture"
+	},
+	"feuillance-jardin": {
+		"description": "page « Créer un jardin » de la démo Feuillance",
+		"source": "Capture"
+	}
+}

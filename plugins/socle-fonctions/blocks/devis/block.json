@@ -12,7 +12,8 @@
 		"types": { "type": "string", "default": "" },
 		"communes": { "type": "string", "default": "" },
 		"delaiReponse": { "type": "string", "default": "" },
-		"messageMerci": { "type": "string", "default": "" }
+		"messageMerci": { "type": "string", "default": "" },
+		"services": { "type": "boolean", "default": false }
 	},
 	"supports": {
 		"html": false,

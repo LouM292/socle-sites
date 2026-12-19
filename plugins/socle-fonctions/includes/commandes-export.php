@@ -69,7 +69,7 @@ function socle_export_reperes( $html, &$inconnus ) {
 	$html = str_replace( socle_demo_liste_credits( $credits ), '{{credits}}', $html );
 	foreach ( $credits as $nom => $credit ) {
 		$html = str_replace( socle_demo_legende( $credit ), '{{legende:' . $nom . '}}', $html );
-		$html = str_replace( esc_attr( 'Photo d’illustration : ' . $credit['description'] ), '{{alt:' . $nom . '}}', $html );
+		$html = str_replace( esc_attr( socle_demo_alt( $credit ) ), '{{alt:' . $nom . '}}', $html );
 	}
 
 	// Adresses des images de démo, quelle que soit la taille choisie dans l'éditeur.
