@@ -28,6 +28,7 @@ require_once __DIR__ . '/includes/donnees-structurees.php';
 require_once __DIR__ . '/includes/securite.php';
 
 if ( defined( 'WP_CLI' ) && WP_CLI ) {
+	require_once __DIR__ . '/includes/demos.php';
 	require_once __DIR__ . '/includes/commandes-cli.php';
 	require_once __DIR__ . '/includes/commandes-export.php';
 }

@@ -1,0 +1,170 @@
+<?php
+/**
+ * Démos de l'atelier : Cuivrance (plombier) et Feuillance (paysagiste), deux entreprises fictives.
+ * Chaque démo a sa fiche, son identité, ses pages, ses réalisations et son menu.
+ * Commande : wp socle remplir-demo --demo=<nom> (outil d'atelier, jamais utilisé chez le client).
+ *
+ * @package Socle
+ */
+
+defined( 'ABSPATH' ) || exit;
+
+/**
+ * Noms des démos disponibles.
+ *
+ * @return string[]
+ */
+function socle_demos() {
+	return array( 'cuivrance', 'feuillance' );
+}
+
+/**
+ * Démo installée sur ce site (option socle_demo_nom, Cuivrance par défaut).
+ *
+ * @return string
+ */
+function socle_demo_nom() {
+	$nom = (string) get_option( 'socle_demo_nom', 'cuivrance' );
+	return in_array( $nom, socle_demos(), true ) ? $nom : 'cuivrance';
+}
+
+/**
+ * Dossier des contenus d'une démo : demo/ pour Cuivrance (historique), demo/<nom>/ pour les autres.
+ *
+ * @param string|null $demo Nom de la démo (démo du site par défaut).
+ * @return string
+ */
+function socle_demo_dossier( $demo = null ) {
+	$demo = $demo ?? socle_demo_nom();
+	return SOCLE_FONCTIONS_DIR . ( 'cuivrance' === $demo ? '/demo' : "/demo/$demo" );
+}
+
+/**
+ * Réglages d'une démo.
+ *
+ * - infos : fiche « Infos entreprise » ; site : nom et slogan ; schema : type schema.org ; identite : style par défaut.
+ * - pages : [ fichier, titre, gabarit, extrait, page parente (fichier) ] ; accueil et confidentialite : fichiers.
+ * - realisations : [ titre, extrait (commune · type), photo, texte, photo avant (facultatif) ].
+ * - menu : [ libellé, fichier de page | adresse commençant par / ].
+ *
+ * @param string|null $demo Nom de la démo (démo du site par défaut).
+ * @return array
+ */
+function socle_demo_config( $demo = null ) {
+	$demo = $demo ?? socle_demo_nom();
+
+	if ( 'feuillance' === $demo ) {
+		return array(
+			'nom'                     => 'Feuillance',
+			'infos'                   => array(
+				'nom'         => 'Feuillance',
+				// « Paysagiste concepteur » est un titre réservé aux diplômés (loi du 8 août 2016) : on ne l'emploie pas.
+				'activite'    => 'Paysagiste, création et entretien de jardins',
+				// Plage 02 61 91 xx xx réservée par l'Arcep aux œuvres de fiction : n'appartient à personne.
+				'telephone'   => '02 61 91 56 78',
+				'email'       => 'bonjour@feuillance.example',
+				'adresse'     => 'Adresse fictive',
+				'code_postal' => '29200',
+				'ville'       => 'Brest',
+				'horaires'    => "Lundi au vendredi : 8 h – 18 h\nVisites le samedi sur rendez-vous",
+				'zone'        => 'Brest et 25 km autour',
+				'siret'       => '000 000 000 00000',
+			),
+			'site'                    => array( 'Feuillance', 'Paysages construits · Pays de Brest' ),
+			'schema'                  => 'HomeAndConstructionBusiness',
+			'identite'                => 'mineral',
+			'description_realisation' => 'Jardins, terrasses, allées et murets construits autour de Brest (réalisations fictives de démonstration).',
+			'accueil'                 => 'accueil',
+			'confidentialite'         => 'confidentialite',
+			'pages'                   => array(
+				array( 'accueil', 'Accueil', 'page-sans-titre', 'Feuillance, paysagiste fictif autour de Brest : création de jardins, terrasses, murets et entretien à l’année. Site de démonstration.' ),
+				array( 'creer-un-jardin', 'Créer un jardin', 'page-sans-titre', 'Terrasses, allées, murets, bassins, plantations et lumière : Feuillance (entreprise fictive) dessine et construit votre jardin autour de Brest.' ),
+				array( 'entretenir', 'Entretenir', 'page-sans-titre', 'Contrats d’entretien de jardin autour de Brest : taille, tonte, saisons, un jardinier attitré. Démonstration, entreprise fictive.' ),
+				array( 'l-atelier', 'L’atelier', 'page-sans-titre', 'Feuillance, atelier de paysage du pays de Brest (entreprise fictive) : méthode, engagements, zone d’intervention à 25 km.' ),
+				array( 'devis', 'Votre projet', 'page-sans-titre', 'Décrivez votre projet de jardin en deux minutes : création, terrasse, entretien. Réponse sous 48 h, visite gratuite autour de Brest.' ),
+				array( 'mentions-legales', 'Mentions légales', '', '' ),
+				array( 'confidentialite', 'Politique de confidentialité', '', '' ),
+			),
+			'realisations'            => array(
+				array( 'Allée de pas japonais dans le gravier', 'Gouesnou · Allée', 'pas-japonais', 'Une allée de vingt mètres entre le portail et la maison : dalles de schiste posées sur lit de sable, gravier concassé et bordures acier invisibles. Quatre jours de chantier.' ),
+				array( 'Jardin d’ombre et dalles flottantes', 'Brest · Jardin d’ombre', 'dalles', 'Une cour de ville sans soleil l’après-midi : fougères, hostas et dalles de béton grand format qui semblent posées sur la mousse.' ),
+				array( 'Escalier de granit entre deux murets fleuris', 'Plougastel-Daoulas · Maçonnerie paysagère', 'escalier', 'Un talus impossible à tondre transformé en escalier de granit de réemploi, tenu par deux murets plantés de vivaces.' ),
+				array( 'Bassin naturel et cascade', 'Guipavas · Bassin', 'bassin', 'Un bassin de 6 m² alimenté par l’eau de pluie du toit, avec une cascade en pierres du pays et des plantes de berge qui filtrent l’eau.' ),
+				array( 'Terrasse en bois de pays', 'Le Relecq-Kerhuon · Terrasse', 'terrasse', 'Terrasse de 28 m² en douglas non traité sur plots réglables, prolongée par un massif de graminées pour cacher la clôture.' ),
+				array( 'Massifs de vivaces et graminées en façade', 'Landerneau · Plantations', 'massifs', 'Une pelouse de façade remplacée par des massifs secs : graminées, sauges et arbustes persistants, arrosage goutte-à-goutte enterré.' ),
+				array( 'Éclairage basse tension d’un jardin de ville', 'Brest · Lumière', 'eclairage', 'Spots encastrés, guirlande sur la pergola et balisage des marches : le jardin devient une pièce de plus le soir.' ),
+			),
+			'menu'                    => array(
+				array( 'Créer', 'creer-un-jardin' ),
+				array( 'Entretenir', 'entretenir' ),
+				array( 'Réalisations', '/realisations/' ),
+				array( 'L’atelier', 'l-atelier' ),
+				array( 'Votre projet', 'devis' ),
+			),
+		);
+	}
+
+	return array(
+		'nom'                     => 'Cuivrance',
+		'infos'                   => array(
+			'nom'         => 'Cuivrance',
+			'activite'    => 'Plombier-chauffagiste',
+			// Plage 02 61 91 xx xx réservée par l'Arcep aux œuvres de fiction : n'appartient à personne.
+			'telephone'   => '02 61 91 12 34',
+			'email'       => 'contact@cuivrance.example',
+			'adresse'     => 'Adresse fictive',
+			'code_postal' => '29200',
+			'ville'       => 'Brest',
+			'horaires'    => "Lundi au vendredi : 8 h – 18 h\nUrgences : 7 j/7",
+			'zone'        => 'Brest et 20 km autour',
+			'siret'       => '000 000 000 00000',
+		),
+		'site'                    => array( 'Cuivrance', 'Plomberie · Chauffage · Pays de Brest' ),
+		'schema'                  => 'Plumber',
+		'identite'                => 'ciel-encre',
+		'description_realisation' => 'Chantiers de plomberie, chauffage et salles de bains autour de Brest (réalisations fictives de démonstration).',
+		'accueil'                 => 'accueil',
+		'confidentialite'         => 'confidentialite',
+		'pages'                   => array(
+			array( 'accueil', 'Accueil', 'page-sans-titre', 'Cuivrance, plombier-chauffagiste fictif autour de Brest : dépannage sous 24 h, pompes à chaleur, salles de bains. Site de démonstration.' ),
+			array( 'prestations', 'Prestations', 'page-sans-titre', 'Dépannage et fuites, chauffage et pompes à chaleur, salles de bains : les prestations de Cuivrance (entreprise fictive) autour de Brest.' ),
+			array( 'l-entreprise', 'L’entreprise', 'page-sans-titre', 'Cuivrance, artisan plombier-chauffagiste du pays de Brest (entreprise fictive) : histoire, équipe, engagements.' ),
+			array( 'zone-d-intervention', 'Zone d’intervention', 'page-sans-titre', 'Plombier-chauffagiste à Brest et dans un rayon de 20 km : Guipavas, Gouesnou, Plougastel-Daoulas, Plouzané, Landerneau…' ),
+			array( 'devis', 'Devis et contact', 'page-sans-titre', 'Demandez un devis en deux minutes : dépannage, chauffage, pompe à chaleur ou salle de bains, autour de Brest.' ),
+			array( 'mentions-legales', 'Mentions légales', '', '' ),
+			array( 'confidentialite', 'Politique de confidentialité', '', '' ),
+			array( 'pompe-a-chaleur', 'Installation de pompe à chaleur', 'page-sans-titre', 'Installation de pompe à chaleur air-eau autour de Brest : visite, devis détaillé, pose et mise en service par le même artisan (démonstration).', 'prestations' ),
+		),
+		'realisations'            => array(
+			array( 'Salle de bains des années 70 rénovée de A à Z', 'Brest · Salle de bains', 'sdb-apres', 'Papier peint d’origine, lavabo sur colonne et carrelage fatigué. Reprise complète des arrivées d’eau et des évacuations, faïence grand format, meuble double vasque et éclairage neuf, en douze jours.', 'sdb-avant' ),
+			array( 'Remplacement d’une chaudière fioul par une pompe à chaleur air-eau', 'Guipavas · Pompe à chaleur', 'pac', 'Maison de 110 m² des années 80. Dépose de la chaudière fioul et de la cuve, pose d’une pompe à chaleur air-eau sur les radiateurs existants, en trois jours.' ),
+			array( 'Douche à l’italienne dans une maison des années 70', 'Plougastel-Daoulas · Salle de bains', 'douche', 'Remplacement d’une baignoire par une douche de plain-pied de 120 × 120 cm, avec barre d’appui et siège rabattable. Dix jours de chantier.' ),
+			array( 'Fuite sous dalle localisée et réparée en une matinée', 'Brest · Dépannage', 'fuite', 'Compteur qui tourne sans consommation : recherche de fuite, ouverture limitée de la dalle et reprise du raccord en cuivre, sans casser toute la pièce.' ),
+			array( 'Remplacement d’un chauffe-eau de 200 litres', 'Le Relecq-Kerhuon · Chauffe-eau', 'ballon', 'Chauffe-eau entartré qui fuyait par le groupe de sécurité. Remplacement par un modèle de même capacité, évacuation de l’ancien appareil, intervention le jour même.' ),
+			array( 'Rénovation complète d’un circuit de radiateurs', 'Gouesnou · Chauffage', 'chauffage', 'Désembouage du circuit, remplacement de quatre radiateurs et pose de robinets thermostatiques pour mieux régler la température pièce par pièce.' ),
+			array( 'Plancher chauffant basse température pour une extension', 'Plouzané · Plancher chauffant', 'plancher', 'Pose d’un plancher chauffant de 32 m² raccordé à la pompe à chaleur existante, avant la chape. Confort homogène et aucun radiateur visible.' ),
+		),
+		'menu'                    => array(
+			array( 'Prestations', 'prestations' ),
+			array( 'Réalisations', '/realisations/' ),
+			array( 'L’entreprise', 'l-entreprise' ),
+			array( 'Zone d’intervention', 'zone-d-intervention' ),
+			array( 'Contact', 'devis' ),
+		),
+	);
+}
+
+/**
+ * Pages d'une démo : adresse dans WordPress => fichier dans <dossier de la démo>/pages.
+ *
+ * @param string|null $demo Nom de la démo (démo du site par défaut).
+ * @return array<string, string>
+ */
+function socle_demo_pages( $demo = null ) {
+	$pages = array();
+	foreach ( socle_demo_config( $demo )['pages'] as $page ) {
+		$chemin           = empty( $page[4] ) ? $page[0] : $page[4] . '/' . $page[0];
+		$pages[ $chemin ] = $page[0];
+	}
+	return $pages;
+}

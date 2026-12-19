@@ -11,21 +11,12 @@
 defined( 'ABSPATH' ) || exit;
 
 /**
- * Pages de démo exportées : adresse dans WordPress => fichier dans demo/pages.
+ * Pages de démo exportées : adresse dans WordPress => fichier dans <dossier de la démo>/pages.
  *
  * @return array<string, string>
  */
 function socle_export_pages() {
-	return array(
-		'accueil'                     => 'accueil',
-		'prestations'                 => 'prestations',
-		'prestations/pompe-a-chaleur' => 'pompe-a-chaleur',
-		'l-entreprise'                => 'l-entreprise',
-		'zone-d-intervention'         => 'zone-d-intervention',
-		'devis'                       => 'devis',
-		'mentions-legales'            => 'mentions-legales',
-		'confidentialite'             => 'confidentialite',
-	);
+	return socle_demo_pages();
 }
 
 /**
@@ -48,7 +39,7 @@ function socle_export_reperes( $html, &$inconnus ) {
 				'fields'         => 'ids',
 				// phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_key, WordPress.DB.SlowDBQuery.slow_db_query_meta_value -- commande d'atelier.
 				'meta_key'       => '_socle_demo_image',
-				'meta_value'     => $nom, // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_value
+				'meta_value'     => socle_demo_cle_image( $nom ), // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_value
 			)
 		);
 		if ( $ids ) {
@@ -112,14 +103,14 @@ function socle_export_reperes( $html, &$inconnus ) {
 }
 
 /**
- * Copie les images ajoutées dans WordPress (hors photos de démo) dans demo/images/a-integrer,
+ * Copie les images ajoutées dans WordPress (hors photos de démo) dans images/a-integrer (dossier de la démo),
  * pour qu'elles ne restent pas seulement sur l'ordinateur.
  *
  * @param array $inconnus Identifiants des images.
  * @return int Nombre d'images copiées.
  */
 function socle_export_images( $inconnus ) {
-	$dossier = SOCLE_FONCTIONS_DIR . '/demo/images/a-integrer';
+	$dossier = socle_demo_dossier() . '/images/a-integrer';
 	$copiees = 0;
 	foreach ( $inconnus as $id ) {
 		$fichier = wp_get_original_image_path( $id );
@@ -215,7 +206,7 @@ WP_CLI::add_command(
 	'socle exporter-demo',
 	/**
 	 * Enregistre dans le dépôt les modifications faites dans WordPress sur le site de démo :
-	 * pages (demo/pages/*.html), styles du site (styles/<identité>.json), en-tête, pied de page
+	 * pages (demo/pages/*.html, ou demo/<démo>/pages pour une autre démo que Cuivrance), styles du site (styles/<identité>.json), en-tête, pied de page
 	 * et modèles (dossiers templates et parts du thème). Seuls les contenus modifiés depuis le
 	 * dernier « remplir-demo » ou le dernier export sont écrits.
 	 * Les réalisations et le menu ne sont pas exportés : la commande le signale.
@@ -237,9 +228,9 @@ WP_CLI::add_command(
 				continue;
 			}
 			$html = socle_export_reperes( $page->post_content, $inconnus );
-			socle_export_ecrire( SOCLE_FONCTIONS_DIR . "/demo/pages/$fichier.html", $html );
+			socle_export_ecrire( socle_demo_dossier() . "/pages/$fichier.html", $html );
 			socle_demo_retenir( $page->ID );
-			$ecrits[] = "demo/pages/$fichier.html";
+			$ecrits[] = substr( socle_demo_dossier(), strlen( SOCLE_FONCTIONS_DIR ) + 1 ) . "/pages/$fichier.html";
 		}
 
 		$styles = socle_export_styles();
@@ -250,7 +241,7 @@ WP_CLI::add_command(
 
 		$images = socle_export_images( $inconnus );
 		if ( $images ) {
-			WP_CLI::warning( "$images image(s) ajoutée(s) dans WordPress copiée(s) dans demo/images/a-integrer : demandez à Claude de les intégrer à la démo (format, crédits)." );
+			WP_CLI::warning( "$images image(s) ajoutée(s) dans WordPress copiée(s) dans " . substr( socle_demo_dossier(), strlen( SOCLE_FONCTIONS_DIR ) + 1 ) . "/images/a-integrer : demandez à Claude de les intégrer à la démo (format, crédits)." );
 		}
 
 		foreach ( array( 'realisation', 'wp_navigation' ) as $type ) {

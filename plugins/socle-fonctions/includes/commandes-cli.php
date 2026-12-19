@@ -151,7 +151,7 @@ function socle_demo_garder( $post, $ecraser, $conseil = 'lancez d’abord « wp 
 }
 
 /**
- * Importe une image de démonstration (dossier demo/images) une seule fois.
+ * Importe une image de démonstration (dossier images de la démo) une seule fois.
  *
  * @param string $nom     Nom du fichier sans extension.
  * @param string $alt     Texte alternatif.
@@ -159,6 +159,7 @@ function socle_demo_garder( $post, $ecraser, $conseil = 'lancez d’abord « wp 
  * @return int Identifiant du fichier dans la médiathèque, 0 en cas d'échec.
  */
 function socle_demo_image( $nom, $alt, $legende = '' ) {
+	$cle       = socle_demo_cle_image( $nom );
 	$existant  = get_posts(
 		array(
 			'post_type'      => 'attachment',
@@ -167,10 +168,10 @@ function socle_demo_image( $nom, $alt, $legende = '' ) {
 			'fields'         => 'ids',
 			// phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_key, WordPress.DB.SlowDBQuery.slow_db_query_meta_value -- commande d'atelier.
 			'meta_key'       => '_socle_demo_image',
-			'meta_value'     => $nom, // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_value
+			'meta_value'     => $cle, // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_value
 		)
 	);
-	$source    = SOCLE_FONCTIONS_DIR . "/demo/images/$nom.webp";
+	$source    = socle_demo_dossier() . "/images/$nom.webp";
 	$empreinte = is_readable( $source ) ? md5_file( $source ) : '';
 	if ( $existant ) {
 		// Même fichier qu'à l'import précédent : on garde l'image, on met à jour ses textes.
@@ -197,7 +198,7 @@ function socle_demo_image( $nom, $alt, $legende = '' ) {
 	}
 	$id = media_handle_sideload(
 		array(
-			'name'     => "cuivrance-$nom.webp",
+			'name'     => socle_demo_nom() . "-$nom.webp",
 			'tmp_name' => $tmp,
 		),
 		0,
@@ -208,7 +209,7 @@ function socle_demo_image( $nom, $alt, $legende = '' ) {
 		return 0;
 	}
 	update_post_meta( $id, '_wp_attachment_image_alt', $alt );
-	update_post_meta( $id, '_socle_demo_image', $nom );
+	update_post_meta( $id, '_socle_demo_image', $cle );
 	update_post_meta( $id, '_socle_demo_empreinte', $empreinte );
 	wp_update_post(
 		array(
@@ -220,12 +221,22 @@ function socle_demo_image( $nom, $alt, $legende = '' ) {
 }
 
 /**
- * Crédits des photos de démonstration (demo/images/credits.json).
+ * Repère d'une image de démo dans la médiathèque : son nom pour Cuivrance (historique), « démo:nom » pour les autres.
+ *
+ * @param string $nom Nom du fichier sans extension.
+ * @return string
+ */
+function socle_demo_cle_image( $nom ) {
+	return 'cuivrance' === socle_demo_nom() ? $nom : socle_demo_nom() . ':' . $nom;
+}
+
+/**
+ * Crédits des photos de démonstration (images/credits.json de la démo).
  *
  * @return array<string, array> Par nom de fichier : description, auteur, lien_auteur, lien_photo, source.
  */
 function socle_demo_credits() {
-	$json = file_get_contents( SOCLE_FONCTIONS_DIR . '/demo/images/credits.json' ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents -- fichier local.
+	$json = file_get_contents( socle_demo_dossier() . '/images/credits.json' ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents -- fichier local.
 	$data = json_decode( (string) $json, true );
 	return is_array( $data ) ? $data : array();
 }
@@ -336,7 +347,36 @@ function socle_demo_installer_cartes() {
 }
 
 /**
- * Pages, réalisations, images et menu de la démo Cuivrance.
+ * Passe en brouillon les contenus d'une autre démo restés sur le site (pages et réalisations),
+ * si l'on change de démo sur le même site.
+ *
+ * @param string $demo Démo installée.
+ * @return void
+ */
+function socle_demo_ranger_autres( $demo ) {
+	foreach ( get_posts(
+		array(
+			'post_type'      => array( 'page', 'realisation' ),
+			'post_status'    => 'publish',
+			'posts_per_page' => -1,
+			// phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_key -- commande d'atelier.
+			'meta_key'       => '_socle_demo_contenu',
+		)
+	) as $post ) {
+		$sienne = get_post_meta( $post->ID, '_socle_demo_nom', true );
+		if ( ( $sienne ? $sienne : 'cuivrance' ) !== $demo ) {
+			wp_update_post(
+				array(
+					'ID'          => $post->ID,
+					'post_status' => 'draft',
+				)
+			);
+		}
+	}
+}
+
+/**
+ * Pages, réalisations, images et menu de la démo du site (voir socle_demo_config()).
  * Les contenus modifiés dans WordPress depuis le dernier remplissage ou export sont gardés.
  *
  * @param bool $ecraser Réécrire aussi les contenus modifiés.
@@ -345,6 +385,8 @@ function socle_demo_installer_cartes() {
 function socle_demo_contenus( $ecraser = false ) {
 	kses_remove_filters();
 
+	$demo    = socle_demo_nom();
+	$config  = socle_demo_config( $demo );
 	$credits = socle_demo_credits();
 	$images  = array();
 	$ids     = array();
@@ -381,69 +423,43 @@ function socle_demo_contenus( $ecraser = false ) {
 		);
 	};
 	$lire      = static function ( $nom ) use ( $remplacer ) {
-		return $remplacer( (string) file_get_contents( SOCLE_FONCTIONS_DIR . "/demo/pages/$nom.html" ) ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents -- fichier local.
+		return $remplacer( (string) file_get_contents( socle_demo_dossier() . "/pages/$nom.html" ) ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents -- fichier local.
 	};
 
-	$p = array();
-	foreach (
-		array(
-			array( 'accueil', 'Accueil', 'page-sans-titre', 'Cuivrance, plombier-chauffagiste fictif autour de Brest : dépannage sous 24 h, pompes à chaleur, salles de bains. Site de démonstration.' ),
-			array( 'prestations', 'Prestations', 'page-sans-titre', 'Dépannage et fuites, chauffage et pompes à chaleur, salles de bains : les prestations de Cuivrance (entreprise fictive) autour de Brest.' ),
-			array( 'l-entreprise', 'L’entreprise', 'page-sans-titre', 'Cuivrance, artisan plombier-chauffagiste du pays de Brest (entreprise fictive) : histoire, équipe, engagements.' ),
-			array( 'zone-d-intervention', 'Zone d’intervention', 'page-sans-titre', 'Plombier-chauffagiste à Brest et dans un rayon de 20 km : Guipavas, Gouesnou, Plougastel-Daoulas, Plouzané, Landerneau…' ),
-			array( 'devis', 'Devis et contact', 'page-sans-titre', 'Demandez un devis en deux minutes : dépannage, chauffage, pompe à chaleur ou salle de bains, autour de Brest.' ),
-			array( 'mentions-legales', 'Mentions légales', '', '' ),
-			array( 'confidentialite', 'Politique de confidentialité', '', '' ),
-		) as $i => $page
-	) {
+	$p     = array();
+	$ordre = 0;
+	foreach ( $config['pages'] as $page ) {
+		$parent        = empty( $page[4] ) ? 0 : ( $p[ $page[4] ] ?? 0 );
 		$p[ $page[0] ] = socle_demo_page(
 			array(
 				'slug'    => $page[0],
+				'parent'  => $parent,
 				'titre'   => $page[1],
 				'gabarit' => $page[2],
 				'extrait' => $page[3],
 				'contenu' => $lire( $page[0] ),
-				'ordre'   => $i,
+				'ordre'   => $parent ? 0 : $ordre++,
 			),
 			$ecraser
 		);
+		update_post_meta( $p[ $page[0] ], '_socle_demo_nom', $demo );
 	}
-	$p['pompe-a-chaleur'] = socle_demo_page(
-		array(
-			'slug'    => 'pompe-a-chaleur',
-			'parent'  => $p['prestations'],
-			'titre'   => 'Installation de pompe à chaleur',
-			'gabarit' => 'page-sans-titre',
-			'extrait' => 'Installation de pompe à chaleur air-eau autour de Brest : visite, devis détaillé, pose et mise en service par le même artisan (démonstration).',
-			'contenu' => $lire( 'pompe-a-chaleur' ),
-		),
-		$ecraser
-	);
 
 	update_option( 'show_on_front', 'page' );
-	update_option( 'page_on_front', $p['accueil'] );
-	update_option( 'wp_page_for_privacy_policy', $p['confidentialite'] );
-	update_option( 'socle_description_realisations', 'Chantiers de plomberie, chauffage et salles de bains autour de Brest (réalisations fictives de démonstration).' );
+	update_option( 'page_on_front', $p[ $config['accueil'] ] );
+	update_option( 'wp_page_for_privacy_policy', $p[ $config['confidentialite'] ] );
+	update_option( 'socle_description_realisations', $config['description_realisation'] );
 
 	// Réalisations fictives, de la plus récente à la plus ancienne.
-	$realisations = array(
-		array( 'Salle de bains des années 70 rénovée de A à Z', 'Brest · Salle de bains', 'sdb-apres', 'Papier peint d’origine, lavabo sur colonne et carrelage fatigué. Reprise complète des arrivées d’eau et des évacuations, faïence grand format, meuble double vasque et éclairage neuf, en douze jours.', 'sdb-avant' ),
-		array( 'Remplacement d’une chaudière fioul par une pompe à chaleur air-eau', 'Guipavas · Pompe à chaleur', 'pac', 'Maison de 110 m² des années 80. Dépose de la chaudière fioul et de la cuve, pose d’une pompe à chaleur air-eau sur les radiateurs existants, en trois jours.' ),
-		array( 'Douche à l’italienne dans une maison des années 70', 'Plougastel-Daoulas · Salle de bains', 'douche', 'Remplacement d’une baignoire par une douche de plain-pied de 120 × 120 cm, avec barre d’appui et siège rabattable. Dix jours de chantier.' ),
-		array( 'Fuite sous dalle localisée et réparée en une matinée', 'Brest · Dépannage', 'fuite', 'Compteur qui tourne sans consommation : recherche de fuite, ouverture limitée de la dalle et reprise du raccord en cuivre, sans casser toute la pièce.' ),
-		array( 'Remplacement d’un chauffe-eau de 200 litres', 'Le Relecq-Kerhuon · Chauffe-eau', 'ballon', 'Chauffe-eau entartré qui fuyait par le groupe de sécurité. Remplacement par un modèle de même capacité, évacuation de l’ancien appareil, intervention le jour même.' ),
-		array( 'Rénovation complète d’un circuit de radiateurs', 'Gouesnou · Chauffage', 'chauffage', 'Désembouage du circuit, remplacement de quatre radiateurs et pose de robinets thermostatiques pour mieux régler la température pièce par pièce.' ),
-		array( 'Plancher chauffant basse température pour une extension', 'Plouzané · Plancher chauffant', 'plancher', 'Pose d’un plancher chauffant de 32 m² raccordé à la pompe à chaleur existante, avant la chape. Confort homogène et aucun radiateur visible.' ),
-	);
-	foreach ( $realisations as $i => $r ) {
+	foreach ( $config['realisations'] as $i => $r ) {
 		list( $titre, $extrait, $image, $texte ) = $r;
 		$id_avant                                = isset( $r[4] ) ? ( $ids[ $r[4] ] ?? 0 ) : 0;
 		$id_image                                = $ids[ $image ] ?? 0;
 		$url                                     = (string) wp_get_attachment_image_url( $id_image, 'large' );
-		$alt                                     = esc_attr( $images[ $image ] );
+		$alt                                     = esc_attr( $images[ $image ] ?? '' );
 		$contenu                                 = "<!-- wp:paragraph {\"placeholder\":\"Commune, type de travaux, durée du chantier…\"} -->\n<p>" . esc_html( $texte ) . " <em>Réalisation fictive, photo d’illustration non contractuelle.</em></p>\n<!-- /wp:paragraph -->\n\n"
 			. socle_demo_bloc_avant_apres( $id_avant, $id_image, $credits[ $r[4] ?? '' ] ?? array(), $credits[ $image ] ?? array() ) . "\n\n"
-			. "<!-- wp:gallery {\"linkTo\":\"none\"} -->\n<figure class=\"wp-block-gallery has-nested-images columns-default is-cropped\"><!-- wp:image {\"id\":$id_image,\"sizeSlug\":\"large\",\"linkDestination\":\"none\"} -->\n<figure class=\"wp-block-image size-large\"><img src=\"" . esc_url( $url ) . "\" alt=\"$alt\" class=\"wp-image-$id_image\"/><figcaption class=\"wp-element-caption\">" . socle_demo_legende( $credits[ $image ] ) . "</figcaption></figure>\n<!-- /wp:image --></figure>\n<!-- /wp:gallery -->";
+			. "<!-- wp:gallery {\"linkTo\":\"none\"} -->\n<figure class=\"wp-block-gallery has-nested-images columns-default is-cropped\"><!-- wp:image {\"id\":$id_image,\"sizeSlug\":\"large\",\"linkDestination\":\"none\"} -->\n<figure class=\"wp-block-image size-large\"><img src=\"" . esc_url( $url ) . "\" alt=\"$alt\" class=\"wp-image-$id_image\"/><figcaption class=\"wp-element-caption\">" . socle_demo_legende( $credits[ $image ] ?? array() ) . "</figcaption></figure>\n<!-- /wp:image --></figure>\n<!-- /wp:gallery -->";
 		$existante                               = get_page_by_path( sanitize_title( $titre ), OBJECT, 'realisation' );
 		if ( $existante && socle_demo_garder( $existante, $ecraser, 'les réalisations ne s’exportent pas : demandez à Claude de reporter le changement' ) ) {
 			continue;
@@ -465,29 +481,25 @@ function socle_demo_contenus( $ecraser = false ) {
 			set_post_thumbnail( $id, $id_image );
 		}
 		socle_demo_retenir( $id );
+		update_post_meta( $id, '_socle_demo_nom', $demo );
 	}
 
+	socle_demo_ranger_autres( $demo );
+
 	// Menu principal (le bloc Navigation de l'en-tête prend le dernier menu publié).
-	$liens = array(
-		array( 'Prestations', $p['prestations'] ),
-		array( 'Réalisations', 0, '/realisations/' ),
-		array( 'L’entreprise', $p['l-entreprise'] ),
-		array( 'Zone d’intervention', $p['zone-d-intervention'] ),
-		array( 'Contact', $p['devis'] ),
-	);
-	$menu  = '';
-	foreach ( $liens as $lien ) {
-		$attrs = $lien[1]
+	$menu = '';
+	foreach ( $config['menu'] as $lien ) {
+		$attrs = '/' !== $lien[1][0]
 			? array(
 				'label' => $lien[0],
 				'type'  => 'page',
-				'id'    => $lien[1],
-				'url'   => get_permalink( $lien[1] ),
+				'id'    => $p[ $lien[1] ],
+				'url'   => get_permalink( $p[ $lien[1] ] ),
 				'kind'  => 'post-type',
 			)
 			: array(
 				'label' => $lien[0],
-				'url'   => home_url( $lien[2] ),
+				'url'   => home_url( $lien[1] ),
 				'kind'  => 'custom',
 			);
 		$menu .= '<!-- wp:navigation-link ' . wp_json_encode( $attrs, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES ) . " /-->\n";
@@ -500,11 +512,16 @@ function socle_demo_contenus( $ecraser = false ) {
 		'post_name'    => 'menu-principal',
 		'post_content' => $menu,
 	);
-	if ( ! $nav || ! socle_demo_garder( $nav, $ecraser, 'le menu ne s’exporte pas : demandez à Claude de reporter le changement' ) ) {
+	// Le menu d'une autre démo est remplacé, même modifié : il ne correspond plus aux pages.
+	$sien       = $nav ? get_post_meta( $nav->ID, '_socle_demo_nom', true ) : '';
+	$autre_demo = $nav && ( $sien ? $sien : 'cuivrance' ) !== $demo;
+	if ( ! $nav || ! socle_demo_garder( $nav, $ecraser || $autre_demo, 'le menu ne s’exporte pas : demandez à Claude de reporter le changement' ) ) {
 		if ( $nav ) {
 			$donnees['ID'] = $nav->ID;
 		}
-		socle_demo_retenir( $nav ? wp_update_post( wp_slash( $donnees ) ) : wp_insert_post( wp_slash( $donnees ) ) );
+		$id_menu = $nav ? wp_update_post( wp_slash( $donnees ) ) : wp_insert_post( wp_slash( $donnees ) );
+		socle_demo_retenir( $id_menu );
+		update_post_meta( $id_menu, '_socle_demo_nom', $demo );
 	}
 
 	// Contenus d'exemple de WordPress : passés en brouillon pour ne pas apparaître.
@@ -713,6 +730,9 @@ WP_CLI::add_command(
 	 *
 	 * ## OPTIONS
 	 *
+	 * [--demo=<demo>]
+	 * : Démo à installer : cuivrance (plombier) ou feuillance (paysagiste). Par défaut, celle déjà installée sur le site (Cuivrance la première fois).
+	 *
 	 * [--ecraser]
 	 * : Réécrit aussi les contenus modifiés dans WordPress (les modifications sont perdues).
 	 *
@@ -720,38 +740,32 @@ WP_CLI::add_command(
 	 * : Ne remplit que la fiche et l'identité, sans toucher aux pages.
 	 *
 	 * [--identite=<identite>]
-	 * : Identité du thème à appliquer (fichier styles/<identite>.json).
-	 * ---
-	 * default: ciel-encre
-	 * ---
+	 * : Identité du thème à appliquer (fichier styles/<identite>.json). Par défaut, celle de la démo (ciel-encre ou mineral).
+	 *
+	 * ## EXAMPLES
+	 *
+	 *     studio wp --path "$env:USERPROFILE\Studio\demo-paysagiste" socle remplir-demo --demo=feuillance
 	 *
 	 * @param array $args       Arguments positionnels (aucun).
 	 * @param array $assoc_args Options.
 	 */
 	static function ( $args, $assoc_args ) {
-		update_option(
-			'socle_infos',
-			array(
-				'nom'         => 'Cuivrance',
-				'activite'    => 'Plombier-chauffagiste',
-				// Plage 02 61 91 xx xx réservée par l'Arcep aux œuvres de fiction : n'appartient à personne.
-				'telephone'   => '02 61 91 12 34',
-				'email'       => 'contact@cuivrance.example',
-				'adresse'     => 'Adresse fictive',
-				'code_postal' => '29200',
-				'ville'       => 'Brest',
-				'horaires'    => "Lundi au vendredi : 8 h – 18 h\nUrgences : 7 j/7",
-				'zone'        => 'Brest et 20 km autour',
-				'siret'       => '000 000 000 00000',
-			)
-		);
+		$demo = $assoc_args['demo'] ?? socle_demo_nom();
+		if ( ! in_array( $demo, socle_demos(), true ) ) {
+			WP_CLI::error( "Démo inconnue : $demo (choix : " . implode( ', ', socle_demos() ) . ').' );
+		}
+		$change = socle_demo_nom() !== $demo;
+		update_option( 'socle_demo_nom', $demo );
+		$config = socle_demo_config( $demo );
+
+		update_option( 'socle_infos', $config['infos'] );
 		update_option( 'socle_demo', 1 );
-		update_option( 'blogname', 'Cuivrance' );
-		update_option( 'blogdescription', 'Plomberie · Chauffage · Pays de Brest' );
-		update_option( 'socle_type_schema', 'Plumber' );
+		update_option( 'blogname', $config['site'][0] );
+		update_option( 'blogdescription', $config['site'][1] );
+		update_option( 'socle_type_schema', $config['schema'] );
 
 		$ecraser  = ! empty( $assoc_args['ecraser'] );
-		$identite = $assoc_args['identite'] ?? 'ciel-encre';
+		$identite = $assoc_args['identite'] ?? $config['identite'];
 		// Styles modifiés dans l'éditeur : gardés, sauf si on demande une autre identité.
 		if ( socle_demo_garder( socle_demo_styles_site(), $ecraser || get_option( 'socle_demo_identite' ) !== $identite ) ) {
 			$identite .= ' (avec vos modifications)';
@@ -765,10 +779,11 @@ WP_CLI::add_command(
 		$pages = 0;
 		if ( empty( $assoc_args['sans-contenus'] ) ) {
 			socle_demo_installer_cartes();
-			$pages = socle_demo_contenus( $ecraser );
+			// Changement de démo sur le même site : les pages communes (accueil, devis…) sont réécrites.
+			$pages = socle_demo_contenus( $ecraser || $change );
 		}
 
-		$contenus = $pages ? ", $pages pages et 7 réalisations" : '';
-		WP_CLI::success( "Fiche de démonstration remplie (Cuivrance, entreprise fictive), mode démo actif, identité « $identite »$contenus." );
+		$contenus = $pages ? sprintf( ', %d pages et %d réalisations', $pages, count( $config['realisations'] ) ) : '';
+		WP_CLI::success( "Fiche de démonstration remplie ({$config['nom']}, entreprise fictive), mode démo actif, identité « $identite »$contenus." );
 	}
 );
