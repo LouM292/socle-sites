@@ -151,7 +151,7 @@
 .wp-block-heading.is-style-filet.has-text-align-center::after { margin-inline: auto; }
 
 /* Pictogrammes : une classe socle-icone-<nom> sur un groupe ou un paragraphe
-   (maison, equipe, zone, garantie, horloge, cle, devis, proprete, feuille). Le dessin prend la couleur d'accent. */
+   (maison, equipe, zone, garantie, horloge, cle, devis, proprete, feuille, telephone, enveloppe). Le dessin prend la couleur d'accent. */
 :where([class*="socle-icone-"])::before {
 	content: ""; display: block; flex: none; width: 2.5rem; height: 2.5rem; margin-bottom: .75rem;
 	background: var(--wp--custom--cuivre, var(--wp--custom--etiquette, var(--wp--preset--color--accent)));
@@ -166,6 +166,8 @@
 .socle-icone-devis { --socle-icone: url(icones/devis.svg); }
 .socle-icone-proprete { --socle-icone: url(icones/proprete.svg); }
 .socle-icone-feuille { --socle-icone: url(icones/feuille.svg); }
+.socle-icone-telephone { --socle-icone: url(icones/telephone.svg); }
+.socle-icone-enveloppe { --socle-icone: url(icones/enveloppe.svg); }
 
 /* Chiffres clés : cartes avec pictogramme, chiffre et libellé. */
 .socle-chiffres > .wp-block-column {
@@ -174,24 +176,29 @@
 .socle-chiffres .socle-chiffre__valeur { margin: 0; font-family: var(--wp--preset--font-family--titres); font-size: 1.5rem; font-weight: 700; line-height: 1.2; }
 .socle-chiffres .socle-chiffre__libelle { margin: .35rem 0 0; color: var(--wp--preset--color--muted); }
 
-/* Photo avec badges posés dessus (chiffres ou atouts). Sur mobile, les badges passent sous la photo. */
-.socle-photo-badges { position: relative; }
+/* Photo avec badges compacts posés en bas de la photo. Sur mobile, les badges passent sous la photo. */
+.socle-photo-badges { display: grid; gap: .5rem; }
 .socle-photo-badges .wp-block-image { margin: 0; }
 .socle-photo-badges .wp-block-image img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+.socle-photo-badges .wp-block-image figcaption { margin-top: .4rem; font-size: .8rem; }
 .socle-photo-badges .socle-badge-flottant {
-	display: grid; grid-template-columns: auto 1fr; column-gap: .75rem; align-items: center;
-	margin: .75rem 0 0; padding: .7rem 1rem; line-height: 1.3; font-size: .9rem; color: var(--wp--preset--color--muted);
-	background: var(--wp--preset--color--base-2); border: 1px solid var(--wp--custom--filet); border-left: 3px solid var(--wp--custom--cuivre, var(--wp--preset--color--accent)); border-radius: var(--wp--custom--rayon, 0);
-	box-shadow: 0 .75rem 1.5rem rgb(0 0 0 / .25);
+	display: grid; grid-template-columns: auto 1fr; column-gap: .55rem; align-items: center;
+	margin: 0; padding: .45rem .7rem; line-height: 1.25; font-size: .78rem; color: var(--wp--preset--color--muted);
+	background: var(--wp--preset--color--base-2); border-radius: calc(var(--wp--custom--rayon, 0px) * .7);
+	box-shadow: 0 .4rem 1rem rgb(14 26 43 / .18);
 }
-.socle-photo-badges .socle-badge-flottant::before { grid-row: span 2; width: 1.75rem; height: 1.75rem; margin: 0; }
-.socle-photo-badges .socle-badge-flottant strong { display: block; color: var(--wp--preset--color--contrast); font-family: var(--wp--preset--font-family--titres); font-size: 1.05rem; }
+.socle-photo-badges .socle-badge-flottant::before { grid-row: span 2; width: 1.35rem; height: 1.35rem; margin: 0; }
+.socle-photo-badges .socle-badge-flottant strong { display: block; color: var(--wp--preset--color--contrast); font-size: .92rem; }
 @media (min-width: 782px) {
-	.socle-photo-badges { margin-inline: 1.5rem; }
-	.socle-photo-badges .socle-badge-flottant { position: absolute; margin: 0; max-width: 15rem; font-size: .85rem; padding: .55rem .85rem; }
-	.socle-photo-badges .socle-badge-flottant:nth-of-type(1) { top: 8%; left: -1.5rem; }
-	.socle-photo-badges .socle-badge-flottant:nth-of-type(2) { top: 42%; right: -1.5rem; }
-	.socle-photo-badges .socle-badge-flottant:nth-of-type(3) { bottom: 6%; left: 8%; }
+	/* La photo occupe deux rangées ; les badges, dans la seconde, se posent sur son bord bas. */
+	.socle-photo-badges { grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: 1fr auto auto; gap: 0 .5rem; }
+	.socle-photo-badges .wp-block-image { display: contents; }
+	.socle-photo-badges .wp-block-image img { grid-column: 1 / -1; grid-row: 1 / 3; }
+	.socle-photo-badges .wp-block-image figcaption { grid-column: 1 / -1; grid-row: 3; }
+	.socle-photo-badges .socle-badge-flottant { grid-row: 2; align-self: end; margin-bottom: .75rem; z-index: 1; }
+	.socle-photo-badges .socle-badge-flottant:nth-of-type(1) { grid-column: 1; margin-left: .75rem; }
+	.socle-photo-badges .socle-badge-flottant:nth-of-type(2) { grid-column: 2; }
+	.socle-photo-badges .socle-badge-flottant:nth-of-type(3) { grid-column: 3; margin-right: .75rem; }
 }
 
 /* Liste en pastilles (domaines d'un chantier, mots-clés). */
@@ -284,3 +291,92 @@
 
 /* Sections pleine largeur collées les unes aux autres (pas de bande de fond entre deux sections). */
 :where(.wp-block-post-content, .entry-content) > .alignfull { margin-block: 0; }
+
+/* ——— Pages intérieures ——— */
+
+/* En-tête de page : plus court, suivi d'une section d'une autre couleur (pas de grand vide). */
+.socle-entete-page h1 { max-width: 20ch; }
+.socle-entete-page .has-large-font-size { max-width: 38rem; }
+.socle-puces { margin-top: var(--wp--preset--spacing--30); }
+.socle-puces li { background: color-mix(in srgb, var(--wp--preset--color--base-2) 70%, transparent); border-color: transparent; border-radius: 999px; padding: .35rem .9rem; }
+.socle-puces li::before { content: "✓ "; color: var(--wp--custom--cuivre, currentColor); font-weight: 700; }
+.socle-entete-page__visuel .wp-block-image { margin: 0; }
+.socle-entete-page__visuel img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: var(--wp--custom--rayon, 0); }
+.socle-entete-page__visuel figcaption { font-size: .8rem; margin-top: .4rem; }
+@media (max-width: 599px) { .socle-entete-page__visuel { display: none; } }
+
+/* Prestation : photo et texte côte à côte, en alternance. */
+.socle-service + .socle-service { margin-top: var(--wp--preset--spacing--70, 5rem) !important; }
+.socle-service { scroll-margin-top: 2rem; }
+.socle-media-texte__visuel .wp-block-image { margin: 0; }
+.socle-media-texte__visuel img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: var(--wp--custom--rayon, 0); }
+.socle-media-texte__visuel figcaption { font-size: .8rem; margin-top: .4rem; }
+@media (min-width: 782px) {
+	.socle-media-texte--inverse { flex-direction: row-reverse; }
+	.socle-coches-2col { columns: 2; column-gap: 2rem; }
+	.socle-coches-2col li { break-inside: avoid; }
+}
+
+/* Étapes numérotées. */
+.socle-etapes > .wp-block-column {
+	position: relative; padding: var(--wp--preset--spacing--40); background: var(--wp--preset--color--base-2);
+	border-radius: var(--wp--custom--rayon, 0); box-shadow: 0 1px 2px rgb(14 26 43 / .06);
+}
+.socle-etapes .socle-etape__numero {
+	display: grid; place-items: center; width: 3rem; height: 3rem; margin: 0 0 1rem; border-radius: 50%;
+	background: var(--wp--preset--color--accent); color: var(--wp--preset--color--accent-contrast);
+	font-family: var(--wp--preset--font-family--titres); font-size: 1.35rem; font-weight: 800;
+	box-shadow: 0 0 0 4px var(--wp--preset--color--base-2), 0 0 0 6px var(--wp--custom--cuivre, var(--wp--preset--color--accent));
+}
+.socle-etapes h3 { margin: 0 0 .5rem; font-size: 1.25rem; }
+.socle-etapes p:last-child { margin: 0; }
+
+/* Questions fréquentes en cartes dépliables. */
+.socle-faq { display: grid; gap: .75rem; }
+.socle-faq .wp-block-details {
+	border: 1px solid var(--wp--custom--claire--filet, var(--wp--custom--filet)); border-radius: calc(var(--wp--custom--rayon, 0px) * .7);
+	padding: 0 1.25rem; background: var(--wp--preset--color--base-2); margin: 0;
+}
+.socle-faq .wp-block-details summary { list-style: none; justify-content: space-between; gap: 1rem; padding-block: .9rem; }
+.socle-faq .wp-block-details summary::-webkit-details-marker { display: none; }
+.socle-faq .wp-block-details summary::after { content: "+"; font-size: 1.5rem; line-height: 1; color: var(--wp--custom--cuivre, currentColor); }
+.socle-faq .wp-block-details[open] summary::after { content: "−"; }
+.socle-faq .wp-block-details > :not(summary) { margin: 0 0 1rem; }
+
+/* Frise de l'histoire. */
+.socle-frise { list-style: none; padding: 0; margin: var(--wp--preset--spacing--40) 0; position: relative; }
+.socle-frise::before { content: ""; position: absolute; left: .4rem; top: .5rem; bottom: .5rem; width: 2px; background: var(--wp--custom--claire--filet, var(--wp--custom--filet)); }
+.socle-frise li { position: relative; padding-left: 2rem; margin-bottom: 1rem; }
+.socle-frise li::before { content: ""; position: absolute; left: 0; top: .35rem; width: .9rem; height: .9rem; border-radius: 50%; background: var(--wp--preset--color--base-2); border: 3px solid var(--wp--custom--cuivre, var(--wp--preset--color--accent)); box-sizing: border-box; }
+.socle-frise strong { display: block; font-family: var(--wp--preset--font-family--titres); }
+
+/* Engagements en grille de cartes. */
+.socle-engagement { padding: var(--wp--preset--spacing--40); background: var(--wp--preset--color--base-2); border-radius: var(--wp--custom--rayon, 0); }
+.socle-engagement h3 { margin: 0 0 .35rem; font-size: 1.15rem; }
+.socle-engagement p { margin: 0; color: var(--wp--custom--claire--discret, var(--wp--preset--color--muted)); }
+
+/* Délais d'intervention. */
+.socle-delais { display: grid; gap: .6rem; margin-block: .75rem 1.5rem; }
+.socle-delai { margin: 0; padding: .75rem 1rem; line-height: 1.4; background: var(--wp--custom--claire--fond, var(--wp--preset--color--base)); border-left: 3px solid var(--wp--custom--cuivre, var(--wp--preset--color--accent)); border-radius: 0 calc(var(--wp--custom--rayon, 0px) * .6) calc(var(--wp--custom--rayon, 0px) * .6) 0; font-size: .95rem; }
+.socle-delai .socle-delai__valeur { float: right; font-weight: 700; }
+
+/* Page devis : formulaire en carte, coordonnées en carte sombre. */
+.socle-carte-formulaire { padding: var(--wp--preset--spacing--50); background: var(--wp--preset--color--base-2); border-radius: var(--wp--custom--rayon, 0); box-shadow: 0 1px 3px rgb(14 26 43 / .08); }
+.socle-carte-formulaire > h2 { margin-top: 0; }
+@media (max-width: 599px) { .socle-carte-formulaire { padding: var(--wp--preset--spacing--30); } }
+.socle-contact { padding: var(--wp--preset--spacing--40); border-radius: var(--wp--custom--rayon, 0); }
+@media (min-width: 782px) { .socle-colonne-contact > .socle-contact { position: sticky; top: 1.5rem; } }
+.socle-contact > h2 { margin: 0 0 .25rem; font-size: 1.6rem; }
+.socle-contact__intro { margin: 0 0 1.25rem; opacity: .85; font-size: .95rem; }
+.socle-contact__ligne { display: grid; grid-template-columns: auto 1fr; column-gap: .9rem; padding-block: .85rem; border-top: 1px solid rgb(255 255 255 / .15); }
+.socle-contact__ligne::before { grid-row: span 2; width: 1.5rem; height: 1.5rem; margin: .15rem 0 0; }
+.socle-contact__ligne > * { margin: 0 !important; }
+.socle-contact__libelle { font-size: .75rem; letter-spacing: .1em; text-transform: uppercase; opacity: .8; }
+.socle-contact__valeur { font-weight: 600; }
+.socle-contact .socle-contact__lien .wp-element-button { padding: 0; background: none !important; border: 0; color: inherit !important; font-size: 1.15rem; text-decoration: underline; text-underline-offset: .2em; text-decoration-thickness: 1px; }
+.socle-contact .socle-appel.socle-contact__lien .wp-element-button { font-size: 1.5rem; font-family: var(--wp--preset--font-family--titres); text-decoration: none; }
+.socle-contact .socle-contact__lien .wp-element-button:hover { text-decoration: underline; }
+.socle-faq > * { max-width: none !important; margin-inline: 0 !important; }
+/* Pas de bande de fond entre la dernière section et le pied de page. */
+.wp-site-blocks > footer, .wp-site-blocks > main + * { margin-block-start: 0; }
+.wp-site-blocks > main { margin-block-end: 0; }

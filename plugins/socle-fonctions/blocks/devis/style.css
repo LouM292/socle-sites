@@ -41,3 +41,28 @@
 .socle-devis__note { font-size: .9em; margin: 0; }
 .socle-devis button[type="submit"] { justify-self: start; min-height: 52px; cursor: pointer; font-size: 1.0625rem; }
 .socle-devis__demo { padding: .75rem 1rem; border: 1px dashed currentColor; margin: 0 0 1.5rem; font-size: .95em; }
+
+/* Présentation moderne : choix en tuiles, champs arrondis (rayon fourni par l'identité). */
+.socle-devis { --socle-devis-rayon: calc(var(--wp--custom--rayon, 0px) * .6); }
+.socle-devis legend { font-size: 1.05rem; margin-bottom: .75rem; }
+fieldset:not(.socle-devis__precision) > .socle-devis__options { grid-template-columns: repeat(auto-fill, minmax(13rem, 1fr)); }
+.socle-devis__option, fieldset:not(.socle-devis__precision) > .socle-devis__options > .socle-devis__case {
+	padding: 0 .9rem; border: 1px solid var(--socle-devis-filet); border-radius: var(--socle-devis-rayon);
+	background: var(--wp--preset--color--base-2, transparent); transition: border-color .15s ease, box-shadow .15s ease;
+}
+.socle-devis__option:hover, fieldset:not(.socle-devis__precision) > .socle-devis__options > .socle-devis__case:hover { border-color: currentColor; }
+.socle-devis__option:has(> input:checked), fieldset:not(.socle-devis__precision) > .socle-devis__options > .socle-devis__case:has(> input:checked) {
+	border-color: var(--wp--preset--color--accent); box-shadow: inset 0 0 0 1px var(--wp--preset--color--accent);
+	background: color-mix(in srgb, var(--wp--preset--color--accent) 5%, var(--wp--preset--color--base-2, transparent));
+}
+.socle-devis__option:has(> input:checked) { grid-column: 1 / -1; }
+.socle-devis__option > label, fieldset:not(.socle-devis__precision) > .socle-devis__options > .socle-devis__case label { padding-block: .7rem; font-weight: 600; }
+.socle-devis__precision { margin: 0 0 .9rem 1.85rem !important; padding-left: 0 !important; border-left: 0 !important; }
+.socle-devis input[type="text"], .socle-devis input[type="tel"], .socle-devis input[type="email"], .socle-devis select, .socle-devis textarea {
+	background: var(--wp--preset--color--base-2, transparent); border-radius: var(--socle-devis-rayon);
+}
+.socle-devis :is(input[type="text"], input[type="tel"], input[type="email"], select, textarea):focus-visible { box-shadow: 0 0 0 3px color-mix(in srgb, var(--wp--preset--color--accent) 20%, transparent); }
+.socle-devis__demo { border-radius: var(--socle-devis-rayon); border-style: solid; border-color: var(--socle-devis-filet); background: color-mix(in srgb, currentColor 4%, transparent); }
+.socle-devis__resume, .socle-devis__merci { border-radius: var(--socle-devis-rayon); }
+.socle-devis button[type="submit"] { padding-inline: 2rem; }
+@media (max-width: 599px) { .socle-devis button[type="submit"] { justify-self: stretch; } }
