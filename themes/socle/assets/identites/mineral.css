@@ -103,3 +103,13 @@ body .socle-bandeau-demo { background: var(--wp--preset--color--contrast); color
 .socle-contact .socle-contact__libelle { font-size: .85rem; letter-spacing: 0; text-transform: none; font-weight: 500; opacity: .75; }
 @media (min-width: 782px) { .socle-colonne-contact > .socle-contact { top: 6.5rem; } }
 .socle-entete-geant .socle-titre-page + * { margin-top: var(--wp--preset--spacing--40) !important; }
+
+/* Étiquettes dans une carte : pas de pastille (même fond que la carte), donc pas de retrait ; elles s'alignent sur le titre. */
+:is(.socle-index__ligne, .socle-methode, .socle-numerotes, .socle-saisons, .socle-formules) .is-style-etiquette { padding: 0; background: none; }
+/* Titres des trois savoir-faire à la même hauteur, quelle que soit la longueur du texte. */
+.socle-index__ligne h3 { margin-top: 2.5rem !important; }
+@media (min-width: 782px) { .socle-index__ligne { min-height: 0; } }
+/* Étiquette au-dessus d'un avis : espace avant la carte. */
+p.alignwide.is-style-etiquette + :is(.socle-citation-geante, .wp-block-columns) { margin-top: 1.25rem !important; }
+/* Panneau final : même marge dessous que dessus. */
+.socle-grand-appel { padding-bottom: var(--wp--preset--spacing--50) !important; }
