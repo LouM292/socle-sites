@@ -60,7 +60,7 @@ foreach ( $socle_communes as $socle_i => &$socle_c ) {
 	if ( ! $socle_c['dedans'] ) {
 		continue;
 	}
-	$socle_l      = mb_strlen( $socle_c['nom'] ) * ( 0 === $socle_i ? 9.6 : 7.4 );
+	$socle_l      = mb_strlen( $socle_c['nom'] ) * ( 0 === $socle_i ? 10.2 : 7.9 );
 	$socle_h      = 0 === $socle_i ? 14 : 11;
 	$socle_essais = array(
 		array( $socle_c['x'] + 9, $socle_c['y'] + 4, 'start' ),
@@ -91,6 +91,10 @@ foreach ( $socle_communes as $socle_i => &$socle_c ) {
 		if ( $socle_ok ) {
 			break;
 		}
+	}
+	if ( ! $socle_ok && 0 !== $socle_i ) {
+		$socle_c['ancre'] = ''; // Aucune place libre : le point reste, le nom est dans la liste sous la carte.
+		continue;
 	}
 	$socle_c['tx']    = $socle_tx;
 	$socle_c['ty']    = $socle_ty;
@@ -132,7 +136,9 @@ $socle_pas = $socle_rayon > 40 ? 10 : 5; // Grille et échelle tous les 5 ou 10 
 				$socle_est_centre = 0 === $socle_i;
 				?>
 				<circle class="socle-zone__point<?php echo $socle_est_centre ? ' socle-zone__point--centre' : ''; ?>" cx="<?php echo esc_attr( $socle_c['x'] ); ?>" cy="<?php echo esc_attr( $socle_c['y'] ); ?>" r="<?php echo $socle_est_centre ? 6 : 3.5; ?>"></circle>
+				<?php if ( '' !== $socle_c['ancre'] ) : ?>
 				<text class="socle-zone__nom<?php echo $socle_est_centre ? ' socle-zone__nom--centre' : ''; ?>" x="<?php echo esc_attr( $socle_c['tx'] ); ?>" y="<?php echo esc_attr( $socle_c['ty'] ); ?>" text-anchor="<?php echo esc_attr( $socle_c['ancre'] ); ?>"><?php echo esc_html( $socle_c['nom'] ); ?></text>
+				<?php endif; ?>
 			<?php endforeach; ?>
 			<line class="socle-zone__echelle" x1="20" y1="<?php echo (int) $socle_hauteur - 20; ?>" x2="<?php echo esc_attr( round( 20 + $socle_pas * $socle_echelle, 1 ) ); ?>" y2="<?php echo (int) $socle_hauteur - 20; ?>"></line>
 			<text class="socle-zone__legende" x="20" y="<?php echo (int) $socle_hauteur - 28; ?>"><?php echo esc_html( $socle_pas . ' km' ); ?></text>
