@@ -52,7 +52,7 @@ Elle crée : la fiche (Feuillance, entreprise fictive, Brest et 25 km autour), 7
 
 ## Site de l'atelier ATENUMIS
 
-Le propre site de l'atelier, construit avec le socle comme un site client, sur un site Studio séparé nommé `atenumis` (le créer dans Studio, puis `.\scripts\installer-site-demo.ps1 -Demo atenumis`). Remplissage : `studio wp --path "$env:USERPROFILE\Studio\atenumis" socle remplir-demo --demo=atenumis` ; tests : `.\scripts\tester-demo.ps1 -Demo atenumis`.
+Le propre site de l'atelier, construit avec le socle comme un site client, sur un site Studio séparé nommé `atenumis` (le créer dans Studio, puis `.\scripts\installer-site-demo.ps1 -Demo atenumis`). Remplissage : `studio wp --path "$env:USERPROFILE\Studio\atenumis" socle remplir-demo --demo=atenumis` ; tests : `.\scripts\tester-demo.ps1 -Demo atenumis`. Pour tout faire d'un coup après une modification (git pull, démarrage du site, remplir-demo, ouverture dans le navigateur) : double-cliquer sur `Mettre a jour ATENUMIS.cmd`, ou `.\scripts\mettre-a-jour.ps1` (options `-Demo feuillance`, `-Tests`, `-Ecraser`).
 
 C'est une vraie entreprise, pas une démo : pas de bandeau ni d'exclusion des moteurs de recherche, et la fiche « Infos entreprise » saisie dans WordPress est gardée (seuls les champs vides sont remplis). Discrétion : ni téléphone, ni adresse, ni nom de personne affichés. Sans téléphone dans la fiche, les boutons « Appeler » disparaissent partout et celui de l'en-tête devient « Demander un devis ». Le nom et le prénom de l'exploitant (champ ajouté à la fiche, suivi de « EI ») et le SIRET n'apparaissent que dans les mentions légales ; tant qu'ils sont vides, la page affiche « [À COMPLÉTER dans Réglages > Infos entreprise] ».
 

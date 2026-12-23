@@ -28,3 +28,4 @@ Chaque site client reçoit une copie figée de ce socle ; aucun site client ne d
 - WP-CLI sur un site : `studio wp --path "$env:USERPROFILE\Studio\demo-plombier" <commande>`
 - Remplir la fiche de démo : `studio wp --path ... socle remplir-demo`
 - Brancher le dépôt sur un site : `.\scripts\installer-site-demo.ps1`
+- Mettre à jour un site après une PR fusionnée (pull + démarrage + remplir-demo) : `.\scripts\mettre-a-jour.ps1 -Demo atenumis`, ou double-clic sur `Mettre a jour ATENUMIS.cmd`. Donner cette commande à l'utilisateur plutôt que la suite de commandes.
