@@ -83,7 +83,7 @@ function socle_demo_config( $demo = null ) {
 			'accueil'                 => 'accueil',
 			'confidentialite'         => 'confidentialite',
 			'pages'                   => array(
-				array( 'accueil', 'Accueil', 'page-sans-titre', 'ATENUMIS, atelier numérique des petites entreprises : sites internet clairs et rapides ; en option, maintenance, automatisation des tâches et outils sur-mesure.' ),
+				array( 'accueil', 'Accueil', 'page-sans-titre', 'ATENUMIS, atelier numérique des petites entreprises : sites internet clairs et rapides, et plus si affinités : maintenance, automatisation des tâches, outils sur-mesure.' ),
 				array( 'sites-internet', 'Sites internet', 'page-sans-titre', 'Sites vitrines multipages pour les petites entreprises : rapides, lisibles sur téléphone, formulaire de devis intégré, modifiables par vous. Le site reste à votre nom.' ),
 				array( 'automatisation', 'Automatisation', 'page-sans-titre', 'Demandes de devis triées, relances, rappels de rendez-vous, factures rangées : ATENUMIS automatise les tâches répétitives des petites entreprises.' ),
 				array( 'maintenance', 'Maintenance', 'page-sans-titre', 'Mises à jour, sauvegardes, surveillance et petites retouches de votre site internet, chaque mois, avec un seul interlocuteur.' ),
