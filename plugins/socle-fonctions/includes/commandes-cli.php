@@ -406,6 +406,36 @@ function socle_demo_ranger_autres( $demo ) {
 }
 
 /**
+ * Passe en brouillon les réalisations retirées ou renommées dans la démo (sauf si elles ont été modifiées dans WordPress).
+ *
+ * @param string   $demo   Démo installée.
+ * @param string[] $titres Titres des réalisations actuelles.
+ * @return void
+ */
+function socle_demo_ranger_retirees( $demo, $titres ) {
+	foreach ( get_posts(
+		array(
+			'post_type'      => 'realisation',
+			'post_status'    => 'publish',
+			'posts_per_page' => -1,
+			// phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_key -- commande d'atelier.
+			'meta_key'       => '_socle_demo_contenu',
+		)
+	) as $post ) {
+		$sienne = get_post_meta( $post->ID, '_socle_demo_nom', true );
+		if ( ( $sienne ? $sienne : 'cuivrance' ) !== $demo || in_array( $post->post_name, array_map( 'sanitize_title', $titres ), true ) || socle_demo_garder( $post, false ) ) {
+			continue;
+		}
+		wp_update_post(
+			array(
+				'ID'          => $post->ID,
+				'post_status' => 'draft',
+			)
+		);
+	}
+}
+
+/**
  * Pages, réalisations, images et menu de la démo du site (voir socle_demo_config()).
  * Les contenus modifiés dans WordPress depuis le dernier remplissage ou export sont gardés.
  *
@@ -518,6 +548,7 @@ function socle_demo_contenus( $ecraser = false ) {
 	}
 
 	socle_demo_ranger_autres( $demo );
+	socle_demo_ranger_retirees( $demo, wp_list_pluck( $config['realisations'], 0 ) );
 
 	// Menu principal (le bloc Navigation de l'en-tête prend le dernier menu publié).
 	$menu = '';
