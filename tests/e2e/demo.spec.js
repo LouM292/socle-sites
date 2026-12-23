@@ -197,7 +197,7 @@ test.describe( 'Formulaire de devis', () => {
 	async function remplir( page ) {
 		await page.getByLabel( 'Dépannage ou fuite' ).check();
 		await page.getByLabel( 'Fuite d’eau' ).check();
-		await page.getByLabel( 'Urgent (sous 48 h)' ).check();
+		await page.getByLabel( 'Urgent', { exact: true } ).check();
 		await page.getByLabel( 'Commune du chantier *' ).fill( 'Guipavas' );
 		await page.getByLabel( 'Décrivez votre besoin *' ).fill( 'Test automatique : fuite sous l’évier de la cuisine.' );
 		await page.getByLabel( 'Nom *' ).fill( 'Test automatique' );
