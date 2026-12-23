@@ -38,6 +38,12 @@
 							value: attributes.delaiReponse,
 							onChange: ( delaiReponse ) => setAttributes( { delaiReponse } ),
 						} ),
+						el( TextControl, {
+							label: __( 'Aide sous « Décrivez votre besoin »', 'socle-fonctions' ),
+							help: __( 'Ce que le client peut préciser, selon le métier. Vide : texte par défaut.', 'socle-fonctions' ),
+							value: attributes.aide,
+							onChange: ( aide ) => setAttributes( { aide } ),
+						} ),
 						el( TextareaControl, {
 							label: __( 'Message après envoi', 'socle-fonctions' ),
 							value: attributes.messageMerci,

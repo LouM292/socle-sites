@@ -71,7 +71,7 @@ function socle_devis_libelles() {
 function socle_devis_choix( $champ ) {
 	$choix = array(
 		'delai'    => array(
-			__( 'Urgent (sous 48 h)', 'socle-fonctions' ),
+			__( 'Urgent', 'socle-fonctions' ),
 			__( 'Dans le mois', 'socle-fonctions' ),
 			__( 'Pas pressé, projet à planifier', 'socle-fonctions' ),
 		),

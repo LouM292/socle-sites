@@ -150,6 +150,28 @@ test.describe( 'Zone et contact', () => {
 		await expect( page.locator( '.socle-zone__source' ) ).toContainText( 'IGN' );
 	} );
 
+	test( 'carte : aucun nom de commune ne chevauche un autre', async ( { page } ) => {
+		await page.goto( '/l-atelier/' );
+		const chevauchements = await page.locator( '.socle-zone__nom' ).evaluateAll( ( noms ) => {
+			const boites = noms.map( ( n ) => [ n.textContent, n.getBBox() ] );
+			const trouves = [];
+			boites.forEach( ( [ a, r ], i ) => boites.slice( i + 1 ).forEach( ( [ b, s ] ) => {
+				// 2 px de marge : la boîte d'un texte est un peu plus haute que ses lettres.
+				if ( r.x < s.x + s.width && s.x < r.x + r.width && r.y + 2 < s.y + s.height - 2 && s.y + 2 < r.y + r.height - 2 ) {
+					trouves.push( `${ a } / ${ b }` );
+				}
+			} ) );
+			return trouves;
+		} );
+		expect( chevauchements ).toEqual( [] );
+	} );
+
+	test( 'formulaire : l’aide parle de jardin, pas d’équipement en panne', async ( { page } ) => {
+		await page.goto( '/devis/' );
+		await expect( page.locator( '#socle-aide-message' ) ).toContainText( 'surface' );
+		await expect( page.locator( '#socle-aide-message' ) ).not.toContainText( 'marque' );
+	} );
+
 	test( 'grand appel : coordonnées issues de la fiche et lien vers le projet', async ( { page } ) => {
 		await page.goto( '/entretenir/' );
 		const appel = page.locator( '.socle-grand-appel' );

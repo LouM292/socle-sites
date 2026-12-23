@@ -45,3 +45,25 @@ test( 'une adresse inconnue renvoie une vraie page 404', async ( { page } ) => {
 	expect( reponse.status() ).toBe( 404 );
 	await expect( page.locator( 'h1' ) ).toHaveText( 'Page introuvable' );
 } );
+
+test( 'page 404 : tous les liens proposés mènent à une page existante', async ( { page, request } ) => {
+	await page.goto( '/cette-page-n-existe-pas/' );
+	const liens = await page.locator( 'main a[href]:not([href^="tel:"])' ).evaluateAll( ( as ) => as.map( ( a ) => a.href ) );
+	expect( liens.length ).toBeGreaterThan( 1 );
+	for ( const lien of liens ) {
+		expect( ( await request.get( lien ) ).status(), lien ).toBe( 200 );
+	}
+} );
+
+test( 'aperçu de partage : titre, description et adresse sur l’accueil, photo sur une réalisation', async ( { page } ) => {
+	const balise = ( nom ) => page.locator( `meta[property="og:${ nom }"]` );
+	await page.goto( '/' );
+	await expect( balise( 'title' ) ).toHaveAttribute( 'content', /.{10,}/ );
+	await expect( balise( 'description' ) ).toHaveAttribute( 'content', /.{50,}/ );
+	await expect( balise( 'url' ) ).toHaveAttribute( 'content', /^https?:/ );
+	await page.goto( '/realisations/' );
+	await expect( page.locator( 'link[rel="canonical"]' ) ).toHaveCount( 1 );
+	await page.locator( '.socle-realisations h2 a' ).first().click();
+	await expect( balise( 'image' ) ).toHaveAttribute( 'content', /^https?:.+\.(webp|jpe?g|png)$/ );
+	await expect( page.locator( 'meta[name="description"]' ) ).toHaveAttribute( 'content', /.{50,}/ );
+} );

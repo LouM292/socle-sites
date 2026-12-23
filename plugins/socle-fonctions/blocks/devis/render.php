@@ -156,7 +156,7 @@ $socle_ancres = array(
 
 		<div class="socle-devis__champ">
 			<label for="socle-message"><?php esc_html_e( 'Décrivez votre besoin *', 'socle-fonctions' ); ?>
-				<span class="socle-devis__aide" id="socle-aide-message"><?php echo esc_html( $socle_services ? __( 'Votre activité, ce que vous attendez, votre site actuel s’il existe.', 'socle-fonctions' ) : __( 'Ce qui se passe, depuis quand, l’équipement concerné (marque, âge) si vous le connaissez.', 'socle-fonctions' ) ); ?></span>
+				<span class="socle-devis__aide" id="socle-aide-message"><?php echo esc_html( '' !== $attributes['aide'] ? $attributes['aide'] : ( $socle_services ? __( 'Votre activité, ce que vous attendez, votre site actuel s’il existe.', 'socle-fonctions' ) : __( 'Ce qui se passe, depuis quand, l’équipement concerné (marque, âge) si vous le connaissez.', 'socle-fonctions' ) ) ); ?></span>
 			</label>
 			<?php $socle_erreur( 'message' ); ?>
 			<textarea id="socle-message" name="message" required minlength="10" maxlength="3000" rows="5"<?php echo $socle_aria( 'message', 'socle-aide-message' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- échappé dans la fonction. ?>><?php echo esc_textarea( $socle_val( 'message' ) ); ?></textarea>

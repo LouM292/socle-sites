@@ -46,6 +46,7 @@ function socle_demo_dossier( $demo = null ) {
  * - infos : fiche « Infos entreprise » ; site : nom et slogan ; schema : type schema.org ; identite : style par défaut.
  * - fictive : false pour une vraie entreprise (pas de mode démo, fiche saisie dans WordPress gardée).
  * - mention_realisation : phrase ajoutée au texte de chaque réalisation.
+ * - icone, image_partage : fichiers du dossier images (icône de l'onglet, aperçu de partage).
  * - pages : [ fichier, titre, gabarit, extrait, page parente (fichier) ] ; accueil et confidentialite : fichiers.
  * - realisations : [ titre, extrait (commune · type), photo, texte, photo avant (facultatif), autres photos (facultatif) ].
  * - menu : [ libellé, fichier de page | adresse commençant par / ].
@@ -125,8 +126,12 @@ function socle_demo_config( $demo = null ) {
 				'zone'        => 'Brest et 25 km autour',
 				'siret'       => '000 000 000 00000',
 			),
-			'site'                    => array( 'Feuillance', 'Paysages construits · Pays de Brest' ),
+			'site'                    => array( 'Feuillance', 'Paysagiste · Brest et 25 km autour' ),
 			'schema'                  => 'HomeAndConstructionBusiness',
+			'icone'                   => 'icone',
+			'image_partage'           => 'partage',
+			// Titre du bandeau « devis » des fiches réalisation, en accord avec la méthode en quatre étapes.
+			'promesse_devis'          => 'Une visite gratuite, puis un prix ferme.',
 			'identite'                => 'mineral',
 			'description_realisation' => 'Jardins, terrasses, allées et murets construits autour de Brest (réalisations fictives de démonstration).',
 			'accueil'                 => 'accueil',
@@ -174,8 +179,10 @@ function socle_demo_config( $demo = null ) {
 			'zone'        => 'Brest et 20 km autour',
 			'siret'       => '000 000 000 00000',
 		),
-		'site'                    => array( 'Cuivrance', 'Plomberie · Chauffage · Pays de Brest' ),
+		'site'                    => array( 'Cuivrance', 'Plombier-chauffagiste · Pays de Brest' ),
 		'schema'                  => 'Plumber',
+		'icone'                   => 'icone',
+		'image_partage'           => 'partage',
 		'identite'                => 'ciel-encre',
 		'description_realisation' => 'Chantiers de plomberie, chauffage et salles de bains autour de Brest (réalisations fictives de démonstration).',
 		'accueil'                 => 'accueil',
@@ -191,13 +198,14 @@ function socle_demo_config( $demo = null ) {
 			array( 'pompe-a-chaleur', 'Installation de pompe à chaleur', 'page-sans-titre', 'Installation de pompe à chaleur air-eau autour de Brest : visite, devis détaillé, pose et mise en service par le même artisan (démonstration).', 'prestations' ),
 		),
 		'realisations'            => array(
+			// Les trois premières s'affichent sur l'accueil : des photos que l'accueil ne montre pas déjà ailleurs.
+			array( 'Rénovation complète d’un circuit de radiateurs', 'Gouesnou · Chauffage', 'chauffage', 'Désembouage du circuit, remplacement de quatre radiateurs et pose de robinets thermostatiques pour mieux régler la température pièce par pièce.' ),
+			array( 'Plancher chauffant basse température pour une extension', 'Plouzané · Plancher chauffant', 'plancher', 'Pose d’un plancher chauffant de 32 m² raccordé à la pompe à chaleur existante, avant la chape. Confort homogène et aucun radiateur visible.' ),
+			array( 'Chaudière électrique murale logée dans un placard', 'Le Relecq-Kerhuon · Chauffage', 'ballon', 'Une chaudière en fin de vie remplacée par un modèle électrique mural, caché dans un placard de la cuisine. Raccordement, mise en service et réglage de la température en une journée.' ),
 			array( 'Salle de bains des années 70 rénovée de A à Z', 'Brest · Salle de bains', 'sdb-apres', 'Papier peint d’origine, lavabo sur colonne et carrelage fatigué. Reprise complète des arrivées d’eau et des évacuations, faïence grand format, meuble double vasque et éclairage neuf, en douze jours.', 'sdb-avant' ),
 			array( 'Remplacement d’une chaudière fioul par une pompe à chaleur air-eau', 'Guipavas · Pompe à chaleur', 'pac', 'Maison de 110 m² des années 80. Dépose de la chaudière fioul et de la cuve, pose d’une pompe à chaleur air-eau sur les radiateurs existants, en trois jours.' ),
 			array( 'Douche à l’italienne dans une maison des années 70', 'Plougastel-Daoulas · Salle de bains', 'douche', 'Remplacement d’une baignoire par une douche de plain-pied de 120 × 120 cm, avec barre d’appui et siège rabattable. Dix jours de chantier.' ),
-			array( 'Fuite sous dalle localisée et réparée en une matinée', 'Brest · Dépannage', 'fuite', 'Compteur qui tourne sans consommation : recherche de fuite, ouverture limitée de la dalle et reprise du raccord en cuivre, sans casser toute la pièce.' ),
-			array( 'Remplacement d’un chauffe-eau de 200 litres', 'Le Relecq-Kerhuon · Chauffe-eau', 'ballon', 'Chauffe-eau entartré qui fuyait par le groupe de sécurité. Remplacement par un modèle de même capacité, évacuation de l’ancien appareil, intervention le jour même.' ),
-			array( 'Rénovation complète d’un circuit de radiateurs', 'Gouesnou · Chauffage', 'chauffage', 'Désembouage du circuit, remplacement de quatre radiateurs et pose de robinets thermostatiques pour mieux régler la température pièce par pièce.' ),
-			array( 'Plancher chauffant basse température pour une extension', 'Plouzané · Plancher chauffant', 'plancher', 'Pose d’un plancher chauffant de 32 m² raccordé à la pompe à chaleur existante, avant la chape. Confort homogène et aucun radiateur visible.' ),
+			array( 'Fuite sur un raccord de radiateur réparée en une matinée', 'Brest · Dépannage', 'fuite', 'Goutte-à-goutte sous un radiateur et pression qui baisse chaque semaine : vidange partielle du circuit, remplacement du raccord, remise en pression et contrôle des autres radiateurs.' ),
 		),
 		'menu'                    => array(
 			array( 'Prestations', 'prestations' ),

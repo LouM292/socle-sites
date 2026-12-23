@@ -40,3 +40,13 @@ function socle_enregistrer_realisations() {
 	);
 }
 add_action( 'init', 'socle_enregistrer_realisations' );
+
+// Photos plus légères : les tailles créées par WordPress en WebP passent de la qualité 86 à 72 (différence invisible, pages plus rapides sur mobile).
+add_filter(
+	'wp_editor_set_quality',
+	static function ( $qualite, $type ) {
+		return 'image/webp' === $type ? 72 : $qualite;
+	},
+	10,
+	2
+);
