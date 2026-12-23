@@ -1,0 +1,296 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/theme.json",
+  "version": 3,
+  "title": "Prisme",
+  "settings": {
+    "layout": {
+      "contentSize": "760px",
+      "wideSize": "1200px"
+    },
+    "color": {
+      "palette": [
+        {
+          "slug": "base",
+          "name": "Fond (gris clair)",
+          "color": "#f4f5f9"
+        },
+        {
+          "slug": "base-2",
+          "name": "Fond des cartes (blanc)",
+          "color": "#ffffff"
+        },
+        {
+          "slug": "contrast",
+          "name": "Texte (encre)",
+          "color": "#101828"
+        },
+        {
+          "slug": "muted",
+          "name": "Texte discret",
+          "color": "#475467"
+        },
+        {
+          "slug": "accent",
+          "name": "Accent (encre)",
+          "color": "#101828"
+        },
+        {
+          "slug": "accent-contrast",
+          "name": "Texte sur accent (blanc)",
+          "color": "#ffffff"
+        },
+        {
+          "slug": "violet",
+          "name": "Automatisation (violet)",
+          "color": "#4a31c0"
+        },
+        {
+          "slug": "violet-clair",
+          "name": "Automatisation (fond)",
+          "color": "#ece8ff"
+        },
+        {
+          "slug": "bleu",
+          "name": "Sites internet (bleu)",
+          "color": "#1a54bc"
+        },
+        {
+          "slug": "bleu-clair",
+          "name": "Sites internet (fond)",
+          "color": "#e1edff"
+        },
+        {
+          "slug": "vert",
+          "name": "Maintenance (vert)",
+          "color": "#0b6b45"
+        },
+        {
+          "slug": "vert-clair",
+          "name": "Maintenance (fond)",
+          "color": "#dbf5e8"
+        },
+        {
+          "slug": "peche",
+          "name": "Sur-mesure (pêche)",
+          "color": "#9c450c"
+        },
+        {
+          "slug": "peche-clair",
+          "name": "Sur-mesure (fond)",
+          "color": "#ffe8d6"
+        }
+      ]
+    },
+    "custom": {
+      "identite": "prisme",
+      "carte": {
+        "mer": "#e1edff",
+        "terre": "#ffffff",
+        "limite": "#d0d5dd",
+        "desservie": "#dbf5e8"
+      },
+      "filet": "#e4e7ec",
+      "accentClair": "#ece8ff",
+      "etiquette": "#475467",
+      "cuivre": "#1a54bc",
+      "accentTexte": "#1a54bc",
+      "rayon": "28px",
+      "carteFond": "#ffffff",
+      "claire": {
+        "fond": "#ffffff",
+        "texte": "#101828",
+        "discret": "#475467",
+        "accent": "#1a54bc",
+        "filet": "#e4e7ec"
+      },
+      "sombre": {
+        "fond": "#101828",
+        "texte": "#ffffff",
+        "discret": "#c4cad4",
+        "accent": "#e1edff",
+        "filet": "#344054",
+        "carte": "#1d2939"
+      }
+    },
+    "typography": {
+      "fontFamilies": [
+        {
+          "slug": "texte",
+          "name": "Texte (Inter)",
+          "fontFamily": "Inter, system-ui, -apple-system, \"Segoe UI\", Roboto, Arial, sans-serif",
+          "fontFace": [
+            {
+              "fontFamily": "Inter",
+              "fontStyle": "normal",
+              "fontWeight": "400 600",
+              "fontDisplay": "swap",
+              "src": [
+                "file:./assets/fonts/inter.woff2"
+              ]
+            }
+          ]
+        },
+        {
+          "slug": "titres",
+          "name": "Titres (Sora)",
+          "fontFamily": "Sora, system-ui, -apple-system, \"Segoe UI\", sans-serif",
+          "fontFace": [
+            {
+              "fontFamily": "Sora",
+              "fontStyle": "normal",
+              "fontWeight": "400 800",
+              "fontDisplay": "swap",
+              "src": [
+                "file:./assets/fonts/sora.woff2"
+              ]
+            }
+          ]
+        },
+        {
+          "slug": "technique",
+          "name": "Étiquettes (Inter)",
+          "fontFamily": "Inter, system-ui, sans-serif"
+        }
+      ]
+    }
+  },
+  "styles": {
+    "spacing": {
+      "padding": {
+        "left": "clamp(1.25rem, 4vw, 3.5rem)",
+        "right": "clamp(1.25rem, 4vw, 3.5rem)"
+      }
+    },
+    "typography": {
+      "fontFamily": "var:preset|font-family|texte",
+      "fontSize": "1.0625rem",
+      "lineHeight": "1.6"
+    },
+    "elements": {
+      "heading": {
+        "typography": {
+          "fontFamily": "var:preset|font-family|titres",
+          "fontWeight": "700",
+          "lineHeight": "1.08",
+          "letterSpacing": "-0.02em",
+          "textTransform": "none"
+        },
+        "color": {
+          "text": "var:preset|color|contrast"
+        }
+      },
+      "h1": {
+        "typography": {
+          "fontSize": "clamp(2.4rem, 5.6vw, 4.25rem)",
+          "fontWeight": "700",
+          "lineHeight": "1.04",
+          "letterSpacing": "-0.03em"
+        }
+      },
+      "h2": {
+        "typography": {
+          "fontSize": "clamp(1.8rem, 3.4vw, 2.75rem)",
+          "fontWeight": "700"
+        }
+      },
+      "h3": {
+        "typography": {
+          "fontSize": "1.3rem",
+          "fontWeight": "600",
+          "letterSpacing": "-0.01em",
+          "lineHeight": "1.3"
+        }
+      },
+      "link": {
+        "color": {
+          "text": "var:preset|color|contrast"
+        },
+        ":hover": {
+          "color": {
+            "text": "var:preset|color|bleu"
+          }
+        }
+      },
+      "button": {
+        "border": {
+          "radius": "999px"
+        },
+        "typography": {
+          "fontFamily": "var:preset|font-family|texte",
+          "fontSize": "1rem",
+          "fontWeight": "600",
+          "letterSpacing": "0",
+          "textTransform": "none"
+        },
+        "spacing": {
+          "padding": {
+            "top": "1rem",
+            "bottom": "1rem",
+            "left": "1.65rem",
+            "right": "1.65rem"
+          }
+        },
+        "color": {
+          "background": "var:preset|color|accent",
+          "text": "var:preset|color|accent-contrast"
+        },
+        ":hover": {
+          "color": {
+            "background": "var:preset|color|bleu",
+            "text": "var:preset|color|base-2"
+          }
+        }
+      }
+    },
+    "blocks": {
+      "core/site-title": {
+        "typography": {
+          "fontFamily": "var:preset|font-family|titres",
+          "fontWeight": "800",
+          "fontSize": "1.25rem",
+          "textTransform": "uppercase",
+          "letterSpacing": "0.04em"
+        },
+        "elements": {
+          "link": {
+            "color": {
+              "text": "var:preset|color|contrast"
+            },
+            "typography": {
+              "textDecoration": "none"
+            }
+          }
+        }
+      },
+      "core/navigation": {
+        "typography": {
+          "fontFamily": "var:preset|font-family|texte",
+          "fontSize": "0.95rem",
+          "fontWeight": "500",
+          "letterSpacing": "0",
+          "textTransform": "none"
+        }
+      },
+      "core/button": {
+        "variations": {
+          "outline": {
+            "border": {
+              "color": "transparent",
+              "width": "0",
+              "style": "solid"
+            },
+            "color": {
+              "background": "var:preset|color|base",
+              "text": "var:preset|color|contrast"
+            }
+          }
+        }
+      },
+      "core/separator": {
+        "color": {
+          "text": "var(--wp--custom--filet)"
+        }
+      }
+    }
+  }
+}

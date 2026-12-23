@@ -2,7 +2,7 @@
 /**
  * Plugin Name:       Socle – fonctions
  * Description:       Fonctions communes des sites vitrines : infos entreprise, réalisations, formulaire de devis, carte de zone, mode démonstration, données structurées, SEO de base, réglages de sécurité.
- * Version:           0.5.0
+ * Version:           0.5.1
  * Requires at least: 7.0
  * Requires PHP:      8.1
  * Author:            Atelier (nom provisoire)
@@ -14,7 +14,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'SOCLE_FONCTIONS_VERSION', '0.5.0' );
+define( 'SOCLE_FONCTIONS_VERSION', '0.5.1' );
 define( 'SOCLE_FONCTIONS_DIR', __DIR__ );
 
 require_once __DIR__ . '/includes/infos-entreprise.php';
