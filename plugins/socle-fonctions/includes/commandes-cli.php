@@ -773,7 +773,7 @@ WP_CLI::add_command(
 	 * : Ne remplit que la fiche et l'identité, sans toucher aux pages.
 	 *
 	 * [--identite=<identite>]
-	 * : Identité du thème à appliquer (fichier styles/<identite>.json). Par défaut, celle de la démo (ciel-encre, mineral ou bleu-travail).
+	 * : Identité du thème à appliquer (fichier styles/<identite>.json). Par défaut, celle de la démo (ciel-encre, mineral ou prisme).
 	 *
 	 * ## EXAMPLES
 	 *

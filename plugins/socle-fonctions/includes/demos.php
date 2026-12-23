@@ -77,7 +77,7 @@ function socle_demo_config( $demo = null ) {
 			),
 			'site'                    => array( 'ATENUMIS', 'Sites internet · Automatisation · Maintenance' ),
 			'schema'                  => 'ProfessionalService',
-			'identite'                => 'bleu-travail',
+			'identite'                => 'prisme',
 			'description_realisation' => 'Sites internet réalisés par l’atelier ATENUMIS : démonstrations pour des artisans fictifs, avec captures d’écran.',
 			'mention_realisation'     => 'Site de démonstration : l’entreprise, ses avis et ses réalisations sont fictifs.',
 			'accueil'                 => 'accueil',

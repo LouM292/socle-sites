@@ -1,4 +1,4 @@
-// Tests du site de l'atelier ATENUMIS (identité « Bleu de travail ») :
+// Tests du site de l'atelier ATENUMIS (identité « Prisme ») :
 // pages, accessibilité, discrétion (ni téléphone ni nom de personne), portfolio des démos, formulaire.
 // Prérequis : studio wp --path ... socle remplir-demo --demo=atenumis
 const { test, expect } = require( '@playwright/test' );
@@ -69,7 +69,7 @@ test.describe( 'Pages du site ATENUMIS', () => {
 		await expect( page.locator( 'header .socle-bouton-devis a' ) ).toHaveAttribute( 'href', /\/devis\/$/ );
 	} );
 
-	test( 'identité Bleu de travail : polices locales, fond gris bleuté, aucune requête externe', async ( { page } ) => {
+	test( 'identité Prisme : polices locales, fond gris clair, aucune requête externe', async ( { page } ) => {
 		const externes = [];
 		page.on( 'request', ( r ) => /^https?:/.test( r.url() ) && ! /localhost|127\.0\.0\.1/.test( r.url() ) && externes.push( r.url() ) );
 		await page.goto( '/' );
@@ -78,10 +78,21 @@ test.describe( 'Pages du site ATENUMIS', () => {
 			police: getComputedStyle( document.body ).fontFamily,
 			titres: getComputedStyle( document.querySelector( 'h1' ) ).fontFamily,
 		} ) );
-		expect( styles.fond ).toBe( 'rgb(238, 241, 246)' );
-		expect( styles.police ).toMatch( /IBM Plex Sans/ );
-		expect( styles.titres ).toMatch( /Archivo Large/ );
+		expect( styles.fond ).toBe( 'rgb(244, 245, 249)' );
+		expect( styles.police ).toMatch( /Inter/ );
+		expect( styles.titres ).toMatch( /Sora/ );
 		expect( externes ).toEqual( [] );
+	} );
+
+	test( 'les quatre métiers de l’accueil, une couleur chacun, mènent à leur page', async ( { page } ) => {
+		await page.goto( '/' );
+		const metiers = page.locator( '.socle-pr-metier' );
+		await expect( metiers ).toHaveCount( 4 );
+		const fonds = await metiers.evaluateAll( ( els ) => els.map( ( e ) => getComputedStyle( e ).backgroundColor ) );
+		expect( new Set( fonds ).size ).toBe( 4 );
+		for ( const adresse of [ '/automatisation/', '/sites-internet/', '/maintenance/', '/sur-mesure/' ] ) {
+			await expect( page.locator( `.socle-pr-metier h3 a[href$="${ adresse }"]` ) ).toHaveCount( 1 );
+		}
 	} );
 
 	test( 'description pour les moteurs et données structurées', async ( { page } ) => {
