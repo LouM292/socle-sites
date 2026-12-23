@@ -159,8 +159,8 @@ function socle_demo_garder( $post, $ecraser, $conseil = 'lancez d’abord « wp 
  * @return int Identifiant du fichier dans la médiathèque, 0 en cas d'échec.
  */
 function socle_demo_image( $nom, $alt, $legende = '' ) {
-	$cle       = socle_demo_cle_image( $nom );
-	$existant  = get_posts(
+	$cle      = socle_demo_cle_image( $nom );
+	$existant = get_posts(
 		array(
 			'post_type'      => 'attachment',
 			'post_status'    => 'inherit',
@@ -171,7 +171,14 @@ function socle_demo_image( $nom, $alt, $legende = '' ) {
 			'meta_value'     => $cle, // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_value
 		)
 	);
-	$source    = socle_demo_dossier() . "/images/$nom.webp";
+	$source   = socle_demo_dossier() . "/images/$nom.webp";
+	// Icône, image de partage : PNG ou JPEG, mieux lus par les réseaux sociaux que le WebP.
+	foreach ( array( 'png', 'jpg' ) as $autre ) {
+		if ( ! is_readable( $source ) && is_readable( socle_demo_dossier() . "/images/$nom.$autre" ) ) {
+			$source = socle_demo_dossier() . "/images/$nom.$autre";
+		}
+	}
+	$extension = pathinfo( $source, PATHINFO_EXTENSION );
 	$empreinte = is_readable( $source ) ? md5_file( $source ) : '';
 	if ( $existant ) {
 		// Même fichier qu'à l'import précédent : on garde l'image, on met à jour ses textes.
@@ -192,13 +199,13 @@ function socle_demo_image( $nom, $alt, $legende = '' ) {
 	require_once ABSPATH . 'wp-admin/includes/file.php';
 	require_once ABSPATH . 'wp-admin/includes/media.php';
 
-	$tmp = wp_tempnam( "$nom.webp" );
+	$tmp = wp_tempnam( "$nom.$extension" );
 	if ( ! is_readable( $source ) || ! copy( $source, $tmp ) ) {
 		return 0;
 	}
 	$id = media_handle_sideload(
 		array(
-			'name'     => socle_demo_nom() . "-$nom.webp",
+			'name'     => socle_demo_nom() . "-$nom.$extension",
 			'tmp_name' => $tmp,
 		),
 		0,
@@ -479,6 +486,22 @@ function socle_demo_contenus( $ecraser = false ) {
 	update_option( 'page_on_front', $p[ $config['accueil'] ] );
 	update_option( 'wp_page_for_privacy_policy', $p[ $config['confidentialite'] ] );
 	update_option( 'socle_description_realisations', $config['description_realisation'] );
+	if ( ! empty( $config['promesse_devis'] ) ) {
+		update_option( 'socle_promesse_devis', $config['promesse_devis'] );
+	} else {
+		delete_option( 'socle_promesse_devis' );
+	}
+
+	// Icône du site (onglet du navigateur, favoris) et image d'aperçu quand on partage un lien.
+	if ( ! empty( $config['icone'] ) ) {
+		$id_icone = socle_demo_image( $config['icone'], '' );
+		if ( $id_icone ) {
+			update_option( 'site_icon', $id_icone );
+		}
+	}
+	if ( ! empty( $config['image_partage'] ) ) {
+		update_option( 'socle_image_partage', socle_demo_image( $config['image_partage'], $config['site'][0] . ' : ' . $config['site'][1] ) );
+	}
 
 	// Réalisations fictives, de la plus récente à la plus ancienne.
 	foreach ( $config['realisations'] as $i => $r ) {

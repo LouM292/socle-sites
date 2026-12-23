@@ -45,6 +45,8 @@ function socle_demo_dossier( $demo = null ) {
  *
  * - infos : fiche « Infos entreprise » ; site : nom et slogan ; schema : type schema.org ; identite : style par défaut.
  * - fictive : false pour une vraie entreprise (pas de mode démo, fiche saisie dans WordPress gardée).
+ * - promesse_devis (facultatif) : titre du bandeau d’appel au devis (défaut « Un devis clair, sous 48 h. »).
+ * - icone, image_partage (facultatifs) : fichiers PNG de images/ pour l’icône du site et l’aperçu des liens partagés (option socle_image_partage).
  * - mention_realisation : phrase ajoutée au texte de chaque réalisation.
  * - pages : [ fichier, titre, gabarit, extrait, page parente (fichier) ] ; accueil et confidentialite : fichiers.
  * - realisations : [ titre, extrait (commune · type), photo, texte, photo avant (facultatif), autres photos (facultatif) ].
@@ -78,6 +80,9 @@ function socle_demo_config( $demo = null ) {
 			'site'                    => array( 'ATENUMIS', 'Sites internet · Automatisation · Maintenance' ),
 			'schema'                  => 'ProfessionalService',
 			'identite'                => 'prisme',
+			'icone'                   => 'icone',
+			'image_partage'           => 'partage',
+			'promesse_devis'          => 'Une réponse sous 48 h ouvrées.',
 			'description_realisation' => 'Sites internet réalisés par l’atelier ATENUMIS : démonstrations pour des artisans fictifs, avec captures d’écran.',
 			'mention_realisation'     => 'Site de démonstration : l’entreprise, ses avis et ses réalisations sont fictifs.',
 			'accueil'                 => 'accueil',

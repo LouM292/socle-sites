@@ -95,6 +95,17 @@ test.describe( 'Pages du site ATENUMIS', () => {
 		}
 	} );
 
+	test( 'icône du site, e-mail dans le pied de page, bandeau sans promesse de devis en 48 h', async ( { page } ) => {
+		await page.goto( '/' );
+		await expect( page.locator( 'link[rel~="icon"]' ).first() ).toHaveAttribute( 'href', /icone/ );
+		await expect( page.locator( 'footer .socle-pied-email a' ) ).toHaveAttribute( 'href', /^mailto:/ );
+		const donnees = JSON.parse( await page.locator( 'script[type="application/ld+json"]' ).first().textContent() );
+		expect( donnees.address ).toBeUndefined();
+		await page.goto( '/realisations/' );
+		await expect( page.locator( 'main' ) ).toContainText( 'Une réponse sous 48 h ouvrées.' );
+		await expect( page.locator( 'main' ) ).not.toContainText( 'Un devis clair, sous 48 h' );
+	} );
+
 	test( 'description pour les moteurs et données structurées', async ( { page } ) => {
 		for ( const adresse of [ '/', '/sites-internet/', '/automatisation/', '/devis/' ] ) {
 			await page.goto( adresse );
@@ -171,15 +182,18 @@ test.describe( 'Réalisations : les démos', () => {
 } );
 
 test.describe( 'Formulaire', () => {
-	test( 'mode prestataire de services : « Votre commune », sans type de lieu, envoi confirmé', async ( { page } ) => {
+	test( 'mode prestataire de services : « Votre commune », sans type de lieu, e-mail obligatoire, envoi confirmé', async ( { page } ) => {
 		await page.goto( '/devis/' );
 		await expect( page.getByLabel( 'Type de lieu' ) ).toHaveCount( 0 );
+		await expect( page.getByLabel( 'Quand vous rappeler ?' ) ).toHaveCount( 0 );
+		await expect( page.getByLabel( 'E-mail *' ) ).toHaveAttribute( 'required', '' );
+		await expect( page.getByLabel( 'Téléphone (facultatif)' ) ).not.toHaveAttribute( 'required', '' );
 		await page.getByLabel( 'Site internet', { exact: true } ).check();
 		await page.getByLabel( 'Création d’un site', { exact: true } ).check();
 		await page.getByLabel( 'Votre commune *' ).fill( 'Brest' );
 		await page.getByLabel( 'Décrivez votre besoin *' ).fill( 'Test automatique : site vitrine pour une menuiserie.' );
 		await page.getByLabel( 'Nom *' ).fill( 'Test automatique' );
-		await page.getByLabel( 'Téléphone *' ).fill( '06 00 00 00 00' );
+		await page.getByLabel( 'E-mail *' ).fill( 'test@exemple.fr' );
 		await page.getByLabel( /J’accepte/ ).check();
 		await page.waitForTimeout( 3200 );
 		await page.getByRole( 'button', { name: /Envoyer/ } ).click();
