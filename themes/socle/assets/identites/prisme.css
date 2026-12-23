@@ -218,3 +218,7 @@ body:not(:has(.socle-pr-entete[class*="socle-pr--"])) .socle-pr-note { backgroun
 	.single-realisation main .wp-block-gallery.has-nested-images > .wp-block-image { width: auto !important; margin: 0 !important; }
 	.single-realisation main .wp-block-gallery.has-nested-images > .wp-block-image:nth-child(2) { grid-column: 2; grid-row: 1 / span 2; }
 }
+
+/* Pastilles de l'accueil : les lettres de l'acronyme en gras. */
+.socle-pr-pastille { font-weight: 400; }
+.socle-pr-pastille strong { font-weight: 800; }
