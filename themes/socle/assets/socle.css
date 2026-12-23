@@ -585,15 +585,6 @@ body {
 .socle-entete-geant .is-style-etiquette a { color: inherit; }
 @media (max-width: 599px) { .socle-entete-geant .socle-photo-haute img { aspect-ratio: 4 / 3; } }
 
-@media (prefers-reduced-motion: reduce) {
-	.socle-index__ligne, .socle-index__ligne::after { transition: none; }
-	.socle-index__ligne:hover { transform: none; }
-	.socle-defilement .wp-block-post-template { scroll-behavior: auto; }
-}
-
-/* Lignes de la fiche laissées vides (pas de téléphone, pas d’adresse) : rien d’affiché. */
-.socle-pied p:empty { display: none; }
-
 /* Mot surligné : le surlignage passe derrière la ligne du dessus (sinon il coupe les j, p, g). */
 :is(.socle-titre-geant, .socle-titre-grand, .socle-titre-page):has(mark) { isolation: isolate; line-height: 1.06; }
 :is(.socle-titre-geant, .socle-titre-grand, .socle-titre-page) mark { position: relative; z-index: -1; }
@@ -620,3 +611,12 @@ body {
 
 /* Carte de la page Prestations de détail : sous-titre sans grand vide. */
 .socle-media-texte h3 { margin-block: 1.5rem .75rem; font-size: 1.15rem; }
+
+@media (prefers-reduced-motion: reduce) {
+	.socle-index__ligne, .socle-index__ligne::after { transition: none; }
+	.socle-index__ligne:hover { transform: none; }
+	.socle-defilement .wp-block-post-template { scroll-behavior: auto; }
+}
+
+/* Lignes de la fiche laissées vides (pas de téléphone, pas d’adresse) : rien d’affiché. */
+.socle-pied p:empty { display: none; }
