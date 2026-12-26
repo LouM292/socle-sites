@@ -21,10 +21,114 @@
 <!-- /wp:group -->
 
 <!-- wp:group {"align":"full","style":{"spacing":{"padding":{"top":"0","bottom":"var:preset|spacing|50"}}},"layout":{"type":"constrained"}} -->
+<div class="wp-block-group alignfull" style="padding-top:0;padding-bottom:var(--wp--preset--spacing--50)"><!-- wp:heading {"align":"wide"} -->
+<h2 class="wp-block-heading alignwide">L’exemple de Claire, en une minute</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph {"align":"wide"} -->
+<p class="alignwide">Elle dirige trois petits hôtels. Un assistant trie ses e-mails, prépare ses réponses, vérifie ses factures et lui résume l’essentiel, matin et soir.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:video {"align":"wide","className":"socle-pr-video","tracks":[{"src":"{{video:assistant-emails.vtt}}","label":"Français","srcLang":"fr","kind":"captions"}]} -->
+<figure class="wp-block-video alignwide socle-pr-video"><video controls poster="{{image:assistant-video}}" preload="none" src="{{video:assistant-emails.mp4}}" playsinline><track src="{{video:assistant-emails.vtt}}" label="Français" srclang="fr" kind="captions"/></video><figcaption class="wp-element-caption">Exemple fictif : Claire et ses hôtels n’existent pas. Voix de synthèse : <a href="https://huggingface.co/kyutai/tts-1.6b-en_fr">Kyutai TTS</a>, d’après une voix de <a href="https://huggingface.co/datasets/ylacombe/cml-tts">CML-TTS</a>, <a href="https://creativecommons.org/licenses/by/4.0/deed.fr">CC BY 4.0</a>, son retouché. Musique : « Holiday Fun », Ahjay Stelino, Mixkit.</figcaption></figure>
+<!-- /wp:video -->
+
+<!-- wp:columns {"align":"wide","className":"socle-pr-engagements socle-pr-exemple"} -->
+<div class="wp-block-columns alignwide socle-pr-engagements socle-pr-exemple"><!-- wp:column -->
+<div class="wp-block-column"><!-- wp:image {"id":{{id:assistant-soir}},"sizeSlug":"large","linkDestination":"none"} -->
+<figure class="wp-block-image size-large"><img src="{{image:assistant-soir}}" alt="{{alt:assistant-soir}}" class="wp-image-{{id:assistant-soir}}"/></figure>
+<!-- /wp:image -->
+
+<!-- wp:heading {"level":3} -->
+<h3 class="wp-block-heading">Le soir, le résumé de la journée</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>Ce qui est réglé, ce qui reste à suivre et ce qui vous attend demain, en quelques lignes.</p>
+<!-- /wp:paragraph --></div>
+<!-- /wp:column -->
+
+<!-- wp:column -->
+<div class="wp-block-column"><!-- wp:image {"id":{{id:assistant-matin}},"sizeSlug":"large","linkDestination":"none"} -->
+<figure class="wp-block-image size-large"><img src="{{image:assistant-matin}}" alt="{{alt:assistant-matin}}" class="wp-image-{{id:assistant-matin}}"/></figure>
+<!-- /wp:image -->
+
+<!-- wp:heading {"level":3} -->
+<h3 class="wp-block-heading">Le matin, le point avant de commencer</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>Les infos clés de la veille, puis tout ce qui est arrivé depuis que vous avez quitté le bureau.</p>
+<!-- /wp:paragraph --></div>
+<!-- /wp:column --></div>
+<!-- /wp:columns -->
+
+<!-- wp:columns {"align":"wide","className":"socle-pr-engagements socle-pr-exemple"} -->
+<div class="wp-block-columns alignwide socle-pr-engagements socle-pr-exemple"><!-- wp:column -->
+<div class="wp-block-column"><!-- wp:image {"id":{{id:assistant-trier}},"sizeSlug":"large","linkDestination":"none"} -->
+<figure class="wp-block-image size-large"><img src="{{image:assistant-trier}}" alt="{{alt:assistant-trier}}" class="wp-image-{{id:assistant-trier}}"/></figure>
+<!-- /wp:image -->
+
+<!-- wp:heading {"level":3} -->
+<h3 class="wp-block-heading">Vos e-mails triés</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>L’urgent passe en premier, la publicité est mise de côté.</p>
+<!-- /wp:paragraph --></div>
+<!-- /wp:column -->
+
+<!-- wp:column -->
+<div class="wp-block-column"><!-- wp:image {"id":{{id:assistant-repondre}},"sizeSlug":"large","linkDestination":"none"} -->
+<figure class="wp-block-image size-large"><img src="{{image:assistant-repondre}}" alt="{{alt:assistant-repondre}}" class="wp-image-{{id:assistant-repondre}}"/></figure>
+<!-- /wp:image -->
+
+<!-- wp:heading {"level":3} -->
+<h3 class="wp-block-heading">Vos réponses préparées</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>Vous relisez, vous corrigez si besoin, et c’est vous qui envoyez.</p>
+<!-- /wp:paragraph --></div>
+<!-- /wp:column --></div>
+<!-- /wp:columns -->
+
+<!-- wp:columns {"align":"wide","className":"socle-pr-engagements socle-pr-exemple"} -->
+<div class="wp-block-columns alignwide socle-pr-engagements socle-pr-exemple"><!-- wp:column -->
+<div class="wp-block-column"><!-- wp:image {"id":{{id:assistant-verifier}},"sizeSlug":"large","linkDestination":"none"} -->
+<figure class="wp-block-image size-large"><img src="{{image:assistant-verifier}}" alt="{{alt:assistant-verifier}}" class="wp-image-{{id:assistant-verifier}}"/></figure>
+<!-- /wp:image -->
+
+<!-- wp:heading {"level":3} -->
+<h3 class="wp-block-heading">Vos factures vérifiées</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>7 nuits facturées, 6 travaillées : l’erreur est vue avant de payer.</p>
+<!-- /wp:paragraph --></div>
+<!-- /wp:column -->
+
+<!-- wp:column -->
+<div class="wp-block-column"><!-- wp:image {"id":{{id:assistant-ranger}},"sizeSlug":"large","linkDestination":"none"} -->
+<figure class="wp-block-image size-large"><img src="{{image:assistant-ranger}}" alt="{{alt:assistant-ranger}}" class="wp-image-{{id:assistant-ranger}}"/></figure>
+<!-- /wp:image -->
+
+<!-- wp:heading {"level":3} -->
+<h3 class="wp-block-heading">Vos documents rangés</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>Un nom clair, le bon dossier. En cas de doute, l’assistant vous demande.</p>
+<!-- /wp:paragraph --></div>
+<!-- /wp:column --></div>
+<!-- /wp:columns --></div>
+<!-- /wp:group -->
+
+<!-- wp:group {"align":"full","style":{"spacing":{"padding":{"top":"0","bottom":"var:preset|spacing|50"}}},"layout":{"type":"constrained"}} -->
 <div class="wp-block-group alignfull" style="padding-top:0;padding-bottom:var(--wp--preset--spacing--50)"><!-- wp:group {"align":"wide","className":"socle-pr-carte","layout":{"type":"default"}} -->
 <div class="wp-block-group alignwide socle-pr-carte"><!-- wp:group {"className":"socle-entete-section","layout":{"type":"flex","flexWrap":"wrap","justifyContent":"space-between","verticalAlignment":"bottom"}} -->
 <div class="wp-block-group socle-entete-section"><!-- wp:heading -->
-<h2 class="wp-block-heading">Exemples d’automatisations</h2>
+<h2 class="wp-block-heading">D’autres exemples d’automatisations</h2>
 <!-- /wp:heading -->
 
 <!-- wp:paragraph {"textColor":"muted"} -->

@@ -22,5 +22,33 @@
 	"feuillance-jardin": {
 		"description": "page « Créer un jardin » de la démo Feuillance",
 		"source": "Capture"
+	},
+	"assistant-video": {
+		"description": "première image de la vidéo : Claire et ses trois petits hôtels",
+		"source": "Capture"
+	},
+	"assistant-soir": {
+		"description": "le résumé du soir, avec ce qui est réglé, à suivre et prévu demain",
+		"source": "Capture"
+	},
+	"assistant-matin": {
+		"description": "le point du matin, avec les infos de la veille et les nouveautés",
+		"source": "Capture"
+	},
+	"assistant-trier": {
+		"description": "les e-mails rangés en trois colonnes : à faire ce matin, peut attendre, publicité",
+		"source": "Capture"
+	},
+	"assistant-repondre": {
+		"description": "une réponse préparée, que Claire relit avant de l’envoyer",
+		"source": "Capture"
+	},
+	"assistant-verifier": {
+		"description": "une facture de 7 nuits comparée au planning, qui en compte 6",
+		"source": "Capture"
+	},
+	"assistant-ranger": {
+		"description": "des documents renommés et rangés dans le bon dossier",
+		"source": "Capture"
 	}
 }

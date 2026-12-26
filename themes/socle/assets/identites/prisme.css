@@ -147,6 +147,14 @@ body:not(:has(.socle-pr-entete[class*="socle-pr--"])) .socle-pr-ligne .socle-pr-
 .socle-pr-engagements > .wp-block-column > * { margin-block: 0 .5rem; }
 .socle-pr-engagements p { color: var(--wp--preset--color--muted); margin: 0; }
 
+/* Vidéo d'exemple et ses images expliquées (page Automatisation). */
+.socle-pr-video video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; border-radius: var(--pr-rayon); background: var(--pr-fond); }
+.socle-pr-video figcaption { margin: .75rem 0 0; font-size: .85rem; text-align: left; color: var(--wp--preset--color--muted); }
+.socle-pr-exemple { margin-block: 1rem 0; }
+.socle-pr-exemple > .wp-block-column { overflow: hidden; }
+.socle-pr-exemple > .wp-block-column > .wp-block-image { margin: calc(-1 * clamp(1.5rem, 2.6vw, 2rem)) calc(-1 * clamp(1.5rem, 2.6vw, 2rem)) 1.25rem; }
+.socle-pr-exemple .wp-block-image img { display: block; width: 100%; border-radius: 0; }
+
 /* Étapes : grand bloc encre, pastilles aux couleurs des métiers. */
 .socle-pr-etapes {
 	background: var(--wp--preset--color--contrast); color: #fff; border-radius: calc(var(--pr-rayon) + 8px);

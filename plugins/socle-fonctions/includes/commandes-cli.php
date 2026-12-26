@@ -231,6 +231,70 @@ function socle_demo_cle_image( $nom ) {
 }
 
 /**
+ * Fichier vidéo de la démo dans la médiathèque (sans l'importer).
+ *
+ * @param string $fichier Nom du fichier dans le dossier videos de la démo (vidéo .mp4 ou sous-titres .vtt).
+ * @return int Identifiant, 0 si le fichier n'est pas encore importé.
+ */
+function socle_demo_video_id( $fichier ) {
+	$existant = get_posts(
+		array(
+			'post_type'      => 'attachment',
+			'post_status'    => 'inherit',
+			'posts_per_page' => 1,
+			'fields'         => 'ids',
+			// phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_key, WordPress.DB.SlowDBQuery.slow_db_query_meta_value -- commande d'atelier.
+			'meta_key'       => '_socle_demo_video',
+			'meta_value'     => socle_demo_nom() . ':' . $fichier, // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_value
+		)
+	);
+	return $existant ? (int) $existant[0] : 0;
+}
+
+/**
+ * Importe une vidéo de la démo ou ses sous-titres (dossier videos) une seule fois, ou la remplace si le fichier a changé.
+ *
+ * @param string $fichier Nom du fichier, avec son extension.
+ * @return string Adresse dans la médiathèque, vide en cas d'échec.
+ */
+function socle_demo_video( $fichier ) {
+	$source = socle_demo_dossier() . "/videos/$fichier";
+	if ( ! is_readable( $source ) ) {
+		WP_CLI::warning( "Vidéo $fichier introuvable." );
+		return '';
+	}
+	$empreinte = md5_file( $source );
+	$id        = socle_demo_video_id( $fichier );
+	if ( $id && get_post_meta( $id, '_socle_demo_empreinte', true ) === $empreinte ) {
+		return (string) wp_get_attachment_url( $id );
+	}
+	require_once ABSPATH . 'wp-admin/includes/image.php';
+	require_once ABSPATH . 'wp-admin/includes/file.php';
+	require_once ABSPATH . 'wp-admin/includes/media.php';
+
+	$tmp = wp_tempnam( $fichier );
+	if ( ! copy( $source, $tmp ) ) {
+		return '';
+	}
+	$nouveau = media_handle_sideload(
+		array(
+			'name'     => socle_demo_nom() . "-$fichier",
+			'tmp_name' => $tmp,
+		)
+	);
+	if ( is_wp_error( $nouveau ) ) {
+		WP_CLI::warning( "Vidéo $fichier : " . $nouveau->get_error_message() );
+		return '';
+	}
+	if ( $id ) {
+		wp_delete_attachment( $id, true );
+	}
+	update_post_meta( $nouveau, '_socle_demo_video', socle_demo_nom() . ':' . $fichier );
+	update_post_meta( $nouveau, '_socle_demo_empreinte', $empreinte );
+	return (string) wp_get_attachment_url( $nouveau );
+}
+
+/**
  * Crédits des photos de démonstration (images/credits.json de la démo).
  *
  * @return array<string, array> Par nom de fichier : description, auteur, lien_auteur, lien_photo, source.
@@ -428,6 +492,13 @@ function socle_demo_contenus( $ecraser = false ) {
 	$remplacer = static function ( $html ) use ( $ids, $images, $credits ) {
 		$html = str_replace( '{{theme}}', get_template_directory_uri(), $html );
 		$html = str_replace( '{{credits}}', socle_demo_liste_credits( $credits ), $html );
+		$html = preg_replace_callback(
+			'/\{\{video:([a-z-]+\.(?:mp4|vtt))\}\}/',
+			static function ( $m ) {
+				return socle_demo_video( $m[1] );
+			},
+			$html
+		);
 		$html = preg_replace_callback(
 			'/\{\{avant-apres:([a-z-]+):([a-z-]+)\}\}/',
 			static function ( $m ) use ( $ids, $credits ) {

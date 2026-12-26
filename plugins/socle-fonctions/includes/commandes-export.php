@@ -80,6 +80,15 @@ function socle_export_reperes( $html, &$inconnus ) {
 		}
 	}
 
+	// Adresses des vidéos de démo et de leurs sous-titres.
+	foreach ( (array) glob( socle_demo_dossier() . '/videos/*.{mp4,vtt}', GLOB_BRACE ) as $chemin ) {
+		$fichier = basename( $chemin );
+		$id      = socle_demo_video_id( $fichier );
+		if ( $id ) {
+			$html = str_replace( (string) wp_get_attachment_url( $id ), '{{video:' . $fichier . '}}', $html );
+		}
+	}
+
 	// Numéros des images dans les réglages des blocs et leurs classes.
 	$html = preg_replace_callback(
 		'/("(?:id|mediaId|avantId|apresId)":)(\d+)|(wp-image-)(\d+)/',
