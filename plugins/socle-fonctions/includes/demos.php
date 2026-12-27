@@ -85,7 +85,7 @@ function socle_demo_config( $demo = null ) {
 			'pages'                   => array(
 				array( 'accueil', 'Accueil', 'page-sans-titre', 'ATENUMIS, atelier numérique des petites entreprises : sites internet clairs et rapides, puis accompagnement selon vos besoins : maintenance, automatisation, outils sur-mesure.' ),
 				array( 'sites-internet', 'Sites internet', 'page-sans-titre', 'Sites vitrines multipages pour les petites entreprises : rapides, lisibles sur téléphone, formulaire de devis intégré, modifiables par vous. Le site reste à votre nom.' ),
-				array( 'automatisation', 'Automatisation', 'page-sans-titre', 'Demandes de devis triées, relances, rappels de rendez-vous, factures rangées : ATENUMIS automatise les tâches répétitives des petites entreprises.' ),
+				array( 'automatisation', 'Automatisation', 'page-sans-titre', 'E-mails triés, factures contrôlées, clients à contacter, plannings : trois exemples en vidéo des assistants sur mesure qu’ATENUMIS construit pour les petites entreprises.' ),
 				array( 'maintenance', 'Maintenance', 'page-sans-titre', 'Mises à jour, sauvegardes, surveillance et petites retouches de votre site internet, chaque mois, avec un seul interlocuteur.' ),
 				array( 'sur-mesure', 'Intégration et sur-mesure', 'page-sans-titre', 'Relier vos outils entre eux, reprendre un fichier Excel devenu ingérable, créer le logiciel qui vous manque : solutions sur-mesure pour TPE.' ),
 				array( 'methode', 'Méthode', 'page-sans-titre', 'Comment ATENUMIS travaille : échange, maquette, construction, mise en ligne. Vous restez propriétaire de votre site, sans service tiers imposé.' ),

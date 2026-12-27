@@ -108,6 +108,71 @@ test.describe( 'Pages du site ATENUMIS', () => {
 	} );
 } );
 
+test.describe( 'Page Automatisation : trois exemples en carrousel', () => {
+	test.beforeEach( async ( { page } ) => {
+		await page.goto( '/automatisation/' );
+	} );
+
+	test( 'chaque exemple a sa vidéo sous-titrée et trois illustrations, titres au-dessus', async ( { page, request } ) => {
+		const carrousels = page.locator( '.socle-pr-carrousel' );
+		await expect( carrousels ).toHaveCount( 3 );
+		for ( const carrousel of await carrousels.all() ) {
+			await expect( carrousel.locator( '.socle-pr-vue' ) ).toHaveCount( 4 );
+			await expect( carrousel.locator( 'figcaption' ) ).toHaveCount( 0 );
+			const images = carrousel.locator( 'img' );
+			await expect( images ).toHaveCount( 3 );
+			for ( const image of await images.all() ) {
+				await expect( image ).toHaveAttribute( 'alt', /^(?!Photo|Capture).{20,}/ );
+			}
+			const video = carrousel.locator( 'video' );
+			const fichiers = [
+				[ await video.getAttribute( 'src' ), /\.mp4$/ ],
+				[ await video.getAttribute( 'poster' ), /\.webp$/ ],
+				[ await video.locator( 'track[srclang="fr"]' ).getAttribute( 'src' ), /\.vtt$/ ],
+			];
+			for ( const [ adresse, extension ] of fichiers ) {
+				expect( adresse ).toMatch( extension );
+				expect( ( await request.head( adresse ) ).status(), adresse ).toBe( 200 );
+			}
+			const titre = await carrousel.locator( '.socle-pr-vue h3' ).first().boundingBox();
+			const affiche = await video.boundingBox();
+			expect( titre.y + titre.height ).toBeLessThanOrEqual( affiche.y );
+		}
+	} );
+
+	test( 'flèches et points font défiler, sans élargir la page', async ( { page } ) => {
+		const carrousel = page.locator( '.socle-pr-carrousel' ).first();
+		const points = carrousel.locator( '.socle-pr-points button' );
+		await expect( carrousel.getByRole( 'button', { name: 'Image précédente' } ) ).toBeDisabled();
+		await carrousel.getByRole( 'button', { name: 'Image suivante' } ).click();
+		await expect( points.nth( 1 ) ).toHaveAttribute( 'aria-current', 'true' );
+		await expect( carrousel.locator( '.socle-pr-vue' ).nth( 1 ).locator( 'img' ) ).toBeInViewport( { ratio: 0.5 } );
+		await points.nth( 3 ).click();
+		await expect( points.nth( 3 ) ).toHaveAttribute( 'aria-current', 'true' );
+		await expect( carrousel.getByRole( 'button', { name: 'Image suivante' } ) ).toBeDisabled();
+		const debordement = await page.evaluate( () => document.documentElement.scrollWidth - document.documentElement.clientWidth );
+		expect( debordement ).toBe( 0 );
+	} );
+
+	test( 'la vidéo ne se charge qu’au clic, sans requête externe', async ( { page } ) => {
+		const requetes = [];
+		page.on( 'request', ( r ) => /^https?:/.test( r.url() ) && requetes.push( r.url() ) );
+		await page.reload();
+		expect( requetes.filter( ( u ) => u.endsWith( '.mp4' ) ) ).toEqual( [] );
+		await page.getByRole( 'button', { name: /^Voir la vidéo/ } ).first().click();
+		await expect( page.locator( '.socle-pr-carrousel video' ).first() ).toHaveJSProperty( 'controls', true );
+		await expect.poll( () => requetes.filter( ( u ) => u.endsWith( '.mp4' ) ).length ).toBeGreaterThan( 0 );
+		expect( requetes.filter( ( u ) => ! /localhost|127\.0\.0\.1/.test( u ) ) ).toEqual( [] );
+	} );
+
+	test( 'exemples signalés comme fictifs, crédits des vidéos présents', async ( { page } ) => {
+		const credits = page.locator( '.socle-pr-credits' );
+		await expect( credits.locator( 'summary' ) ).toContainText( 'fictifs' );
+		await expect( credits ).toContainText( 'CC BY 4.0' );
+		await expect( credits ).toContainText( 'Mixkit' );
+	} );
+} );
+
 test.describe( 'Vraie entreprise, discrète', () => {
 	test( 'pas de mode démo : ni bandeau, ni exclusion des moteurs', async ( { page } ) => {
 		await page.goto( '/' );

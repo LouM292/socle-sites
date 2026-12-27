@@ -22,5 +22,53 @@
 	"feuillance-jardin": {
 		"description": "page « Créer un jardin » de la démo Feuillance",
 		"source": "Capture"
+	},
+	"claire-video": {
+		"description": "Trois petits hôtels illuminés le soir",
+		"source": "Illustration"
+	},
+	"claire-trier": {
+		"description": "Le petit robot assistant range des lettres dans trois bacs de couleur",
+		"source": "Illustration"
+	},
+	"claire-verifier": {
+		"description": "Le robot examine une facture à la loupe et repère une ligne en rouge",
+		"source": "Illustration"
+	},
+	"claire-resumer": {
+		"description": "Au lever du soleil, le robot apporte un café à côté de la liste du matin",
+		"source": "Illustration"
+	},
+	"karim-video": {
+		"description": "Des bureaux où l’électricité est à revoir, avec des rallonges au sol",
+		"source": "Illustration"
+	},
+	"karim-chercher": {
+		"description": "La nuit, le robot observe la ville au télescope et éclaire un immeuble",
+		"source": "Illustration"
+	},
+	"karim-liste": {
+		"description": "Une petite ville où trois maisons colorées sont signalées par un repère",
+		"source": "Illustration"
+	},
+	"karim-envoyer": {
+		"description": "Karim lance un avion en papier vers un immeuble, le robot le regarde",
+		"source": "Illustration"
+	},
+	"ines-video": {
+		"description": "Le bureau d’Inès, avec le planning de la semaine au mur",
+		"source": "Illustration"
+	},
+	"ines-preparer": {
+		"description": "Le robot empile des cubes de couleur pour chaque jour de la semaine",
+		"source": "Illustration"
+	},
+	"ines-remplacer": {
+		"description": "Le robot place une collègue sur la place restée vide dans l’équipe",
+		"source": "Illustration"
+	},
+	"ines-prevenir": {
+		"description": "Inès appuie sur un bouton vert, des messages de confirmation s’affichent",
+		"source": "Illustration"
 	}
 }
