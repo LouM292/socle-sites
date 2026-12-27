@@ -109,6 +109,38 @@ add_action(
 	}
 );
 
+// Carrousels : flèches, points et bouton de lecture, seulement sur les pages qui en contiennent un.
+add_action(
+	'wp_enqueue_scripts',
+	static function () {
+		if ( ! is_singular() || ! str_contains( (string) get_post_field( 'post_content', get_queried_object_id() ), 'socle-pr-carrousel' ) ) {
+			return;
+		}
+		wp_enqueue_script(
+			'socle-carrousel',
+			get_template_directory_uri() . '/assets/carrousel.js',
+			array(),
+			wp_get_theme( 'socle' )->get( 'Version' ),
+			array(
+				'in_footer' => true,
+				'strategy'  => 'defer',
+			)
+		);
+		wp_localize_script(
+			'socle-carrousel',
+			'socleCarrousel',
+			array(
+				'carrousel'  => __( 'carrousel', 'socle' ),
+				'precedente' => __( 'Image précédente', 'socle' ),
+				'suivante'   => __( 'Image suivante', 'socle' ),
+				/* translators: 1: numéro de l'image, 2: nombre d'images, 3: titre de l'image. */
+				'position'   => __( '%1$s sur %2$s : %3$s', 'socle' ),
+				'voir'       => __( 'Voir la vidéo', 'socle' ),
+			)
+		);
+	}
+);
+
 // Précharge les polices du texte et des titres de l'identité active : texte affiché plus tôt, sans saut de mise en page.
 add_action(
 	'wp_head',
