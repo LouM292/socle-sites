@@ -90,8 +90,8 @@ function socle_demo_config( $demo = null ) {
 				array( 'sur-mesure', 'Intégration et sur-mesure', 'page-sans-titre', 'Relier vos outils entre eux, reprendre un fichier Excel devenu ingérable, créer le logiciel qui vous manque : solutions sur-mesure pour TPE.' ),
 				array( 'methode', 'Méthode', 'page-sans-titre', 'Comment ATENUMIS travaille : échange, maquette, construction, mise en ligne. Vous restez propriétaire de votre site, sans service tiers imposé.' ),
 				array( 'devis', 'Demander un devis', 'page-sans-titre', 'Décrivez votre projet de site internet ou d’automatisation en deux minutes : ATENUMIS vous répond par e-mail avec une proposition.' ),
-				array( 'mentions-legales', 'Mentions légales', '', '' ),
-				array( 'confidentialite', 'Politique de confidentialité', '', '' ),
+				array( 'mentions-legales', 'Mentions légales', '', 'Mentions légales du site ATENUMIS : éditeur, hébergeur et propriété intellectuelle.' ),
+				array( 'confidentialite', 'Politique de confidentialité', '', 'Ce que deviennent les informations envoyées à ATENUMIS par le formulaire : usage, durée de conservation et droits. Aucun cookie publicitaire.' ),
 			),
 			'realisations'            => array(
 				array( 'Cuivrance, plombier-chauffagiste', 'Démo · Plombier-chauffagiste · 8 pages', 'cuivrance-accueil', 'Un site pensé pour l’urgence : le numéro toujours visible, un bouton d’appel fixe sur téléphone, un formulaire de devis qui pose les bonnes questions, la carte des communes desservies et des réalisations avec avant / après.', '', array( 'cuivrance-mobile', 'cuivrance-devis' ) ),
