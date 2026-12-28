@@ -585,6 +585,33 @@ body {
 .socle-entete-geant .is-style-etiquette a { color: inherit; }
 @media (max-width: 599px) { .socle-entete-geant .socle-photo-haute img { aspect-ratio: 4 / 3; } }
 
+/* Mot surligné : le surlignage passe derrière la ligne du dessus (sinon il coupe les j, p, g). */
+:is(.socle-titre-geant, .socle-titre-grand, .socle-titre-page):has(mark) { isolation: isolate; line-height: 1.06; }
+:is(.socle-titre-geant, .socle-titre-grand, .socle-titre-page) mark { position: relative; z-index: -1; }
+
+/* Page 404 et fiche réalisation : étiquette, titre et texte sur le même bord gauche que le contenu. */
+:is(.single-realisation main .socle-accroche, .error404 main.socle-accroche) > * {
+	box-sizing: border-box; max-width: var(--wp--style--global--content-size) !important;
+	margin-left: max(0px, calc((100% - var(--wp--style--global--content-size)) / 2)) !important; margin-right: 0 !important;
+}
+
+/* 404 : sans téléphone dans la fiche, la phrase d'appel disparaît avec le bouton. */
+.socle-404-appel:not(:has(+ .wp-block-buttons .socle-appel)) { display: none; }
+
+/* Fiche réalisation : crédit sous la photo, lisible, au lieu d'être posé dessus. */
+.single-realisation .wp-block-gallery.has-nested-images figure.wp-block-image { display: block; }
+.single-realisation .wp-block-gallery.has-nested-images figure.wp-block-image::before { content: none; }
+.single-realisation .wp-block-gallery.has-nested-images figure.wp-block-image figcaption {
+	position: static; margin: .5rem 0 0; padding: 0; background: none; color: inherit; text-shadow: none; font-size: .8rem; text-align: left; opacity: .85;
+}
+.single-realisation .wp-block-gallery img { border-radius: var(--wp--custom--rayon, 0); }
+
+/* Pages de texte (mentions légales, confidentialité) : de l'air avant le pied de page. */
+.page:not(.home) main > .wp-block-post-content:not(:has(> .alignfull)) { padding-bottom: var(--wp--preset--spacing--60); }
+
+/* Carte de la page Prestations de détail : sous-titre sans grand vide. */
+.socle-media-texte h3 { margin-block: 1.5rem .75rem; font-size: 1.15rem; }
+
 @media (prefers-reduced-motion: reduce) {
 	.socle-index__ligne, .socle-index__ligne::after { transition: none; }
 	.socle-index__ligne:hover { transform: none; }

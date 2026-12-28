@@ -13,6 +13,7 @@
 		"communes": { "type": "string", "default": "" },
 		"delaiReponse": { "type": "string", "default": "" },
 		"messageMerci": { "type": "string", "default": "" },
+		"aide": { "type": "string", "default": "" },
 		"services": { "type": "boolean", "default": false }
 	},
 	"supports": {
