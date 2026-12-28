@@ -1,4 +1,10 @@
 {
+	"faience": {
+		"description": "robinetterie de douche couleur cuivre sur un mur de faïence bleue",
+		"auteur": "Andrea Davis",
+		"lien_photo": "https://www.pexels.com/photo/view-of-a-bathroom-9801154/",
+		"source": "Pexels"
+	},
 	"accroche": {
 		"description": "raccord de tuyau en cuivre serré dans un étau",
 		"auteur": "Yudi Ding",
@@ -6,9 +12,9 @@
 		"source": "Pexels"
 	},
 	"pac": {
-		"description": "unité extérieure de pompe à chaleur contre le mur d’une maison",
-		"auteur": "Erik Mclean",
-		"lien_photo": "https://www.pexels.com/photo/energy-efficient-outdoor-hvac-installation-41253546/",
+		"description": "pompe à chaleur posée devant le mur blanc d’une maison",
+		"auteur": "alpha innotec",
+		"lien_photo": "https://www.pexels.com/photo/trees-and-air-conditioner-by-building-wall-20046694/",
 		"source": "Pexels"
 	},
 	"douche": {
@@ -39,12 +45,6 @@
 		"description": "collecteur de plancher chauffant",
 		"auteur": "Pavel Danilyuk",
 		"lien_photo": "https://www.pexels.com/photo/steel-underground-heating-manifolds-7937299/",
-		"source": "Pexels"
-	},
-	"equipe": {
-		"description": "camionnette utilitaire blanche chargée de matériel",
-		"auteur": "Pavel Danilyuk",
-		"lien_photo": "https://www.pexels.com/photo/man-opening-a-door-of-a-delivery-van-6407433/",
 		"source": "Pexels"
 	},
 	"sdb-avant": {

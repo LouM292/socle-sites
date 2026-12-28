@@ -109,6 +109,39 @@ test.describe( 'Contenus fictifs signalés', () => {
 	} );
 } );
 
+test.describe( 'Identité « Eau vive »', () => {
+	test( 'le tuyau relie la photo d’accueil aux trois métiers, une vanne par carte', async ( { page, isMobile } ) => {
+		await page.emulateMedia( { reducedMotion: 'reduce' } );
+		await page.goto( '/' );
+		await expect( page.locator( '.socle-ev-nourrice > .wp-block-column' ) ).toHaveCount( 3 );
+		const coude = await page.locator( '.socle-tuyau--coude' ).boundingBox();
+		const descente = await page.locator( '.socle-tuyau--descente' ).boundingBox();
+		// Même colonne, et aucun trou entre les deux morceaux.
+		expect( Math.abs( coude.x - descente.x ) ).toBeLessThan( 1.5 );
+		expect( Math.abs( coude.y + coude.height - descente.y ) ).toBeLessThan( 1.5 );
+		if ( ! isMobile ) {
+			const vanne = () => page.locator( '.socle-ev-nourrice > .wp-block-column' ).first().evaluate( ( c ) => getComputedStyle( c, '::after' ).transform );
+			expect( await vanne() ).toBe( 'none' );
+			await page.locator( '.socle-ev-nourrice > .wp-block-column' ).first().hover();
+			expect( await vanne() ).not.toBe( 'none' );
+		}
+	} );
+
+	test( 'aucune page ne déborde en largeur', async ( { page } ) => {
+		for ( const adresse of PAGES ) {
+			await page.goto( adresse );
+			const [ contenu, ecran ] = await page.evaluate( () => [ document.documentElement.scrollWidth, document.documentElement.clientWidth ] );
+			expect( contenu, adresse ).toBeLessThanOrEqual( ecran );
+		}
+	} );
+
+	test( 'pompe à chaleur : schéma décrit pour les lecteurs d’écran, quatre repères expliqués', async ( { page } ) => {
+		await page.goto( '/prestations/pompe-a-chaleur/' );
+		await expect( page.locator( '.socle-ev-schema__dessin svg[role="img"]' ) ).toHaveAttribute( 'aria-label', /module intérieur/ );
+		await expect( page.locator( '.socle-ev-schema__legende li' ) ).toHaveCount( 4 );
+	} );
+} );
+
 test.describe( 'Avant / après', () => {
 	test( 'le curseur se déplace à la souris et au clavier, la mention d’illustration est visible', async ( { page } ) => {
 		await page.goto( '/' );

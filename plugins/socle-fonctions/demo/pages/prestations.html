@@ -1,31 +1,25 @@
-<!-- wp:group {"align":"full","className":"socle-accroche socle-entete-page","style":{"spacing":{"padding":{"top":"var:preset|spacing|50","bottom":"var:preset|spacing|50"}}},"layout":{"type":"constrained"}} -->
-<div class="wp-block-group alignfull socle-accroche socle-entete-page" style="padding-top:var(--wp--preset--spacing--50);padding-bottom:var(--wp--preset--spacing--50)">
-<!-- wp:columns {"verticalAlignment":"center","align":"wide","style":{"spacing":{"blockGap":{"left":"var:preset|spacing|60"}}}} -->
-<div class="wp-block-columns alignwide are-vertically-aligned-center">
-<!-- wp:column {"verticalAlignment":"center","width":"58%"} -->
-<div class="wp-block-column is-vertically-aligned-center" style="flex-basis:58%">
-<!-- wp:paragraph {"className":"is-style-etiquette"} -->
-<p class="is-style-etiquette">Prestations</p>
-<!-- /wp:paragraph -->
+<!-- wp:group {"align":"full","className":"socle-accroche socle-ev-tete","layout":{"type":"constrained"}} -->
+<div class="wp-block-group alignfull socle-accroche socle-ev-tete">
+<!-- wp:group {"align":"wide","className":"socle-ev-cadre","layout":{"type":"default"}} -->
+<div class="wp-block-group alignwide socle-ev-cadre">
+<!-- wp:group {"className":"socle-ev-tete__texte","layout":{"type":"default"}} -->
+<div class="wp-block-group socle-ev-tete__texte">
 <!-- wp:heading {"level":1} -->
 <h1 class="wp-block-heading">Plomberie, chauffage et salles de bains</h1>
 <!-- /wp:heading -->
-<!-- wp:paragraph {"textColor":"muted","fontSize":"large"} -->
-<p class="has-muted-color has-text-color has-large-font-size">Trois métiers complémentaires, un seul artisan pour les suivre : du dépannage urgent au projet de rénovation.</p>
+<!-- wp:paragraph {"className":"socle-chapeau"} -->
+<p class="socle-chapeau">Du dépannage urgent au projet de rénovation, un seul artisan suit votre chantier.</p>
 <!-- /wp:paragraph -->
 <!-- wp:buttons -->
-<div class="wp-block-buttons">
-<!-- wp:button {"className":"socle-appel","metadata":{"bindings":{"url":{"source":"socle/infos","args":{"key":"telephone_lien"}}}}} -->
+<div class="wp-block-buttons"><!-- wp:button {"className":"socle-appel","metadata":{"bindings":{"url":{"source":"socle/infos","args":{"key":"telephone_lien"}}}}} -->
 <div class="wp-block-button socle-appel"><a class="wp-block-button__link wp-element-button" href="#">Appeler</a></div>
 <!-- /wp:button -->
 <!-- wp:button {"className":"is-style-outline"} -->
 <div class="wp-block-button is-style-outline"><a class="wp-block-button__link wp-element-button" href="/devis/">Demander un devis</a></div>
-<!-- /wp:button -->
-</div>
+<!-- /wp:button --></div>
 <!-- /wp:buttons -->
-<!-- wp:list {"className":"is-style-pastilles socle-puces"} -->
-<ul class="wp-block-list is-style-pastilles socle-puces">
-<!-- wp:list-item -->
+<!-- wp:list {"className":"socle-ev-atouts"} -->
+<ul class="wp-block-list socle-ev-atouts"><!-- wp:list-item -->
 <li>Urgences 7 j/7</li>
 <!-- /wp:list-item -->
 <!-- wp:list-item -->
@@ -33,105 +27,79 @@
 <!-- /wp:list-item -->
 <!-- wp:list-item -->
 <li>Garantie décennale</li>
-<!-- /wp:list-item -->
-</ul>
+<!-- /wp:list-item --></ul>
 <!-- /wp:list -->
 </div>
-<!-- /wp:column -->
-<!-- wp:column {"verticalAlignment":"center","width":"42%","className":"socle-entete-page__visuel"} -->
-<div class="wp-block-column is-vertically-aligned-center socle-entete-page__visuel" style="flex-basis:42%">
+<!-- /wp:group -->
+<!-- wp:group {"className":"socle-illustration socle-ev-tete__photo","layout":{"type":"default"}} -->
+<div class="wp-block-group socle-illustration socle-ev-tete__photo">
 <!-- wp:image {"id":{{id:sdb-marbre}},"sizeSlug":"large","linkDestination":"none"} -->
 <figure class="wp-block-image size-large"><img src="{{image:sdb-marbre}}" alt="{{alt:sdb-marbre}}" class="wp-image-{{id:sdb-marbre}}"/><figcaption class="wp-element-caption">{{legende:sdb-marbre}}</figcaption></figure>
 <!-- /wp:image -->
+<!-- wp:group {"className":"socle-tuyau socle-tuyau--coude","layout":{"type":"default"}} -->
+<div class="wp-block-group socle-tuyau socle-tuyau--coude"></div>
+<!-- /wp:group -->
 </div>
-<!-- /wp:column -->
+<!-- /wp:group -->
 </div>
-<!-- /wp:columns -->
+<!-- /wp:group -->
 </div>
 <!-- /wp:group -->
 
-<!-- wp:group {"align":"full","backgroundColor":"base-2","style":{"spacing":{"padding":{"top":"var:preset|spacing|60","bottom":"var:preset|spacing|60"}}},"layout":{"type":"constrained"}} -->
-<div class="wp-block-group alignfull has-base-2-background-color has-background" style="padding-top:var(--wp--preset--spacing--60);padding-bottom:var(--wp--preset--spacing--60)">
-<!-- wp:group {"anchor":"depannage","align":"wide","className":"socle-service","layout":{"type":"default"}} -->
-<div id="depannage" class="wp-block-group alignwide socle-service">
-<!-- wp:columns {"verticalAlignment":"center","align":"wide","className":"socle-media-texte","style":{"spacing":{"blockGap":{"left":"var:preset|spacing|60"}}}} -->
-<div class="wp-block-columns alignwide are-vertically-aligned-center socle-media-texte">
-<!-- wp:column {"verticalAlignment":"center","width":"50%","className":"socle-media-texte__visuel"} -->
-<div class="wp-block-column is-vertically-aligned-center socle-media-texte__visuel" style="flex-basis:50%">
-<!-- wp:image {"id":{{id:fuite}},"sizeSlug":"large","linkDestination":"none"} -->
-<figure class="wp-block-image size-large"><img src="{{image:fuite}}" alt="{{alt:fuite}}" class="wp-image-{{id:fuite}}"/><figcaption class="wp-element-caption">{{legende:fuite}}</figcaption></figure>
-<!-- /wp:image -->
-</div>
-<!-- /wp:column -->
-<!-- wp:column {"verticalAlignment":"center","width":"50%"} -->
-<div class="wp-block-column is-vertically-aligned-center" style="flex-basis:50%">
-<!-- wp:paragraph {"className":"is-style-etiquette"} -->
-<p class="is-style-etiquette">01 — Dépannage</p>
-<!-- /wp:paragraph -->
-<!-- wp:heading {"className":"is-style-filet"} -->
-<h2 class="wp-block-heading is-style-filet">Dépannage et fuites</h2>
+<!-- wp:group {"align":"full","className":"socle-ev-services","layout":{"type":"constrained"}} -->
+<div class="wp-block-group alignfull socle-ev-services">
+<!-- wp:group {"anchor":"depannage","align":"wide","className":"socle-service socle-ev-service","layout":{"type":"default"}} -->
+<div id="depannage" class="wp-block-group alignwide socle-service socle-ev-service">
+<!-- wp:group {"className":"socle-ev-service__texte","layout":{"type":"default"}} -->
+<div class="wp-block-group socle-ev-service__texte">
+<!-- wp:heading -->
+<h2 class="wp-block-heading">Dépannage et fuites</h2>
 <!-- /wp:heading -->
 <!-- wp:paragraph -->
-<p>Une fuite, un WC bouché, plus d’eau chaude ? Nous intervenons <strong>sous 24 h</strong> dans toute la zone, 7 jours sur 7 pour les urgences.</p>
+<p>Une fuite, un WC bouché, plus d’eau chaude ? Nous intervenons <strong>sous 24 h</strong> dans toute la zone, 7 jours sur 7 pour les urgences. Le prix est annoncé avant de réparer.</p>
 <!-- /wp:paragraph -->
-<!-- wp:paragraph -->
-<p>Sur place, nous cherchons la cause avant de réparer, et nous <strong>annonçons le prix avant d’intervenir</strong>.</p>
-<!-- /wp:paragraph -->
-<!-- wp:list {"className":"is-style-coches socle-coches-2col"} -->
-<ul class="wp-block-list is-style-coches socle-coches-2col">
-<!-- wp:list-item -->
+<!-- wp:list {"className":"is-style-coches"} -->
+<ul class="wp-block-list is-style-coches"><!-- wp:list-item -->
 <li>Recherche et réparation de fuite</li>
 <!-- /wp:list-item -->
 <!-- wp:list-item -->
 <li>Débouchage de canalisations et de WC</li>
 <!-- /wp:list-item -->
 <!-- wp:list-item -->
-<li>Dépannage de chauffe-eau et de chaudière</li>
+<li>Chauffe-eau et chaudière en panne</li>
 <!-- /wp:list-item -->
 <!-- wp:list-item -->
-<li>Robinetterie et mécanismes de chasse</li>
-<!-- /wp:list-item -->
-</ul>
+<li>Robinets et chasses d’eau</li>
+<!-- /wp:list-item --></ul>
 <!-- /wp:list -->
 <!-- wp:buttons -->
-<div class="wp-block-buttons">
-<!-- wp:button {"className":"socle-appel","metadata":{"bindings":{"url":{"source":"socle/infos","args":{"key":"telephone_lien"}}}}} -->
+<div class="wp-block-buttons"><!-- wp:button {"className":"socle-appel","metadata":{"bindings":{"url":{"source":"socle/infos","args":{"key":"telephone_lien"}}}}} -->
 <div class="wp-block-button socle-appel"><a class="wp-block-button__link wp-element-button" href="#">Appeler pour une urgence</a></div>
-<!-- /wp:button -->
-</div>
+<!-- /wp:button --></div>
 <!-- /wp:buttons -->
 </div>
-<!-- /wp:column -->
-</div>
-<!-- /wp:columns -->
-</div>
 <!-- /wp:group -->
-
-<!-- wp:group {"anchor":"chauffage","align":"wide","className":"socle-service","layout":{"type":"default"}} -->
-<div id="chauffage" class="wp-block-group alignwide socle-service">
-<!-- wp:columns {"verticalAlignment":"center","align":"wide","className":"socle-media-texte socle-media-texte--inverse","style":{"spacing":{"blockGap":{"left":"var:preset|spacing|60"}}}} -->
-<div class="wp-block-columns alignwide are-vertically-aligned-center socle-media-texte socle-media-texte--inverse">
-<!-- wp:column {"verticalAlignment":"center","width":"50%","className":"socle-media-texte__visuel"} -->
-<div class="wp-block-column is-vertically-aligned-center socle-media-texte__visuel" style="flex-basis:50%">
-<!-- wp:image {"id":{{id:chauffage}},"sizeSlug":"large","linkDestination":"none"} -->
-<figure class="wp-block-image size-large"><img src="{{image:chauffage}}" alt="{{alt:chauffage}}" class="wp-image-{{id:chauffage}}"/><figcaption class="wp-element-caption">{{legende:chauffage}}</figcaption></figure>
+<!-- wp:group {"className":"socle-ev-service__photo","layout":{"type":"default"}} -->
+<div class="wp-block-group socle-ev-service__photo">
+<!-- wp:image {"id":{{id:fuite}},"sizeSlug":"large","linkDestination":"none"} -->
+<figure class="wp-block-image size-large"><img src="{{image:fuite}}" alt="{{alt:fuite}}" class="wp-image-{{id:fuite}}"/><figcaption class="wp-element-caption">{{legende:fuite}}</figcaption></figure>
 <!-- /wp:image -->
 </div>
-<!-- /wp:column -->
-<!-- wp:column {"verticalAlignment":"center","width":"50%"} -->
-<div class="wp-block-column is-vertically-aligned-center" style="flex-basis:50%">
-<!-- wp:paragraph {"className":"is-style-etiquette"} -->
-<p class="is-style-etiquette">02 — Chauffage</p>
-<!-- /wp:paragraph -->
-<!-- wp:heading {"className":"is-style-filet"} -->
-<h2 class="wp-block-heading is-style-filet">Chauffage et pompes à chaleur</h2>
+<!-- /wp:group -->
+</div>
+<!-- /wp:group -->
+<!-- wp:group {"anchor":"chauffage","align":"wide","className":"socle-service socle-ev-service","layout":{"type":"default"}} -->
+<div id="chauffage" class="wp-block-group alignwide socle-service socle-ev-service">
+<!-- wp:group {"className":"socle-ev-service__texte","layout":{"type":"default"}} -->
+<div class="wp-block-group socle-ev-service__texte">
+<!-- wp:heading -->
+<h2 class="wp-block-heading">Chauffage et pompes à chaleur</h2>
 <!-- /wp:heading -->
 <!-- wp:paragraph -->
-<p>Remplacer une vieille chaudière, passer à la pompe à chaleur, entretenir son installation : nous vous conseillons <strong>la solution adaptée à votre logement et à votre budget</strong>, aides comprises.</p>
+<p>Remplacer une vieille chaudière, passer à la pompe à chaleur, entretenir l’installation : nous cherchons <strong>la solution adaptée à votre logement et à votre budget</strong>, aides comprises.</p>
 <!-- /wp:paragraph -->
-<!-- wp:list {"className":"is-style-coches socle-coches-2col"} -->
-<ul class="wp-block-list is-style-coches socle-coches-2col">
-<!-- wp:list-item -->
+<!-- wp:list {"className":"is-style-coches"} -->
+<ul class="wp-block-list is-style-coches"><!-- wp:list-item -->
 <li>Pompes à chaleur air-eau</li>
 <!-- /wp:list-item -->
 <!-- wp:list-item -->
@@ -142,44 +110,34 @@
 <!-- /wp:list-item -->
 <!-- wp:list-item -->
 <li>Entretien annuel obligatoire</li>
-<!-- /wp:list-item -->
-</ul>
+<!-- /wp:list-item --></ul>
 <!-- /wp:list -->
 <!-- wp:paragraph {"className":"socle-lien-fleche"} -->
-<p class="socle-lien-fleche"><a href="/prestations/pompe-a-chaleur/">Tout savoir sur l’installation d’une pompe à chaleur</a></p>
+<p class="socle-lien-fleche"><a href="/prestations/pompe-a-chaleur/">Tout savoir sur la pompe à chaleur</a></p>
 <!-- /wp:paragraph -->
-</div>
-<!-- /wp:column -->
-</div>
-<!-- /wp:columns -->
 </div>
 <!-- /wp:group -->
-
-<!-- wp:group {"anchor":"salles-de-bains","align":"wide","className":"socle-service","layout":{"type":"default"}} -->
-<div id="salles-de-bains" class="wp-block-group alignwide socle-service">
-<!-- wp:columns {"verticalAlignment":"center","align":"wide","className":"socle-media-texte","style":{"spacing":{"blockGap":{"left":"var:preset|spacing|60"}}}} -->
-<div class="wp-block-columns alignwide are-vertically-aligned-center socle-media-texte">
-<!-- wp:column {"verticalAlignment":"center","width":"50%","className":"socle-media-texte__visuel"} -->
-<div class="wp-block-column is-vertically-aligned-center socle-media-texte__visuel" style="flex-basis:50%">
-<!-- wp:image {"id":{{id:sdb-apres}},"sizeSlug":"large","linkDestination":"none"} -->
-<figure class="wp-block-image size-large"><img src="{{image:sdb-apres}}" alt="{{alt:sdb-apres}}" class="wp-image-{{id:sdb-apres}}"/><figcaption class="wp-element-caption">{{legende:sdb-apres}}</figcaption></figure>
+<!-- wp:group {"className":"socle-ev-service__photo","layout":{"type":"default"}} -->
+<div class="wp-block-group socle-ev-service__photo">
+<!-- wp:image {"id":{{id:chauffage}},"sizeSlug":"large","linkDestination":"none"} -->
+<figure class="wp-block-image size-large"><img src="{{image:chauffage}}" alt="{{alt:chauffage}}" class="wp-image-{{id:chauffage}}"/><figcaption class="wp-element-caption">{{legende:chauffage}}</figcaption></figure>
 <!-- /wp:image -->
 </div>
-<!-- /wp:column -->
-<!-- wp:column {"verticalAlignment":"center","width":"50%"} -->
-<div class="wp-block-column is-vertically-aligned-center" style="flex-basis:50%">
-<!-- wp:paragraph {"className":"is-style-etiquette"} -->
-<p class="is-style-etiquette">03 — Salles de bains</p>
-<!-- /wp:paragraph -->
-<!-- wp:heading {"className":"is-style-filet"} -->
-<h2 class="wp-block-heading is-style-filet">Salles de bains</h2>
+<!-- /wp:group -->
+</div>
+<!-- /wp:group -->
+<!-- wp:group {"anchor":"salles-de-bains","align":"wide","className":"socle-service socle-ev-service","layout":{"type":"default"}} -->
+<div id="salles-de-bains" class="wp-block-group alignwide socle-service socle-ev-service">
+<!-- wp:group {"className":"socle-ev-service__texte","layout":{"type":"default"}} -->
+<div class="wp-block-group socle-ev-service__texte">
+<!-- wp:heading -->
+<h2 class="wp-block-heading">Salles de bains</h2>
 <!-- /wp:heading -->
 <!-- wp:paragraph -->
-<p>De la simple douche à l’italienne à la rénovation complète, nous coordonnons le chantier de bout en bout, avec <strong>un planning annoncé dès le devis</strong>.</p>
+<p>De la douche à l’italienne à la rénovation complète, nous coordonnons le chantier de bout en bout, avec <strong>un planning annoncé dès le devis</strong>.</p>
 <!-- /wp:paragraph -->
-<!-- wp:list {"className":"is-style-coches socle-coches-2col"} -->
-<ul class="wp-block-list is-style-coches socle-coches-2col">
-<!-- wp:list-item -->
+<!-- wp:list {"className":"is-style-coches"} -->
+<ul class="wp-block-list is-style-coches"><!-- wp:list-item -->
 <li>Douche à l’italienne</li>
 <!-- /wp:list-item -->
 <!-- wp:list-item -->
@@ -190,41 +148,46 @@
 <!-- /wp:list-item -->
 <!-- wp:list-item -->
 <li>Baignoire remplacée par une douche</li>
-<!-- /wp:list-item -->
-</ul>
+<!-- /wp:list-item --></ul>
 <!-- /wp:list -->
 <!-- wp:paragraph {"className":"socle-lien-fleche"} -->
 <p class="socle-lien-fleche"><a href="/realisations/salle-de-bains-des-annees-70-renovee-de-a-a-z/">Voir une rénovation avant / après</a></p>
 <!-- /wp:paragraph -->
 </div>
-<!-- /wp:column -->
+<!-- /wp:group -->
+<!-- wp:group {"className":"socle-ev-service__photo","layout":{"type":"default"}} -->
+<div class="wp-block-group socle-ev-service__photo">
+<!-- wp:image {"id":{{id:sdb-apres}},"sizeSlug":"large","linkDestination":"none"} -->
+<figure class="wp-block-image size-large"><img src="{{image:sdb-apres}}" alt="{{alt:sdb-apres}}" class="wp-image-{{id:sdb-apres}}"/><figcaption class="wp-element-caption">{{legende:sdb-apres}}</figcaption></figure>
+<!-- /wp:image -->
 </div>
-<!-- /wp:columns -->
+<!-- /wp:group -->
 </div>
 <!-- /wp:group -->
 </div>
 <!-- /wp:group -->
 
-<!-- wp:group {"align":"full","className":"is-style-section-claire","style":{"spacing":{"padding":{"top":"var:preset|spacing|60","bottom":"var:preset|spacing|60"}}},"layout":{"type":"constrained"}} -->
-<div class="wp-block-group alignfull is-style-section-claire" style="padding-top:var(--wp--preset--spacing--60);padding-bottom:var(--wp--preset--spacing--60)">
-<!-- wp:paragraph {"align":"center","className":"is-style-etiquette"} -->
-<p class="has-text-align-center is-style-etiquette">En 3 étapes</p>
-<!-- /wp:paragraph -->
-<!-- wp:heading {"textAlign":"center","className":"is-style-filet"} -->
-<h2 class="wp-block-heading has-text-align-center is-style-filet">Comment ça se passe</h2>
+<!-- wp:group {"align":"full","className":"socle-ev-pale socle-ev-etapes","layout":{"type":"constrained"}} -->
+<div class="wp-block-group alignfull socle-ev-pale socle-ev-etapes">
+<!-- wp:group {"align":"wide","className":"socle-ev-ouverture","layout":{"type":"default"}} -->
+<div class="wp-block-group alignwide socle-ev-ouverture">
+<!-- wp:heading -->
+<h2 class="wp-block-heading">Comment ça se passe</h2>
 <!-- /wp:heading -->
-<!-- wp:columns {"align":"wide","className":"socle-etapes","style":{"spacing":{"blockGap":{"left":"var:preset|spacing|40"},"margin":{"top":"var:preset|spacing|50"}}}} -->
-<div class="wp-block-columns alignwide socle-etapes" style="margin-top:var(--wp--preset--spacing--50)">
+</div>
+<!-- /wp:group -->
+<!-- wp:columns {"align":"wide","className":"socle-etapes"} -->
+<div class="wp-block-columns alignwide socle-etapes">
 <!-- wp:column -->
 <div class="wp-block-column">
 <!-- wp:paragraph {"className":"socle-etape__numero"} -->
 <p class="socle-etape__numero">1</p>
 <!-- /wp:paragraph -->
 <!-- wp:heading {"level":3} -->
-<h3 class="wp-block-heading">Vous appelez ou demandez un devis</h3>
+<h3 class="wp-block-heading">Vous nous appelez</h3>
 <!-- /wp:heading -->
 <!-- wp:paragraph -->
-<p>Nous posons les bonnes questions pour comprendre votre besoin, même par téléphone.</p>
+<p>Ou vous remplissez le formulaire. Nous posons les bonnes questions pour comprendre votre besoin.</p>
 <!-- /wp:paragraph -->
 </div>
 <!-- /wp:column -->
@@ -237,7 +200,7 @@
 <h3 class="wp-block-heading">Nous venons voir</h3>
 <!-- /wp:heading -->
 <!-- wp:paragraph -->
-<p>Visite gratuite pour les projets, puis devis écrit et détaillé sous 48 h.</p>
+<p>La visite est gratuite pour les projets. Le devis écrit et détaillé suit sous 48 h.</p>
 <!-- /wp:paragraph -->
 </div>
 <!-- /wp:column -->
@@ -250,7 +213,7 @@
 <h3 class="wp-block-heading">Nous réalisons</h3>
 <!-- /wp:heading -->
 <!-- wp:paragraph -->
-<p>À la date convenue, chantier protégé et nettoyé, explications à la fin.</p>
+<p>À la date convenue. Le chantier est protégé, nettoyé, et tout est expliqué à la fin.</p>
 <!-- /wp:paragraph -->
 </div>
 <!-- /wp:column -->
@@ -259,104 +222,121 @@
 </div>
 <!-- /wp:group -->
 
-<!-- wp:group {"align":"full","backgroundColor":"base-2","style":{"spacing":{"padding":{"top":"var:preset|spacing|60","bottom":"var:preset|spacing|60"}}},"layout":{"type":"constrained"}} -->
-<div class="wp-block-group alignfull has-base-2-background-color has-background" style="padding-top:var(--wp--preset--spacing--60);padding-bottom:var(--wp--preset--spacing--60)">
-<!-- wp:columns {"align":"wide","style":{"spacing":{"blockGap":{"left":"var:preset|spacing|60"}}}} -->
-<div class="wp-block-columns alignwide">
-<!-- wp:column {"width":"38%"} -->
-<div class="wp-block-column" style="flex-basis:38%">
-<!-- wp:paragraph {"className":"is-style-etiquette"} -->
-<p class="is-style-etiquette">Questions fréquentes</p>
-<!-- /wp:paragraph -->
-<!-- wp:heading {"className":"is-style-filet"} -->
-<h2 class="wp-block-heading is-style-filet">Vos questions, nos réponses</h2>
+<!-- wp:group {"align":"full","layout":{"type":"constrained"}} -->
+<div class="wp-block-group alignfull">
+<!-- wp:group {"align":"wide","className":"socle-ev-duo","layout":{"type":"default"}} -->
+<div class="wp-block-group alignwide socle-ev-duo">
+<!-- wp:group {"layout":{"type":"default"}} -->
+<div class="wp-block-group">
+<!-- wp:heading -->
+<h2 class="wp-block-heading">Vos questions, nos réponses</h2>
 <!-- /wp:heading -->
-<!-- wp:paragraph -->
-<p>Une autre question ? Le plus simple est de nous appeler : nous vous répondons ou nous vous rappelons dans la journée.</p>
+<!-- wp:paragraph {"className":"socle-chapeau"} -->
+<p class="socle-chapeau">Une autre question ? Appelez-nous : nous répondons ou nous rappelons dans la journée.</p>
 <!-- /wp:paragraph -->
 <!-- wp:buttons -->
-<div class="wp-block-buttons">
-<!-- wp:button {"className":"socle-appel","metadata":{"bindings":{"url":{"source":"socle/infos","args":{"key":"telephone_lien"}}}}} -->
+<div class="wp-block-buttons"><!-- wp:button {"className":"socle-appel","metadata":{"bindings":{"url":{"source":"socle/infos","args":{"key":"telephone_lien"}}}}} -->
 <div class="wp-block-button socle-appel"><a class="wp-block-button__link wp-element-button" href="#">Nous appeler</a></div>
-<!-- /wp:button -->
-</div>
+<!-- /wp:button --></div>
 <!-- /wp:buttons -->
 </div>
-<!-- /wp:column -->
-<!-- wp:column {"width":"62%"} -->
-<div class="wp-block-column" style="flex-basis:62%">
-<!-- wp:group {"className":"socle-faq","layout":{"type":"constrained"}} -->
+<!-- /wp:group -->
+<!-- wp:group {"className":"socle-faq","layout":{"type":"default"}} -->
 <div class="wp-block-group socle-faq">
 <!-- wp:details -->
-<details class="wp-block-details"><summary>Le devis est-il gratuit ?</summary>
-<!-- wp:paragraph -->
+<details class="wp-block-details"><summary>Le devis est-il gratuit ?</summary><!-- wp:paragraph -->
 <p>Oui, pour tous les projets (chauffage, salle de bains). Pour un dépannage, le prix est annoncé sur place avant toute réparation.</p>
-<!-- /wp:paragraph -->
-</details>
+<!-- /wp:paragraph --></details>
 <!-- /wp:details -->
 <!-- wp:details -->
-<details class="wp-block-details"><summary>Intervenez-vous le week-end ?</summary>
-<!-- wp:paragraph -->
-<p>Oui, pour les urgences (fuite, plus de chauffage en hiver), 7 jours sur 7. Les chantiers planifiés ont lieu du lundi au vendredi.</p>
-<!-- /wp:paragraph -->
-</details>
+<details class="wp-block-details"><summary>Intervenez-vous le week-end ?</summary><!-- wp:paragraph -->
+<p>Oui, pour les urgences (fuite, plus de chauffage en hiver), 7 jours sur 7. Les chantiers planifiés ont lieu du lundi au vendredi.</p>
+<!-- /wp:paragraph --></details>
 <!-- /wp:details -->
 <!-- wp:details -->
-<details class="wp-block-details"><summary>Quelles garanties avez-vous ?</summary>
-<!-- wp:paragraph -->
+<details class="wp-block-details"><summary>Quelles garanties avez-vous ?</summary><!-- wp:paragraph -->
 <p>Garantie décennale et responsabilité civile professionnelle. L’attestation d’assurance est fournie avec le devis.</p>
-<!-- /wp:paragraph -->
-</details>
+<!-- /wp:paragraph --></details>
 <!-- /wp:details -->
 <!-- wp:details -->
-<details class="wp-block-details"><summary>Comment se passe le paiement ?</summary>
-<!-- wp:paragraph -->
-<p>Acompte de 30 % à la commande pour les chantiers, solde à la fin. Chèque, virement ou carte bancaire.</p>
-<!-- /wp:paragraph -->
-</details>
+<details class="wp-block-details"><summary>Comment se passe le paiement ?</summary><!-- wp:paragraph -->
+<p>Acompte de 30 % à la commande pour les chantiers, solde à la fin. Chèque, virement ou carte bancaire.</p>
+<!-- /wp:paragraph --></details>
 <!-- /wp:details -->
 </div>
 <!-- /wp:group -->
+</div>
+<!-- /wp:group -->
+</div>
+<!-- /wp:group -->
+
+<!-- wp:group {"align":"full","className":"socle-ev-pale socle-marques","layout":{"type":"constrained"}} -->
+<div class="wp-block-group alignfull socle-ev-pale socle-marques">
+<!-- wp:group {"align":"wide","className":"socle-ev-ouverture","layout":{"type":"default"}} -->
+<div class="wp-block-group alignwide socle-ev-ouverture">
+<!-- wp:heading -->
+<h2 class="wp-block-heading">Les marques que nous installons</h2>
+<!-- /wp:heading -->
+</div>
+<!-- /wp:group -->
+<!-- wp:columns {"align":"wide","className":"socle-ev-marques"} -->
+<div class="wp-block-columns alignwide socle-ev-marques">
+<!-- wp:column -->
+<div class="wp-block-column">
+<!-- wp:heading {"level":3} -->
+<h3 class="wp-block-heading">Pompes à chaleur et chaudières</h3>
+<!-- /wp:heading -->
+<!-- wp:paragraph -->
+<p>Atlantic, Daikin, Saunier Duval, De Dietrich</p>
+<!-- /wp:paragraph -->
+</div>
+<!-- /wp:column -->
+<!-- wp:column -->
+<div class="wp-block-column">
+<!-- wp:heading {"level":3} -->
+<h3 class="wp-block-heading">Chauffe-eau</h3>
+<!-- /wp:heading -->
+<!-- wp:paragraph -->
+<p>Thermor, Atlantic</p>
+<!-- /wp:paragraph -->
+</div>
+<!-- /wp:column -->
+<!-- wp:column -->
+<div class="wp-block-column">
+<!-- wp:heading {"level":3} -->
+<h3 class="wp-block-heading">Salle de bains</h3>
+<!-- /wp:heading -->
+<!-- wp:paragraph -->
+<p>Grohe, Hansgrohe, Jacob Delafon</p>
+<!-- /wp:paragraph -->
 </div>
 <!-- /wp:column -->
 </div>
 <!-- /wp:columns -->
-</div>
-<!-- /wp:group -->
-
-<!-- wp:group {"align":"full","className":"is-style-section-claire socle-marques","style":{"spacing":{"padding":{"top":"var:preset|spacing|60","bottom":"var:preset|spacing|60"}}},"layout":{"type":"constrained"}} -->
-<div class="wp-block-group alignfull is-style-section-claire socle-marques" style="padding-top:var(--wp--preset--spacing--60);padding-bottom:var(--wp--preset--spacing--60)">
-<!-- wp:heading {"textAlign":"center","className":"is-style-filet"} -->
-<h2 class="wp-block-heading has-text-align-center is-style-filet">Les marques que nous installons</h2>
-<!-- /wp:heading -->
-<!-- wp:paragraph {"align":"center"} -->
-<p class="has-text-align-center">Nous posons et entretenons les équipements des grandes marques du marché, choisis avec vous selon votre logement et votre budget.</p>
-<!-- /wp:paragraph -->
-<!-- wp:paragraph {"align":"center"} -->
-<p class="has-text-align-center"><strong>Pompes à chaleur et chaudières :</strong> Atlantic, Daikin, Saunier Duval, De Dietrich.<br><strong>Chauffe-eau :</strong> Thermor, Atlantic.<br><strong>Salle de bains :</strong> Grohe, Hansgrohe, Jacob Delafon.</p>
-<!-- /wp:paragraph -->
-<!-- wp:paragraph {"align":"center","className":"socle-marques__note"} -->
-<p class="has-text-align-center socle-marques__note">Exemple de démonstration : Cuivrance est fictive et n’a aucun lien avec ces marques, qui appartiennent à leurs propriétaires. Sur un vrai site, pas de logo sans accord écrit de la marque.</p>
-<!-- /wp:paragraph -->
-</div>
-<!-- /wp:group -->
-
-<!-- wp:group {"align":"full","className":"is-style-section-accent","style":{"spacing":{"padding":{"top":"var:preset|spacing|50","bottom":"var:preset|spacing|50"}}},"layout":{"type":"constrained"}} -->
-<div class="wp-block-group alignfull is-style-section-accent" style="padding-top:var(--wp--preset--spacing--50);padding-bottom:var(--wp--preset--spacing--50)">
-<!-- wp:group {"align":"wide","layout":{"type":"flex","flexWrap":"wrap","justifyContent":"space-between","verticalAlignment":"center"}} -->
+<!-- wp:group {"align":"wide","layout":{"type":"default"}} -->
 <div class="wp-block-group alignwide">
+<!-- wp:paragraph {"className":"socle-marques__note"} -->
+<p class="socle-marques__note">Exemple de démonstration : Cuivrance est fictive et n’a aucun lien avec ces marques, qui appartiennent à leurs propriétaires. Sur un vrai site, pas de logo sans accord écrit de la marque.</p>
+<!-- /wp:paragraph -->
+</div>
+<!-- /wp:group -->
+</div>
+<!-- /wp:group -->
+
+<!-- wp:group {"align":"full","className":"is-style-section-accent","layout":{"type":"constrained"}} -->
+<div class="wp-block-group alignfull is-style-section-accent">
+<!-- wp:group {"align":"wide","className":"socle-ev-fin","layout":{"type":"default"}} -->
+<div class="wp-block-group alignwide socle-ev-fin">
 <!-- wp:heading -->
 <h2 class="wp-block-heading">Un devis clair, sous 48 h.</h2>
 <!-- /wp:heading -->
 <!-- wp:buttons -->
-<div class="wp-block-buttons">
-<!-- wp:button -->
+<div class="wp-block-buttons"><!-- wp:button -->
 <div class="wp-block-button"><a class="wp-block-button__link wp-element-button" href="/devis/">Demander un devis</a></div>
 <!-- /wp:button -->
 <!-- wp:button {"className":"socle-appel is-style-outline","metadata":{"bindings":{"text":{"source":"socle/infos","args":{"key":"telephone"}},"url":{"source":"socle/infos","args":{"key":"telephone_lien"}}}}} -->
-<div class="wp-block-button socle-appel is-style-outline"><a class="wp-block-button__link wp-element-button" href="#">Appeler</a></div>
-<!-- /wp:button -->
-</div>
+<div class="wp-block-button socle-appel is-style-outline"><a class="wp-block-button__link wp-element-button" href="#">Téléphone</a></div>
+<!-- /wp:button --></div>
 <!-- /wp:buttons -->
 </div>
 <!-- /wp:group -->
