@@ -24,8 +24,10 @@ add_action(
 			return;
 		}
 		printf(
-			'<div class="socle-bandeau-demo" role="note">%s</div>',
-			esc_html__( 'Site de démonstration : entreprise, avis et réalisations fictifs.', 'socle-fonctions' )
+			'<div class="socle-bandeau-demo" role="note">%s <a href="%s">%s</a></div>',
+			esc_html__( 'Site de démonstration : entreprise, avis et réalisations fictifs.', 'socle-fonctions' ),
+			esc_url( apply_filters( 'socle_demo_lien_atelier', 'https://atenumis.fr/' ) ),
+			esc_html__( 'Créé par ATENUMIS', 'socle-fonctions' )
 		);
 	}
 );
@@ -51,7 +53,7 @@ add_action(
 		wp_enqueue_style( 'socle-demo' );
 		wp_add_inline_style(
 			'socle-demo',
-			'.socle-bandeau-demo{background:#111;color:#fff;text-align:center;font-size:.875rem;padding:.4rem 1rem}'
+			'.socle-bandeau-demo{background:#111;color:#fff;text-align:center;font-size:.875rem;padding:.4rem 1rem}.socle-bandeau-demo a{color:inherit;font-weight:600;white-space:nowrap}'
 		);
 	}
 );

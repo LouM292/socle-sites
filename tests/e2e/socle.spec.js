@@ -45,3 +45,45 @@ test( 'une adresse inconnue renvoie une vraie page 404', async ( { page } ) => {
 	expect( reponse.status() ).toBe( 404 );
 	await expect( page.locator( 'h1' ) ).toHaveText( 'Page introuvable' );
 } );
+
+test( 'page 404 : tous les liens proposés mènent à une page existante', async ( { page, request } ) => {
+	await page.goto( '/cette-page-n-existe-pas/' );
+	const liens = await page.locator( 'main a[href]:not([href^="tel:"])' ).evaluateAll( ( as ) => as.map( ( a ) => a.href ) );
+	expect( liens.length ).toBeGreaterThan( 1 );
+	for ( const lien of liens ) {
+		expect( ( await request.get( lien ) ).status(), lien ).toBe( 200 );
+	}
+} );
+
+test( 'aperçu de partage : titre, description et adresse sur l’accueil, photo sur une réalisation', async ( { page } ) => {
+	const balise = ( nom ) => page.locator( `meta[property="og:${ nom }"]` );
+	await page.goto( '/' );
+	await expect( balise( 'title' ) ).toHaveAttribute( 'content', /.{10,}/ );
+	await expect( balise( 'description' ) ).toHaveAttribute( 'content', /.{50,}/ );
+	await expect( balise( 'url' ) ).toHaveAttribute( 'content', /^https?:/ );
+	await page.goto( '/realisations/' );
+	await expect( page.locator( 'link[rel="canonical"]' ) ).toHaveCount( 1 );
+	await page.locator( '.socle-realisations h2 a' ).first().click();
+	await expect( balise( 'image' ) ).toHaveAttribute( 'content', /^https?:.+\.(webp|jpe?g|png)$/ );
+	await expect( page.locator( 'meta[name="description"]' ) ).toHaveAttribute( 'content', /.{50,}/ );
+} );
+
+// Toutes les pages et réalisations publiées, quelle que soit la démo : la liste vient du site lui-même.
+test( 'aucun message d’erreur PHP ni police « machine à écrire », sur aucune page', async ( { page, request } ) => {
+	test.setTimeout( 120000 );
+	const adresses = [ '/realisations/', '/page-qui-n-existe-pas/' ];
+	for ( const type of [ 'pages', 'realisation' ] ) {
+		const reponse = await request.get( `/?rest_route=/wp/v2/${ type }&per_page=100&_fields=link` );
+		expect( reponse.ok(), type ).toBe( true );
+		adresses.push( ...( await reponse.json() ).map( ( { link } ) => new URL( link ).pathname ) );
+	}
+	for ( const adresse of adresses ) {
+		// Visible seulement si le site affiche les erreurs (WP_DEBUG_DISPLAY), comme dans Studio.
+		const html = await ( await page.goto( adresse, { waitUntil: 'domcontentloaded' } ) ).text();
+		expect( html.match( /(Warning|Notice|Deprecated|(Fatal|Parse) error)(<\/b>)?: .{0,300}/ )?.[ 0 ], adresse ).toBeUndefined();
+		const fautifs = await page.evaluate( () => [ ...document.querySelectorAll( 'body, body *' ) ]
+			.filter( ( e ) => /mono|consolas|courier/i.test( getComputedStyle( e ).fontFamily ) )
+			.map( ( e ) => `${ e.tagName } ${ e.getAttribute( 'class' ) }` ) );
+		expect( fautifs, adresse ).toEqual( [] );
+	}
+} );
