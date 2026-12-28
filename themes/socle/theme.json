@@ -39,7 +39,7 @@
         {
           "slug": "technique",
           "name": "Étiquettes",
-          "fontFamily": "ui-monospace, Consolas, \"Liberation Mono\", monospace"
+          "fontFamily": "system-ui, -apple-system, \"Segoe UI\", Roboto, \"Helvetica Neue\", Arial, sans-serif"
         }
       ],
       "fontSizes": [
