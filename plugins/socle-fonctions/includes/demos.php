@@ -101,7 +101,7 @@ function socle_demo_config( $demo = null ) {
 			),
 			'realisations'            => array(
 				array( 'Cuivrance, plombier-chauffagiste', 'Démo · Plombier-chauffagiste · 8 pages', 'cuivrance-accueil', 'Un site pensé pour l’urgence : le numéro toujours visible, un bouton d’appel fixe sur téléphone, un formulaire de devis qui pose les bonnes questions, la carte des communes desservies et des réalisations avec avant / après.', '', array( 'cuivrance-mobile', 'cuivrance-devis' ) ),
-				array( 'Feuillance, paysagiste', 'Démo · Paysagiste · 7 pages', 'feuillance-accueil', 'Un site qui montre les jardins avant d’en parler : grandes photos, savoir-faire présentés en cartes, réalisations qui défilent, calendrier des saisons pour l’entretien et formulaire de projet.', '', array( 'feuillance-mobile', 'feuillance-jardin' ) ),
+				array( 'Feuillance, paysagiste', 'Démo · Paysagiste · 7 pages', 'feuillance-accueil', 'Un site qui montre les jardins avant d’en parler : grandes photos, plan de jardin dessiné qui présente les six savoir-faire, réalisations récentes, calendrier des saisons pour l’entretien et formulaire de projet.', '', array( 'feuillance-mobile', 'feuillance-jardin' ) ),
 			),
 			'menu'                    => array(
 				array( 'Sites internet', 'sites-internet' ),
@@ -137,7 +137,7 @@ function socle_demo_config( $demo = null ) {
 			'image_partage'           => 'partage',
 			// Titre du bandeau « devis » des fiches réalisation, en accord avec la méthode en quatre étapes.
 			'promesse_devis'          => 'Une visite gratuite, puis un prix ferme.',
-			'identite'                => 'mineral',
+			'identite'                => 'bocage',
 			'description_realisation' => 'Jardins, terrasses, allées et murets construits autour de Brest (réalisations fictives de démonstration).',
 			'accueil'                 => 'accueil',
 			'confidentialite'         => 'confidentialite',
@@ -151,13 +151,14 @@ function socle_demo_config( $demo = null ) {
 				array( 'confidentialite', 'Politique de confidentialité', '', '' ),
 			),
 			'realisations'            => array(
-				array( 'Allée de pas japonais dans le gravier', 'Gouesnou · Allée', 'pas-japonais', 'Une allée de vingt mètres entre le portail et la maison : dalles de schiste posées sur lit de sable, gravier concassé et bordures acier invisibles. Quatre jours de chantier.' ),
-				array( 'Jardin d’ombre et dalles flottantes', 'Brest · Jardin d’ombre', 'dalles', 'Une cour de ville sans soleil l’après-midi : fougères, hostas et dalles de béton grand format qui semblent posées sur la mousse.' ),
-				array( 'Escalier de granit entre deux murets fleuris', 'Plougastel-Daoulas · Maçonnerie paysagère', 'escalier', 'Un talus impossible à tondre transformé en escalier de granit de réemploi, tenu par deux murets plantés de vivaces.' ),
+				array( 'Allée de dalles entre les hortensias', 'Plouzané · Allée', 'allee', 'Une allée de vingt mètres entre le portail et la maison : dalles irrégulières posées sur lit de sable, joints enherbés et hortensias bleus sur toute la longueur. Quatre jours de chantier.' ),
 				array( 'Bassin naturel et cascade', 'Guipavas · Bassin', 'bassin', 'Un bassin de 6 m² alimenté par l’eau de pluie du toit, avec une cascade en pierres du pays et des plantes de berge qui filtrent l’eau.' ),
-				array( 'Terrasse en bois de pays', 'Le Relecq-Kerhuon · Terrasse', 'terrasse', 'Terrasse de 28 m² en douglas non traité sur plots réglables, prolongée par un massif de graminées pour cacher la clôture.' ),
-				array( 'Massifs de vivaces et graminées en façade', 'Landerneau · Plantations', 'massifs', 'Une pelouse de façade remplacée par des massifs secs : graminées, sauges et arbustes persistants, arrosage goutte-à-goutte enterré.' ),
-				array( 'Éclairage basse tension d’un jardin de ville', 'Brest · Lumière', 'eclairage', 'Spots encastrés, guirlande sur la pergola et balisage des marches : le jardin devient une pièce de plus le soir.' ),
+				array( 'Terrasse en bois face au jardin', 'Le Relecq-Kerhuon · Terrasse', 'terrasse', 'Une terrasse de 28 m² en bois, abritée sous l’avancée du toit, avec une haie basse pour garder la vue et couper le vent.' ),
+				array( 'Passage d’ombre en dalles et hostas', 'Brest · Jardin de ville', 'cour', 'Un passage étroit où rien ne poussait : dalles de pierre posées dans la mousse, hostas et feuillages pourpres le long du mur.' ),
+				array( 'Hortensias au pied d’un porche', 'Landerneau · Plantations', 'hortensias', 'Un massif d’hortensias et une vigne vierge pour accompagner l’entrée d’une maison en pierre, avec un arrosage goutte-à-goutte enterré.' ),
+				array( 'Escalier de granit dans un talus', 'Plougastel-Daoulas · Escalier', 'escalier', 'Un talus impossible à tondre transformé en escalier de granit de réemploi, bordé d’arbustes persistants et de lavandes. Une semaine de chantier.' ),
+				array( 'Maison de pierre, muret et agapanthes', 'Gouesnou · Jardin complet', 'heros', 'Un jardin de façade entièrement repris : muret de pierre remonté à la main, terre renouvelée, agapanthes et hortensias qui fleurissent tout l’été. Trois semaines de chantier.' ),
+				array( 'Éclairage d’un jardin de ville', 'Brest · Lumière', 'eclairage', 'Spots encastrés, guirlande lumineuse et balisage des bordures : le jardin devient une pièce de plus le soir.' ),
 			),
 			'menu'                    => array(
 				array( 'Créer', 'creer-un-jardin' ),
