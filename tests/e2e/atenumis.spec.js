@@ -59,6 +59,14 @@ test.describe( 'Pages du site ATENUMIS', () => {
 		}
 	} );
 
+	test( 'sites internet : les six contrôles et la question « le faire moi-même »', async ( { page } ) => {
+		await page.goto( '/sites-internet/' );
+		await expect( page.getByRole( 'heading', { level: 2, name: /Contrôlé avant/ } ) ).toBeVisible();
+		await expect( page.locator( '.socle-pr-engagements h3' ) ).toHaveCount( 6 );
+		await page.getByText( 'Pourquoi ne pas faire mon site moi-même ?' ).click();
+		await expect( page.getByText( /C’est ce travail que vous nous confiez/ ) ).toBeVisible();
+	} );
+
 	test( 'menu principal : les six rubriques et le bouton devis', async ( { page, isMobile } ) => {
 		test.skip( isMobile, 'Menu replié sur mobile.' );
 		await page.goto( '/' );
