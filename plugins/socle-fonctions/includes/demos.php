@@ -73,7 +73,7 @@ function socle_demo_config( $demo = null ) {
 				'code_postal' => '',
 				'ville'       => '',
 				'horaires'    => 'Sur rendez-vous, en visio ou chez vous',
-				'zone'        => 'Pays de Brest, et partout en France à distance',
+				'zone'        => 'Toute la France',
 				'siret'       => '',
 				'exploitant'  => '',
 			),
