@@ -1,0 +1,274 @@
+/*
+ * Identité « Bocage » (démo paysagiste Feuillance) : vert feuillage, bleu hortensia, blanc.
+ * Chargée seulement quand cette identité est active (voir functions.php).
+ * Signature : la forme en feuille (deux coins opposés très arrondis, deux coins vifs),
+ * reprise par les photos, les cartes, les boutons et le plan de jardin.
+ */
+
+body {
+	--bocage-feuille: 2.25rem .3rem 2.25rem .3rem;
+	--bocage-grande-feuille: clamp(5rem, 15vw, 13rem) .4rem clamp(5rem, 15vw, 13rem) .4rem;
+	--bocage-hortensia: var(--wp--custom--hortensia);
+	--bocage-pousse: var(--wp--custom--pousse);
+}
+
+/* Bandes de couleur, en plus des sections claire et sombre du socle. */
+.socle-bande-pousse { background: var(--bocage-pousse); }
+
+/* Étiquettes : simples lignes de texte, jamais en capitales. */
+.is-style-etiquette {
+	font-family: var(--wp--preset--font-family--texte); font-size: 1rem; font-weight: 500; letter-spacing: 0; text-transform: none;
+	color: var(--socle-discret);
+}
+.socle-mention { font-size: .9rem; }
+
+/* Titres : les photos portent la couleur, le mot marqué prend le vert feuillage. */
+.socle-titre-geant { font-size: clamp(2.75rem, 5.9vw, 5.6rem); line-height: .98; letter-spacing: -.035em; }
+.socle-titre-page { margin-top: .5rem; font-size: clamp(3rem, 7vw, 6.5rem); line-height: .96; letter-spacing: -.04em; }
+.socle-titre-grand { letter-spacing: -.03em; }
+:is(.socle-titre-geant, .socle-titre-grand, .socle-titre-page) mark { position: static; padding: 0; background: none; color: var(--wp--preset--color--accent); }
+.socle-chapeau { font-size: clamp(1.15rem, 1.5vw, 1.35rem); text-wrap: pretty; }
+
+/* Bandeau de démonstration. */
+body .socle-bandeau-demo { background: var(--wp--preset--color--contrast); color: var(--wp--preset--color--base); font-size: .85rem; letter-spacing: 0; text-transform: none; }
+
+/* En-tête : collant, une feuille devant le nom. */
+.wp-block-template-part:has(> .socle-entete) { position: sticky; top: 0; z-index: 20; }
+.socle-entete { background: var(--wp--preset--color--base); padding-block: .9rem !important; }
+.socle-entete .wp-block-site-tagline { display: none; }
+.socle-entete .wp-block-site-title a { display: inline-flex; align-items: center; gap: .4rem; }
+.socle-entete .wp-block-site-title a::before { content: ""; width: .82em; height: .82em; border-radius: 100% 0; background: linear-gradient(135deg, transparent 47%, var(--wp--preset--color--base) 47% 53%, transparent 53%) var(--wp--preset--color--accent); transform: rotate(90deg); }
+.socle-entete .wp-block-navigation { gap: 1.9rem; }
+.socle-entete .wp-block-navigation a { text-decoration: none; }
+.socle-entete .wp-block-navigation a:hover, .socle-entete .wp-block-navigation .current-menu-item > a { text-decoration: underline; text-decoration-color: var(--wp--preset--color--accent); text-decoration-thickness: 2px; text-underline-offset: .5em; }
+.socle-entete .socle-appel .wp-element-button { padding: .65rem 1.25rem; }
+.wp-block-navigation__responsive-container.is-menu-open { background: var(--wp--preset--color--base) !important; color: var(--wp--preset--color--contrast) !important; }
+.wp-block-navigation__responsive-container.is-menu-open .wp-block-navigation__container { gap: 1.25rem; font-family: var(--wp--preset--font-family--titres); font-size: 1.9rem; font-weight: 600; }
+
+/* Boutons selon le fond. */
+.wp-block-button.is-style-outline > .wp-element-button { padding: calc(.95rem - 1.5px) 1.6rem; }
+.wp-block-button:not(.is-style-outline) > .wp-element-button:hover { background: var(--wp--preset--color--contrast); }
+.is-style-section-claire .wp-block-button:not(.is-style-outline) .wp-element-button { background: var(--wp--preset--color--accent); color: #fff; }
+.is-style-outline .wp-element-button:hover { background: var(--wp--preset--color--contrast) !important; border-color: var(--wp--preset--color--contrast) !important; color: #fff !important; }
+.socle-lien-fleche a { color: var(--wp--preset--color--accent); }
+
+/* ——— Accueil : titre sur fond uni, grande photo en feuille ——— */
+.socle-ouverture-jardin > .wp-block-columns { align-items: center !important; gap: clamp(2rem, 4vw, 4rem) !important; }
+.socle-ouverture-jardin__texte > * { margin-block: 0; }
+.socle-ouverture-jardin__texte > * + * { margin-top: 1.6rem; }
+.socle-ouverture-jardin__photos { position: relative; }
+.socle-ouverture-jardin__photos figure { margin: 0; }
+.socle-ouverture-jardin__photos .socle-ouverture-jardin__grande img { display: block; width: 100%; height: clamp(24rem, 76vh, 46rem); object-fit: cover; border-radius: var(--bocage-grande-feuille); }
+.socle-ouverture-jardin__photos .socle-ouverture-jardin__petite { position: absolute; left: clamp(-7rem, -7vw, -3rem); bottom: 1.5rem; width: clamp(8rem, 14vw, 13rem); }
+.socle-ouverture-jardin__petite img { display: block; width: 100%; aspect-ratio: 1; object-fit: cover; border: .6rem solid var(--wp--preset--color--base); border-radius: 0 100% 0 100%; box-sizing: border-box; }
+.socle-ouverture-jardin__petite figcaption { display: none; }
+.socle-ouverture-jardin figcaption { margin: .6rem 0 0; font-size: .8rem; text-align: right; color: var(--socle-discret); }
+@media (max-width: 781px) {
+	.socle-ouverture-jardin__photos .socle-ouverture-jardin__grande img { height: auto; aspect-ratio: 1; }
+	.socle-ouverture-jardin__photos .socle-ouverture-jardin__petite { left: -.5rem; bottom: 1rem; width: 8.5rem; }
+}
+.socle-atouts { gap: .6rem 1.5rem; font-size: 1rem; }
+.socle-atouts li::before { width: .8rem; height: .8rem; border-radius: 100% 0; background: var(--wp--preset--color--accent); transform: rotate(90deg); }
+
+/* ——— Plan de jardin : dessin à gauche, six savoir-faire à droite ——— */
+.socle-plan { align-items: center !important; }
+.socle-plan__dessin svg { display: block; width: 100%; height: auto; }
+.socle-plan__dessin text { font-family: var(--wp--preset--font-family--titres); }
+.socle-plan__dessin :is(.z, .r, .maison) { transition: opacity .25s ease, filter .25s ease; }
+.socle-plan__liste { list-style: none; margin: 0; padding: 0; counter-reset: plan; }
+.socle-plan__liste li { position: relative; margin: 0; padding: .95rem 1rem .95rem 4.7rem; color: var(--socle-discret); counter-increment: plan; border-radius: var(--bocage-feuille); transition: background-color .2s ease; }
+.socle-plan__liste li::before { content: counter(plan); position: absolute; left: 1rem; top: 1rem; display: grid; place-items: center; width: 2.6rem; height: 2.6rem; border-radius: 50% .2rem 50% .2rem; background: var(--wp--preset--color--contrast); color: #fff; font-family: var(--wp--preset--font-family--titres); font-weight: 700; font-size: 1.15rem; }
+.socle-plan__liste a { display: block; color: var(--wp--preset--color--contrast); font-family: var(--wp--preset--font-family--titres); font-size: 1.5rem; font-weight: 600; line-height: 1.2; letter-spacing: -.015em; text-decoration: none; }
+.socle-plan__liste a::after { content: ""; position: absolute; inset: 0; border-radius: inherit; }
+.socle-plan__liste li:is(:hover, :focus-within) { background: var(--bocage-pousse); }
+.socle-plan__liste li:is(:hover, :focus-within)::before { background: var(--wp--preset--color--accent); }
+@media (min-width: 782px) {
+	/* La zone survolée reste en couleur, le reste du plan s'efface. */
+	.socle-plan:has(li:is(:hover, :focus-within)) :is(.z, .r, .maison) { opacity: .16; }
+	.socle-plan:has(li:nth-child(1):is(:hover, :focus-within)) :is(.z1, .r1),
+	.socle-plan:has(li:nth-child(2):is(:hover, :focus-within)) :is(.z2, .r2),
+	.socle-plan:has(li:nth-child(3):is(:hover, :focus-within)) :is(.z3, .r3),
+	.socle-plan:has(li:nth-child(4):is(:hover, :focus-within)) :is(.z4, .r4),
+	.socle-plan:has(li:nth-child(5):is(:hover, :focus-within)) :is(.z5, .r5),
+	.socle-plan:has(li:nth-child(6):is(:hover, :focus-within)) :is(.z6, .r6) { opacity: 1; }
+}
+@media (max-width: 781px) {
+	.socle-plan__liste li { padding-inline: 3.7rem 0; }
+	.socle-plan__liste li::before { left: 0; }
+	.socle-plan__dessin { margin-inline: -.5rem; }
+}
+
+/* ——— Réalisations de l'accueil : une grande photo, quatre petites, légende sur fond blanc ——— */
+.socle-vitrine .wp-block-post-template { display: grid !important; grid-template-columns: repeat(4, 1fr); grid-auto-rows: clamp(15rem, 23vw, 21rem); gap: 1rem; margin: 0; padding: 0; }
+.socle-vitrine .wp-block-post { position: relative; margin: 0 !important; }
+.socle-vitrine .wp-block-post:first-child { grid-area: span 2 / span 2; }
+.socle-vitrine .wp-block-post-featured-image { height: 100%; margin: 0; overflow: hidden; border-radius: var(--bocage-feuille); }
+.socle-vitrine .wp-block-post:first-child .wp-block-post-featured-image { border-radius: clamp(4rem, 10vw, 9rem) .4rem 2.25rem .4rem; }
+.socle-vitrine .wp-block-post-featured-image :is(a, img) { display: block; width: 100%; height: 100% !important; object-fit: cover; }
+.socle-vitrine .wp-block-post-featured-image img { transition: transform .6s cubic-bezier(.2, .7, .2, 1); }
+.socle-vitrine .wp-block-post:hover img { transform: scale(1.04); }
+.socle-vitrine__legende { position: absolute; left: 0; bottom: 0; max-width: calc(100% - 1.5rem); padding: .8rem 1.1rem .7rem 0; background: var(--wp--preset--color--base-2); border-radius: 0 1.4rem 0 0; }
+.socle-vitrine__legende > * { margin: 0 !important; }
+.socle-vitrine__legende .wp-block-post-title { font-size: 1.08rem; line-height: 1.2; letter-spacing: -.01em; }
+.socle-vitrine .wp-block-post:first-child .wp-block-post-title { font-size: clamp(1.3rem, 2vw, 1.75rem); }
+.socle-vitrine__legende .wp-block-post-title a { color: inherit; text-decoration: none; }
+.socle-vitrine__legende .wp-block-post-title a:is(:hover, :focus-visible) { text-decoration: underline; text-underline-offset: .15em; }
+.socle-vitrine__legende .wp-block-post-excerpt { font-size: .9rem; }
+.socle-vitrine__legende .wp-block-post-excerpt__excerpt { margin: 0; }
+@media (max-width: 1000px) {
+	.socle-vitrine .wp-block-post-template { grid-template-columns: 1fr 1fr; grid-auto-rows: 19rem; }
+}
+@media (max-width: 599px) {
+	.socle-vitrine .wp-block-post-template { grid-template-columns: 1fr; grid-auto-rows: auto; gap: 1.75rem; }
+	.socle-vitrine .wp-block-post:first-child { grid-area: auto; }
+	.socle-vitrine .wp-block-post-featured-image { height: auto; }
+	.socle-vitrine .wp-block-post-featured-image img { aspect-ratio: 4 / 3; }
+	.socle-vitrine__legende { max-width: calc(100% - 3rem); }
+}
+
+/* Photos : une grande feuille. */
+.socle-photo-large img, .socle-photo-haute img, .socle-entete-page__visuel img { border-radius: clamp(4rem, 9vw, 8rem) .4rem clamp(4rem, 9vw, 8rem) .4rem; }
+.socle-photo-large img { aspect-ratio: 4 / 3; }
+
+/* ——— Méthode : une plante qui pousse, étape après étape ——— */
+.socle-methode { gap: 0 !important; }
+.socle-methode > .wp-block-column { padding: 0 1.5rem 0 0; border-radius: 0; background: none; }
+.socle-methode > .wp-block-column::before { content: ""; width: 7.5rem; height: 7.5rem; margin-bottom: 1rem; border-radius: 0; background: url(../illustrations/pousse-1.svg) left center / contain no-repeat; }
+.socle-methode > .wp-block-column:nth-child(2)::before { background-image: url(../illustrations/pousse-2.svg); }
+.socle-methode > .wp-block-column:nth-child(3)::before { background-image: url(../illustrations/pousse-3.svg); }
+.socle-methode > .wp-block-column:nth-child(4)::before { background-image: url(../illustrations/pousse-4.svg); }
+.socle-methode .is-style-etiquette { color: var(--wp--preset--color--accent); font-weight: 600; }
+.socle-methode h3 { margin-top: .25rem; font-size: 1.75rem; }
+@media (max-width: 781px) {
+	.socle-methode { gap: 1.75rem !important; }
+	.socle-methode > .wp-block-column { display: grid; grid-template-columns: 6rem 1fr; column-gap: 1.25rem; padding: 0; }
+	.socle-methode > .wp-block-column::before { grid-row: 1 / span 3; width: 6rem; height: 6rem; margin: 0; }
+}
+
+/* ——— Avis ——— */
+.socle-citation-geante { padding: 0; background: none; border-radius: 0; }
+.socle-citation-geante p { font-size: clamp(1.6rem, 2.9vw, 2.6rem); font-weight: 600; line-height: 1.16; letter-spacing: -.025em; text-wrap: pretty; }
+.socle-avis-cartes { gap: 1rem !important; }
+.socle-avis-cartes > .wp-block-column { padding: clamp(1.75rem, 3.5vw, 3rem); border-radius: var(--bocage-feuille); background: var(--bocage-pousse); }
+.socle-avis-cartes > .wp-block-column:nth-child(2) { background: var(--bocage-hortensia); --socle-discret: var(--wp--preset--color--contrast); }
+.socle-avis-cartes .socle-citation-geante p { font-size: clamp(1.4rem, 2vw, 1.8rem); }
+
+/* ——— Fin de page : panneau bleu hortensia ——— */
+.socle-grand-appel { padding-bottom: var(--wp--preset--spacing--60) !important; }
+.socle-grand-appel__panneau { position: relative; overflow: hidden; border-radius: clamp(4rem, 9vw, 8rem) .4rem clamp(4rem, 9vw, 8rem) .4rem; padding: clamp(2.5rem, 6vw, 5.5rem) clamp(1.75rem, 6vw, 5.5rem); background: var(--bocage-hortensia); color: var(--wp--preset--color--contrast); }
+.socle-grand-appel .is-style-etiquette { color: inherit; }
+.socle-grand-appel .socle-titre-grand { font-size: clamp(2.75rem, 6.5vw, 5.75rem); }
+.socle-grand-appel__panneau .wp-block-button:not(.socle-grand-appel__lien) .wp-element-button { background: var(--wp--preset--color--contrast); color: #fff; }
+.socle-grand-appel__panneau .wp-block-button:not(.socle-grand-appel__lien) .wp-element-button:hover { background: #fff; color: var(--wp--preset--color--contrast); }
+.is-style-section-accent:not(.socle-contact) { background: var(--bocage-hortensia); color: var(--wp--preset--color--contrast); }
+.is-style-section-accent:not(.socle-contact) .wp-block-button:not(.is-style-outline) .wp-element-button { background: var(--wp--preset--color--contrast); color: #fff; }
+
+/* Pied de page. */
+.socle-pied.has-background { background: var(--wp--custom--sombre--fond) !important; color: var(--wp--custom--sombre--texte); }
+.socle-pied a:not(.wp-element-button), .socle-pied :is(p, h2, h3, li) { color: inherit; }
+.socle-pied .wp-block-heading { font-size: 1.15rem !important; color: var(--bocage-hortensia) !important; }
+.socle-pied .socle-nom { font-family: var(--wp--preset--font-family--titres); font-size: 1.65rem !important; letter-spacing: -.03em; }
+.socle-pied .has-muted-color { color: var(--wp--custom--sombre--discret) !important; }
+.wp-block-buttons.socle-barre-mobile { background: var(--wp--preset--color--base-2); }
+.socle-barre-mobile .is-style-outline .wp-element-button { color: var(--wp--preset--color--contrast); border-color: var(--wp--preset--color--contrast); }
+
+/* ——— Pages intérieures ——— */
+.socle-entete-geant .socle-chapeau { margin-top: 1.5rem; }
+.socle-entete-geant .socle-photo-haute img { aspect-ratio: 1; }
+
+/* Ce que nous construisons : une photo par ouvrage. */
+.socle-ouvrages { gap: 3rem 1.5rem !important; }
+.socle-ouvrages > * { margin: 0 !important; scroll-margin-top: 7rem; }
+.socle-ouvrages .wp-block-image { margin: 0 0 1.1rem; }
+.socle-ouvrages .wp-block-image img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: var(--bocage-feuille); }
+.socle-ouvrages .wp-block-image figcaption { margin: .5rem 0 0; font-size: .78rem; text-align: left; color: var(--socle-discret); }
+.socle-ouvrages h3 { margin: 0 0 .4rem; font-size: 1.75rem; }
+.socle-ouvrages h3 + p { margin: 0; color: var(--socle-discret); }
+.socle-ouvrages > :target h3 { color: var(--wp--preset--color--accent); }
+
+/* Cartes : même forme de feuille partout. */
+:is(.socle-numerotes > *, .socle-formules > .wp-block-column, .socle-saisons > .wp-block-column, .socle-tarifs, .socle-carte-formulaire, .socle-contact) { border-radius: var(--bocage-feuille); box-shadow: none; }
+.socle-numerotes h3 { margin-top: 0; font-size: 1.5rem; }
+.socle-tarifs td { font-size: 1.1rem; }
+
+/* Formules d'entretien. */
+.socle-formules h3 { margin-bottom: .25rem !important; font-size: 2.1rem; }
+.socle-formules > .wp-block-column > .is-style-etiquette { margin-bottom: .25rem; }
+.socle-formules .socle-formule__prix { font-family: var(--wp--preset--font-family--titres); font-size: 1.6rem; }
+.socle-formules > .socle-formule--mise-en-avant { --wp--custom--etiquette: var(--bocage-hortensia); }
+.socle-formule--mise-en-avant .wp-block-button .wp-element-button { background: var(--bocage-hortensia) !important; color: var(--wp--preset--color--contrast) !important; }
+
+/* Saisons : une couleur du jardin par saison. */
+.socle-saisons { gap: .75rem !important; }
+.socle-saisons > .wp-block-column { --socle-discret: var(--wp--preset--color--contrast); padding: 2rem 1.75rem; }
+.socle-saisons > .wp-block-column:nth-child(1) { background: #dbe6f0; }
+.socle-saisons > .wp-block-column:nth-child(2) { background: var(--bocage-pousse); }
+.socle-saisons > .wp-block-column:nth-child(3) { background: var(--wp--custom--ajonc); }
+.socle-saisons > .wp-block-column:nth-child(4) { background: var(--wp--custom--bruyere); }
+.socle-saisons h3 { margin-top: .25rem; font-size: 2.1rem; }
+
+/* Chiffres. */
+.socle-chiffres-geants { gap: 2rem !important; }
+.socle-chiffres-geants > .wp-block-column { padding: 0; background: none; border-radius: 0; }
+.socle-chiffres-geants .socle-chiffre-geant { font-size: clamp(3.5rem, 8vw, 7rem); color: var(--wp--preset--color--accent); }
+
+/* Questions fréquentes. */
+.socle-faq { gap: 0; }
+.socle-faq .wp-block-details { margin: 0; padding: 0; border: 0; border-bottom: 1px solid var(--wp--custom--filet); border-radius: 0; background: none; }
+.socle-faq .wp-block-details summary { padding-block: 1.35rem; font-family: var(--wp--preset--font-family--titres); font-size: 1.4rem; font-weight: 600; }
+.socle-faq .wp-block-details summary::after { flex: none; color: var(--wp--preset--color--accent); font-size: 1.9rem; }
+.socle-faq .wp-block-details > :not(summary) { max-width: 42rem; margin: 0 0 1.5rem; color: var(--socle-discret); }
+
+/* Formulaire et coordonnées. */
+.socle-devis { --socle-devis-rayon: .8rem .2rem; }
+.socle-contact { background: var(--bocage-hortensia); color: var(--wp--preset--color--contrast); }
+.socle-contact__ligne { border-top-color: rgb(18 48 31 / .18); }
+.socle-contact [class*="socle-icone-"]::before { background: var(--wp--preset--color--contrast); }
+.socle-contact .socle-contact__libelle { font-size: .9rem; letter-spacing: 0; text-transform: none; opacity: 1; }
+.socle-contact__intro { opacity: 1; }
+@media (min-width: 782px) { .socle-colonne-contact > .socle-contact { top: 6.5rem; } }
+
+/* Zone. */
+.socle-zone svg { border-radius: clamp(3rem, 7vw, 6rem) .4rem clamp(3rem, 7vw, 6rem) .4rem; }
+.socle-zone__nom, .socle-zone__legende { letter-spacing: 0; text-transform: none; }
+.socle-zone__nom { font-size: 12.5px; font-weight: 500; }
+
+/* Réalisations : liste et fiche. */
+.socle-accroche .wp-block-query-title, .single-realisation .socle-accroche h1 { max-width: 18ch; }
+.single-realisation .socle-accroche .wp-block-post-title { font-size: clamp(2.5rem, 5.5vw, 4.75rem); }
+.socle-realisations .wp-block-post-template { gap: 2.5rem 1.5rem; }
+.socle-realisations .wp-block-post-featured-image img { aspect-ratio: 4 / 5 !important; border-radius: clamp(3rem, 6vw, 5rem) .4rem clamp(3rem, 6vw, 5rem) .4rem; }
+.socle-realisations .wp-block-post-title { margin-top: .15rem; font-family: var(--wp--preset--font-family--titres); font-size: 1.5rem; line-height: 1.15; letter-spacing: -.02em; }
+.socle-realisations .wp-block-post-excerpt { margin-top: 1rem; }
+.single-realisation main figure img { border-radius: clamp(3rem, 8vw, 7rem) .4rem clamp(3rem, 8vw, 7rem) .4rem !important; }
+
+/* ——— Mouvement : la photo d'accueil s'ouvre, les plantes du plan poussent ——— */
+@media (prefers-reduced-motion: no-preference) {
+	.socle-ouverture-jardin__grande img { animation: bocage-ouverture 1.1s cubic-bezier(.2, .7, .2, 1) both; }
+	.socle-ouverture-jardin__petite img { animation: bocage-pousse .8s .45s cubic-bezier(.2, .8, .2, 1.1) both; }
+	@supports (animation-timeline: view()) {
+		.socle-plan__dessin .pousse { transform-box: fill-box; transform-origin: center; animation: bocage-pousse linear both; animation-timeline: view(); animation-range: entry 10% cover 30%; }
+	}
+}
+@keyframes bocage-ouverture { from { clip-path: inset(12% 0 12% 22% round 13rem .4rem); } to { clip-path: inset(0 0 0 0 round 0); } }
+@keyframes bocage-pousse { from { transform: scale(0); } to { transform: scale(1); } }
+@media (prefers-reduced-motion: reduce) { .socle-vitrine .wp-block-post img { transition: none; }
+	.socle-vitrine .wp-block-post:hover img { transform: none; }
+	.socle-plan__dessin :is(.z, .r, .maison), .socle-plan__liste li { transition: none; } }
+
+/* Tête de section : titre et phrase, alignés à gauche. */
+.socle-tete { margin-bottom: clamp(2rem, 4vw, 3.5rem) !important; }
+.socle-tete > * { margin: 0; max-width: 20ch; }
+.socle-tete .socle-chapeau { margin-top: 1rem; max-width: 36rem; }
+.socle-numerotes { margin-top: 1.75rem !important; }
+@media (min-width: 782px) { .socle-entete .wp-block-navigation + .wp-block-buttons { margin-left: 1rem; } }
+.socle-formules .wp-block-buttons { padding-top: .75rem; }
+
+/* Grilles de photos : le nombre de colonnes suit la largeur de l'écran. */
+.socle-ouvrages { grid-template-columns: repeat(auto-fill, minmax(min(100%, 21rem), 1fr)) !important; }
+.socle-realisations .wp-block-post-template { grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr)) !important; }
+
+/* Page Votre projet : phrase d'introduction sur une largeur lisible. */
+.socle-entete-geant > .socle-chapeau { box-sizing: border-box; padding-right: max(0px, 100% - 40rem); }
+/* Liste des réalisations : l'étiquette répète le titre. */
+.post-type-archive-realisation .socle-accroche .is-style-etiquette { display: none; }
