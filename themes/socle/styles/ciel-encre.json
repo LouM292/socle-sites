@@ -8,7 +8,7 @@
         {
           "slug": "base",
           "name": "Fond (bleu ciel)",
-          "color": "#aec2e3"
+          "color": "#c5d5ee"
         },
         {
           "slug": "base-2",
@@ -39,12 +39,12 @@
     },
     "custom": {
       "carte": {
-        "mer": "#d5e1f2",
+        "mer": "#e1eaf7",
         "terre": "#ffffff",
         "limite": "#8fa6c8",
         "desservie": "#f3dcc8"
       },
-      "filet": "#8ca3c7",
+      "filet": "#9db2d4",
       "accentClair": "#1f3a5c",
       "etiquette": "#1f3a5c",
       "cuivre": "#c9834f",
@@ -94,25 +94,14 @@
         },
         {
           "slug": "technique",
-          "name": "Étiquettes (IBM Plex Mono)",
-          "fontFamily": "\"IBM Plex Mono\", ui-monospace, Consolas, monospace",
-          "fontFace": [
-            {
-              "fontFamily": "IBM Plex Mono",
-              "fontStyle": "normal",
-              "fontWeight": "500",
-              "fontDisplay": "swap",
-              "src": [
-                "file:./assets/fonts/ibm-plex-mono-500.woff2"
-              ]
-            }
-          ]
+          "name": "Étiquettes (Source Sans 3)",
+          "fontFamily": "\"Source Sans 3\", system-ui, -apple-system, \"Segoe UI\", Roboto, Arial, sans-serif"
         }
       ]
     }
   },
   "styles": {
-    "css": "h1,h2,h3,h4,.wp-block-site-title{font-stretch:112%}.socle-entete{border-bottom:1px solid var(--wp--custom--filet)}.socle-pied{border-top:3px solid var(--wp--custom--cuivre)}body .socle-bandeau-demo{background:var(--wp--preset--color--accent);color:var(--wp--preset--color--accent-contrast)}.has-technique-font-family{font-size:.75rem;letter-spacing:.12em;text-transform:uppercase}",
+    "css": "h1,h2,h3,h4,.wp-block-site-title{font-stretch:112%}.socle-entete{border-bottom:1px solid var(--wp--custom--filet)}.socle-pied{border-top:3px solid var(--wp--custom--cuivre)}body .socle-bandeau-demo{background:var(--wp--preset--color--accent);color:var(--wp--preset--color--accent-contrast)}.has-technique-font-family,.is-style-etiquette{font-size:.8125rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase}",
     "typography": {
       "fontFamily": "var:preset|font-family|texte",
       "lineHeight": "1.6"

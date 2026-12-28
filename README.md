@@ -21,7 +21,7 @@ Nom commercial de l'atelier : ATENUMIS. « Socle » reste le nom de code du dép
 
 Puis `studio wp --path "$env:USERPROFILE\Studio\demo-plombier" socle remplir-demo` pour les contenus de la démo, et `npm install` si `@axe-core/playwright` manque.
 
-## Ce qui existe (version 0.5.2)
+## Ce qui existe (version 0.5.3)
 
 - Fiche « Infos entreprise » (Réglages > Infos entreprise), modifiable par un compte Éditeur, affichée partout grâce aux liaisons de blocs (`socle/infos`).
 - Formulaire de devis qualifiant (bloc « Formulaire de devis ») : types de demande et précisions réglables, aide sous la description adaptable au métier (réglage « Aide »), contrôles côté serveur, messages d'erreur accessibles, anti-spam sans service tiers (champ piège, délai minimal, 5 envois par heure), demandes gardées dans le site (menu « Demandes ») et envoyées par e-mail, suppression automatique après 3 ans. Sortie vers un outil externe prévue mais désactivée (option `socle_devis_webhook`, action `socle_demande_enregistree`).
@@ -35,7 +35,7 @@ Puis `studio wp --path "$env:USERPROFILE\Studio\demo-plombier" socle remplir-dem
 - SEO de base sans extension : description de page tirée de l'extrait, aperçu de partage (Open Graph : titre, description et photo quand on envoie l'adresse par SMS ou messagerie), plan du site nettoyé, données structurées (type réglable, `Plumber` pour la démo).
 - Mode démo : bandeau avec lien vers atenumis.fr (filtre `socle_demo_lien_atelier`), exclusion des moteurs de recherche, avertissement sur le formulaire.
 - Sécurité : édition de fichiers désactivée, XML-RPC coupé, mises à jour automatiques forcées.
-- Six identités : « Ciel et encre » (charte de la démo depuis le 19/12 : bleu ciel #AEC2E3, bleu encre, blanc, touches de cuivre, coins arrondis), « Cuivre et encre » (ancienne charte sombre), « Clair et net » (couleurs seulement), « Prisme » (charte du site ATENUMIS depuis le 23/12, voir plus bas), « Bleu de travail » (première charte d'ATENUMIS, gardée) et « Minéral » (charte de Feuillance, refaite le 19/12 pour plus de modernité et de clarté : fond pierre claire #F3F1EB, cartes blanches à coins arrondis, texte graphite #141613, vert lichen #C8D96F pour les boutons en pastille et les surlignages, Space Grotesk seule, pied de page et une section sombres). `socle remplir-demo --identite=cuivre-encre` remet l'ancienne. Une identité peut ajouter sa propre feuille de style dans `themes/socle/assets/identites/<identité>.css`.
+- Six identités : « Ciel et encre » (charte de la démo depuis le 19/12 : bleu ciel #C5D5EE, bleu encre, blanc, touches de cuivre, coins arrondis), « Cuivre et encre » (ancienne charte sombre), « Clair et net » (couleurs seulement), « Prisme » (charte du site ATENUMIS depuis le 23/12, voir plus bas), « Bleu de travail » (première charte d'ATENUMIS, gardée) et « Minéral » (charte de Feuillance, refaite le 19/12 pour plus de modernité et de clarté : fond pierre claire #F3F1EB, cartes blanches à coins arrondis, texte graphite #141613, vert lichen #C8D96F pour les boutons en pastille et les surlignages, Space Grotesk seule, pied de page et une section sombres). `socle remplir-demo --identite=cuivre-encre` remet l'ancienne. Une identité peut ajouter sa propre feuille de style dans `themes/socle/assets/identites/<identité>.css`.
 
 ## Démo Cuivrance
 
