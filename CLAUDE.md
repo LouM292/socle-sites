@@ -19,6 +19,7 @@ Chaque site client reçoit une copie figée de ce socle ; aucun site client ne d
 
 - `npm test` (tests Playwright) contre le site Studio : `$env:SOCLE_URL="http://localhost:8881"; npm test`
   ou, plus simple : `.\scripts\tester-demo.ps1 -Demo cuivrance` / `-Demo feuillance` (trouve l'adresse du site Studio).
+- Le site testé doit afficher les erreurs PHP (`WP_DEBUG` et `WP_DEBUG_DISPLAY` à `true`) : sinon le test « aucun message d’erreur PHP » passe sans rien voir. Lire aussi `wp-content/debug.log`.
 - `composer lint` (règles WordPress pour le PHP).
 - Un commit par changement cohérent, message en français.
 

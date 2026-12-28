@@ -94,7 +94,9 @@ add_action(
 add_action(
 	'enqueue_block_assets',
 	static function () {
-		$identite = sanitize_file_name( (string) wp_get_global_settings( array( 'custom', 'identite' ) ) );
+		// Sans ce réglage dans l'identité, WordPress renvoie tout le tableau des réglages au lieu d'une valeur vide.
+		$identite = wp_get_global_settings( array( 'custom', 'identite' ) );
+		$identite = is_string( $identite ) ? sanitize_file_name( $identite ) : '';
 		$fichier  = "/assets/identites/$identite.css";
 		if ( '' === $identite || ! is_readable( get_template_directory() . $fichier ) ) {
 			return;
