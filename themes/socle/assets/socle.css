@@ -593,3 +593,8 @@ body {
 
 /* Lignes de la fiche laissées vides (pas de téléphone, pas d’adresse) : rien d’affiché. */
 .socle-pied p:empty { display: none; }
+
+/* Pied de page : l'e-mail de la fiche, en simple lien (masqué si la fiche n'en a pas). */
+.socle-pied-email { margin-block: .25rem 0; }
+.socle-pied-email .wp-element-button { background: none !important; border: 0 !important; padding: 0 !important; color: inherit !important; font: inherit; text-decoration: underline; text-underline-offset: .2em; }
+.socle-pied-email:has(.wp-element-button:empty) { display: none; }

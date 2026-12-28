@@ -220,9 +220,11 @@ function socle_devis_traiter() {
 	}
 
 	// 3. Champs.
-	$types = array();
+	$types    = array();
+	$services = false;
 	foreach ( parse_blocks( (string) get_post_field( 'post_content', $page_id ) ) as $bloc ) {
-		$types = array_merge( $types, socle_devis_types_de_bloc( $bloc ) );
+		$types    = array_merge( $types, socle_devis_types_de_bloc( $bloc ) );
+		$services = $services || socle_devis_mode_services( $bloc );
 	}
 	$noms_types = wp_list_pluck( $types, 'nom' );
 	if ( '' === $v['type'] ) {
@@ -253,14 +255,31 @@ function socle_devis_traiter() {
 	if ( mb_strlen( $v['nom'] ) < 2 ) {
 		$erreurs['nom'] = __( 'Indiquez votre nom.', 'socle-fonctions' );
 	}
-	$telephone = socle_devis_telephone_valide( $v['telephone'] );
-	if ( '' === $telephone ) {
-		$erreurs['telephone'] = __( 'Indiquez un numéro de téléphone valide, par exemple 06 12 34 56 78.', 'socle-fonctions' );
+	if ( $services ) {
+		// Prestataire de services : réponse par e-mail, donc e-mail obligatoire et téléphone facultatif.
+		$v['rappel'] = '';
+		if ( '' === $v['telephone'] ) {
+			$telephone = '';
+		} else {
+			$telephone = socle_devis_telephone_valide( $v['telephone'] );
+			if ( '' === $telephone ) {
+				$erreurs['telephone'] = __( 'Ce numéro de téléphone n’est pas valide. Vérifiez-le ou laissez le champ vide.', 'socle-fonctions' );
+			}
+		}
+		if ( ! is_email( $v['email'] ) ) {
+			$erreurs['email'] = __( 'Indiquez une adresse e-mail valide, par exemple nom@exemple.fr : la réponse vous sera envoyée par e-mail.', 'socle-fonctions' );
+		}
 	} else {
-		$v['telephone'] = $telephone;
+		$telephone = socle_devis_telephone_valide( $v['telephone'] );
+		if ( '' === $telephone ) {
+			$erreurs['telephone'] = __( 'Indiquez un numéro de téléphone valide, par exemple 06 12 34 56 78.', 'socle-fonctions' );
+		}
+		if ( '' !== $v['email'] && ! is_email( $v['email'] ) ) {
+			$erreurs['email'] = __( 'Cette adresse e-mail n’est pas valide. Vérifiez-la ou laissez le champ vide.', 'socle-fonctions' );
+		}
 	}
-	if ( '' !== $v['email'] && ! is_email( $v['email'] ) ) {
-		$erreurs['email'] = __( 'Cette adresse e-mail n’est pas valide. Vérifiez-la ou laissez le champ vide.', 'socle-fonctions' );
+	if ( '' !== $telephone ) {
+		$v['telephone'] = $telephone;
 	}
 	if ( empty( $brut['consentement'] ) ) {
 		$erreurs['consentement'] = __( 'Cochez la case pour accepter que nous utilisions ces informations pour vous répondre.', 'socle-fonctions' );
@@ -310,6 +329,24 @@ function socle_devis_types_de_bloc( $bloc ) {
 		$types = array_merge( $types, socle_devis_types_de_bloc( $interne ) );
 	}
 	return $types;
+}
+
+/**
+ * Le bloc (ou l'un de ses blocs internes) est-il un formulaire en mode « Prestataire de services » ?
+ *
+ * @param array $bloc Bloc analysé par parse_blocks().
+ * @return bool
+ */
+function socle_devis_mode_services( $bloc ) {
+	if ( 'socle/devis' === ( $bloc['blockName'] ?? '' ) && ! empty( $bloc['attrs']['services'] ) ) {
+		return true;
+	}
+	foreach ( $bloc['innerBlocks'] ?? array() as $interne ) {
+		if ( socle_devis_mode_services( $interne ) ) {
+			return true;
+		}
+	}
+	return false;
 }
 
 /**

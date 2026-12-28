@@ -34,7 +34,8 @@ function socle_champs_infos() {
  *
  * Valeurs calculées : telephone_lien (tel:+33…), email_lien (mailto:…),
  * adresse_complete, annee (année en cours, pour le pied de page),
- * description_realisations (introduction de la page des réalisations).
+ * description_realisations (introduction de la page des réalisations),
+ * promesse_devis (titre du bandeau d'appel au devis, selon le délai que l'entreprise peut tenir).
  *
  * @param string $cle Clé du champ.
  * @return string
@@ -73,6 +74,9 @@ function socle_info( $cle ) {
 		case 'description_realisations':
 			$description = (string) get_option( 'socle_description_realisations', '' );
 			return '' !== $description ? $description : __( 'Quelques chantiers récents : la commune, le type de travaux et ce que nous avons fait.', 'socle-fonctions' );
+		case 'promesse_devis':
+			$promesse = (string) get_option( 'socle_promesse_devis', '' );
+			return '' !== $promesse ? $promesse : __( 'Un devis clair, sous 48 h.', 'socle-fonctions' );
 	}
 
 	return (string) ( $infos[ $cle ] ?? '' );
