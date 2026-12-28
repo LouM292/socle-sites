@@ -124,6 +124,8 @@ test.describe( 'Identité « Eau vive »', () => {
 			expect( await vanne() ).toBe( 'none' );
 			await page.locator( '.socle-ev-nourrice > .wp-block-column' ).first().hover();
 			expect( await vanne() ).not.toBe( 'none' );
+			// L’eau arrive dans le tube de verre.
+			await expect.poll( () => page.locator( '.socle-ev-nourrice .wp-block-image' ).first().evaluate( ( c ) => getComputedStyle( c, '::before' ).backgroundPositionY.split( ', ' )[ 1 ] ) ).toBe( '0px' );
 		}
 	} );
 

@@ -1,8 +1,8 @@
 {
-	"faience": {
-		"description": "robinetterie de douche couleur cuivre sur un mur de faïence bleue",
-		"auteur": "Andrea Davis",
-		"lien_photo": "https://www.pexels.com/photo/view-of-a-bathroom-9801154/",
+	"douche-cuivre": {
+		"description": "douche à l’italienne en marbre blanc, robinetterie couleur cuivre",
+		"auteur": "Curtis Adams",
+		"lien_photo": "https://www.pexels.com/photo/photo-of-a-luxury-shower-19227207/",
 		"source": "Pexels"
 	},
 	"accroche": {
@@ -30,15 +30,15 @@
 		"source": "Pexels"
 	},
 	"ballon": {
-		"description": "chaudière murale installée dans un placard",
-		"auteur": "Alexey Vecherin",
-		"lien_photo": "https://www.pexels.com/photo/gray-water-heater-in-the-bathroom-9551366/",
+		"description": "chauffe-eau mural blanc dans une salle d’eau en marbre",
+		"auteur": "Max Vakhtbovych",
+		"lien_photo": "https://www.pexels.com/photo/white-washing-machine-in-the-bathroom-8142983/",
 		"source": "Pexels"
 	},
 	"chauffage": {
-		"description": "main qui règle la vanne thermostatique d’un radiateur",
-		"auteur": "BOOM Photography",
-		"lien_photo": "https://www.pexels.com/photo/hand-of-a-person-turning-the-radiator-valve-12644994/",
+		"description": "homme devant un radiateur en fonte blanc, sous une fenêtre",
+		"auteur": "Ksenia Chernaya",
+		"lien_photo": "https://www.pexels.com/photo/unrecognizable-handyman-with-ruler-near-heating-system-at-home-5691536/",
 		"source": "Pexels"
 	},
 	"plancher": {
