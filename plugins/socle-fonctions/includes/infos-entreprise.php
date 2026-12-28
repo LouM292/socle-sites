@@ -15,17 +15,19 @@ defined( 'ABSPATH' ) || exit;
  */
 function socle_champs_infos() {
 	return array(
-		'nom'         => __( 'Nom de l’entreprise', 'socle-fonctions' ),
-		'activite'    => __( 'Activité (ex. Plombier-chauffagiste)', 'socle-fonctions' ),
-		'telephone'   => __( 'Téléphone', 'socle-fonctions' ),
-		'email'       => __( 'E-mail de contact', 'socle-fonctions' ),
-		'adresse'     => __( 'Adresse', 'socle-fonctions' ),
-		'code_postal' => __( 'Code postal', 'socle-fonctions' ),
-		'ville'       => __( 'Ville', 'socle-fonctions' ),
-		'horaires'    => __( 'Horaires', 'socle-fonctions' ),
-		'zone'        => __( 'Zone d’intervention', 'socle-fonctions' ),
-		'siret'       => __( 'SIRET', 'socle-fonctions' ),
-		'exploitant'  => __( 'Nom et prénom de l’exploitant, suivis de « EI » (entreprise individuelle : affichés seulement dans les mentions légales)', 'socle-fonctions' ),
+		'nom'                => __( 'Nom de l’entreprise', 'socle-fonctions' ),
+		'activite'           => __( 'Activité (ex. Plombier-chauffagiste)', 'socle-fonctions' ),
+		'telephone'          => __( 'Téléphone', 'socle-fonctions' ),
+		'email'              => __( 'E-mail de contact', 'socle-fonctions' ),
+		'adresse'            => __( 'Adresse', 'socle-fonctions' ),
+		'code_postal'        => __( 'Code postal', 'socle-fonctions' ),
+		'ville'              => __( 'Ville', 'socle-fonctions' ),
+		'horaires'           => __( 'Horaires', 'socle-fonctions' ),
+		'zone'               => __( 'Zone d’intervention', 'socle-fonctions' ),
+		'siret'              => __( 'SIRET', 'socle-fonctions' ),
+		'exploitant'         => __( 'Nom et prénom de l’exploitant, suivis de « EI » (entreprise individuelle : affichés seulement dans les mentions légales)', 'socle-fonctions' ),
+		'mentions_adresse'   => __( 'Adresse de l’entreprise pour les mentions légales (affichée seulement sur cette page)', 'socle-fonctions' ),
+		'mentions_telephone' => __( 'Téléphone pour les mentions légales (affiché seulement sur cette page)', 'socle-fonctions' ),
 	);
 }
 
@@ -97,7 +99,7 @@ add_action(
 				'get_value_callback' => static function ( array $args ) {
 					$valeur = socle_info( (string) ( $args['key'] ?? '' ) );
 					// Champs obligatoires des mentions légales laissés vides : rappel visible plutôt qu'une ligne blanche.
-					if ( '' === $valeur && in_array( $args['key'] ?? '', array( 'exploitant', 'siret' ), true ) ) {
+					if ( '' === $valeur && in_array( $args['key'] ?? '', array( 'exploitant', 'siret', 'mentions_adresse', 'mentions_telephone' ), true ) ) {
 						return esc_html__( '[À COMPLÉTER dans Réglages > Infos entreprise]', 'socle-fonctions' );
 					}
 					// Les horaires sur plusieurs lignes restent lisibles.

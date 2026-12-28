@@ -225,6 +225,22 @@ test.describe( 'Vraie entreprise, discrète', () => {
 		await expect( main ).toContainText( 'ATENUMIS' );
 		await expect( main ).toContainText( 'Exploitant (entreprise individuelle)' );
 		await expect( main ).toContainText( /Réglages > Infos entreprise|EI/ );
+		await expect( main ).toContainText( 'Téléphone' );
+		await expect( main ).not.toContainText( 'À COMPLÉTER :' );
+	} );
+
+	test( 'mentions légales : hors de Google et du plan du site dès que le nom de l’exploitant est saisi', async ( { page } ) => {
+		await page.goto( '/mentions-legales/' );
+		const texte = await page.locator( 'main' ).innerText();
+		const exploitant = ( texte.match( /Exploitant \(entreprise individuelle\)\s+(.+)/ ) || [ '', '' ] )[ 1 ].trim();
+		test.skip( '' === exploitant || exploitant.includes( 'À COMPLÉTER' ), 'nom de l’exploitant pas encore saisi dans la fiche' );
+		await expect( page.locator( 'meta[name="robots"]' ) ).toHaveAttribute( 'content', /noindex/ );
+		const plan = await ( await page.request.get( '/wp-sitemap-posts-page-1.xml' ) ).text();
+		expect( plan ).not.toContain( '/mentions-legales/' );
+		expect( plan ).toContain( '/devis/' );
+		for ( const adresse of [ '/', '/devis/', '/confidentialite/', '/methode/', '/realisations/' ] ) {
+			expect( await ( await page.request.get( adresse ) ).text(), adresse ).not.toContain( exploitant );
+		}
 	} );
 } );
 
