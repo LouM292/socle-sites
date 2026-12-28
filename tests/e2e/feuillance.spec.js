@@ -1,4 +1,4 @@
-// Tests de la démo Feuillance (paysagiste fictif, identité « Minéral ») :
+// Tests de la démo Feuillance (paysagiste fictif, identité « Bocage ») :
 // pages, accessibilité, photos créditées, contenus fictifs, carte de zone, formulaire.
 // Prérequis : studio wp --path ... socle remplir-demo --demo=feuillance
 const { test, expect } = require( '@playwright/test' );
@@ -66,7 +66,7 @@ test.describe( 'Pages de la démo Feuillance', () => {
 		}
 	} );
 
-	test( 'identité Minéral : polices locales, fond pierre claire, pas de police externe', async ( { page } ) => {
+	test( 'identité Bocage : polices locales, fond vert très pâle, pas de police externe', async ( { page } ) => {
 		const externes = [];
 		page.on( 'request', ( r ) => /^https?:/.test( r.url() ) && ! /localhost|127\.0\.0\.1/.test( r.url() ) && externes.push( r.url() ) );
 		await page.goto( '/' );
@@ -74,8 +74,8 @@ test.describe( 'Pages de la démo Feuillance', () => {
 			fond: getComputedStyle( document.body ).backgroundColor,
 			police: getComputedStyle( document.body ).fontFamily,
 		} ) );
-		expect( styles.fond ).toBe( 'rgb(243, 241, 235)' );
-		expect( styles.police ).toMatch( /Space Grotesk/ );
+		expect( styles.fond ).toBe( 'rgb(242, 247, 238)' );
+		expect( styles.police ).toMatch( /Figtree/ );
 		expect( externes ).toEqual( [] );
 	} );
 
@@ -102,24 +102,43 @@ test.describe( 'Contenus fictifs et photos créditées', () => {
 		await expect( page.locator( 'main' ) ).toContainText( /fictif/i );
 	} );
 
-	test( 'accueil : photo plein cadre créditée et réalisations qui défilent', async ( { page } ) => {
+	test( 'accueil : grande photo créditée et cinq réalisations récentes', async ( { page } ) => {
 		await page.goto( '/' );
-		const heros = page.locator( '.socle-heros' ).first();
+		const heros = page.locator( '.socle-ouverture-jardin__grande' );
 		await expect( heros.locator( 'img' ) ).toHaveAttribute( 'alt', /^Photo d’illustration/ );
 		await expect( heros.locator( 'img' ) ).toHaveAttribute( 'src', /\.webp$/ );
 		await expect( heros ).toContainText( /Pexels/ );
 		await expect( page.getByText( /Réalisations fictives/ ) ).toBeVisible();
-		await expect( page.locator( '.socle-defilement .wp-block-post' ) ).toHaveCount( 7 );
+		await expect( page.locator( '.socle-vitrine .wp-block-post' ) ).toHaveCount( 5 );
 	} );
 
-	test( 'sept réalisations fictives, photo créditée', async ( { page } ) => {
+	test( 'huit réalisations fictives, photo créditée', async ( { page } ) => {
 		await page.goto( '/realisations/' );
 		const cartes = page.locator( '.socle-realisations .wp-block-post' );
-		await expect( cartes ).toHaveCount( 7 );
+		await expect( cartes ).toHaveCount( 8 );
 		await cartes.first().locator( 'h2 a' ).click();
 		await expect( page.locator( 'main' ) ).toContainText( 'Réalisation fictive' );
 		await expect( page.locator( 'main img' ).first() ).toHaveAttribute( 'alt', /^Photo d’illustration/ );
 		await expect( page.locator( 'main figcaption' ).first() ).toContainText( /Photo d’illustration.+ \/ Pexels/ );
+	} );
+
+	test( 'plan de jardin : six savoir-faire, chaque lien mène à sa section', async ( { page, isMobile } ) => {
+		await page.goto( '/' );
+		const plan = page.locator( '.socle-plan' );
+		await expect( plan.locator( 'svg[role="img"]' ) ).toHaveAttribute( 'aria-label', /Plan d’un jardin/ );
+		const liens = plan.locator( '.socle-plan__liste a' );
+		await expect( liens ).toHaveCount( 6 );
+		if ( ! isMobile ) {
+			// Survoler « Bassins » garde le bassin en couleur et efface le reste du plan.
+			await plan.locator( 'li' ).nth( 3 ).hover();
+			await expect( plan.locator( '.z4' ) ).toHaveCSS( 'opacity', '1' );
+			await expect( plan.locator( '.z1' ) ).toHaveCSS( 'opacity', '0.16' );
+		}
+		const ancres = await liens.evaluateAll( ( as ) => as.map( ( a ) => new URL( a.href ).hash ) );
+		await page.goto( '/creer-un-jardin/' );
+		for ( const ancre of ancres ) {
+			await expect( page.locator( ancre ) ).toHaveCount( 1 );
+		}
 	} );
 
 	test( 'toutes les photos de la démo ont un texte de remplacement', async ( { page } ) => {
@@ -130,12 +149,12 @@ test.describe( 'Contenus fictifs et photos créditées', () => {
 		}
 	} );
 
-	test( 'mentions légales : Feuillance et crédits des onze photos', async ( { page } ) => {
+	test( 'mentions légales : Feuillance et crédits des quatorze photos', async ( { page } ) => {
 		await page.goto( '/mentions-legales/' );
 		await expect( page.locator( 'main' ) ).toContainText( 'Feuillance' );
 		await expect( page.locator( 'main' ) ).not.toContainText( 'Cuivrance' );
 		await expect( page.getByRole( 'heading', { name: 'Crédits photo' } ) ).toBeVisible();
-		expect( await page.locator( 'main a[href*="pexels.com/photo"]' ).count() ).toBeGreaterThanOrEqual( 11 );
+		expect( await page.locator( 'main a[href*="pexels.com/photo"]' ).count() ).toBeGreaterThanOrEqual( 14 );
 	} );
 } );
 
