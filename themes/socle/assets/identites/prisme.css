@@ -147,6 +147,55 @@ body:not(:has(.socle-pr-entete[class*="socle-pr--"])) .socle-pr-ligne .socle-pr-
 .socle-pr-engagements > .wp-block-column > * { margin-block: 0 .5rem; }
 .socle-pr-engagements p { color: var(--wp--preset--color--muted); margin: 0; }
 
+/* Page Automatisation : un exemple par carte, avec son carrousel (vidéo puis illustrations).
+   Il défile au doigt ou au clavier sans JavaScript ; assets/carrousel.js ajoute flèches et points. */
+.socle-pr-raccourcis { gap: .6rem; }
+.socle-pr-raccourcis .wp-block-button__link { background: #fff; color: var(--pr-encre); font-size: .98rem; padding: .7rem 1.15rem; }
+.socle-pr-raccourcis .wp-block-button__link:hover { background: var(--pr-encre); color: #fff; }
+.socle-pr-cas {
+	background: #fff; border-radius: calc(var(--pr-rayon) + 8px); padding: clamp(1.25rem, 3.2vw, 2.75rem); scroll-margin-top: 7rem;
+	display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.6fr); gap: 1.25rem clamp(1.5rem, 3.6vw, 3.25rem); align-items: center;
+}
+.socle-pr-cas > *, .socle-pr-cas__texte > *, .socle-pr-carrousel > *, .socle-pr-piste > *, .socle-pr-vue > * { margin: 0 !important; }
+.socle-pr-cas + .socle-pr-cas { margin-top: clamp(1rem, 2.4vw, 1.75rem) !important; }
+.socle-pr-cas__texte h2 { font-size: clamp(1.7rem, 2.7vw, 2.25rem); margin-block: .9rem .8rem !important; }
+.socle-pr-theme { width: fit-content; background: var(--pr-fond); color: var(--pr-encre); font-weight: 600; font-size: .9rem; padding: .35rem .85rem; border-radius: 999px; }
+.socle-pr-carrousel { min-width: 0; }
+.socle-pr-piste {
+	display: grid; grid-auto-flow: column; grid-auto-columns: 100%; grid-template-rows: auto auto auto; column-gap: 1rem;
+	overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; overscroll-behavior-x: contain;
+}
+.socle-pr-piste::-webkit-scrollbar { display: none; }
+.socle-pr-piste:focus-visible { outline: 3px solid var(--pr-encre); outline-offset: 4px; }
+.socle-pr-vue { display: grid; grid-row: 1 / 4; grid-template-rows: subgrid; row-gap: 0; scroll-snap-align: start; scroll-snap-stop: always; min-width: 0; }
+.socle-pr-vue h3 { font-size: clamp(1.2rem, 1.7vw, 1.4rem); }
+.socle-pr-vue p { margin: .25rem 0 .9rem !important; color: var(--wp--preset--color--muted); line-height: 1.5; }
+.socle-pr-vue figure { position: relative; }
+.socle-pr-vue img, .socle-pr-vue video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 20px; background: var(--pr-fond); }
+.socle-pr-lire { position: absolute; inset: 0; width: 100%; border: 0; padding: 0; background: none; cursor: pointer; border-radius: 20px; display: grid; place-items: center; }
+.socle-pr-lire span {
+	display: flex; align-items: center; gap: .7rem; background: #fff; color: var(--wp--preset--color--contrast); font: 600 1rem var(--wp--preset--font-family--texte);
+	padding: .8rem 1.3rem; border-radius: 999px; box-shadow: 0 8px 28px rgb(16 24 40 / .35);
+}
+.socle-pr-lire span::before { content: ""; border-left: 14px solid var(--pr-encre); border-block: 9px solid transparent; }
+.socle-pr-lire:hover span { background: var(--pr-encre); color: #fff; }
+.socle-pr-lire:hover span::before { border-left-color: #fff; }
+.socle-pr-lire:focus-visible { outline: 3px solid var(--pr-encre); outline-offset: -6px; }
+.socle-pr-commandes { display: flex; align-items: center; justify-content: space-between; margin-top: .75rem !important; }
+.socle-pr-fleche { width: 48px; height: 48px; padding: 0; border: 0; border-radius: 50%; background: var(--pr-fond); color: var(--pr-encre); display: grid; place-items: center; cursor: pointer; }
+.socle-pr-fleche:hover:not(:disabled) { background: var(--pr-encre); color: #fff; }
+.socle-pr-fleche:disabled { opacity: .4; cursor: default; }
+.socle-pr-points { display: flex; }
+.socle-pr-points button { width: 32px; height: 44px; padding: 0; border: 0; background: none; display: grid; place-items: center; cursor: pointer; }
+.socle-pr-points button::before { content: ""; width: 10px; height: 10px; border-radius: 5px; background: #8a93a6; transition: width .25s, background .25s; }
+.socle-pr-points [aria-current]::before { width: 26px; background: var(--pr-encre); }
+.socle-pr-fleche:focus-visible, .socle-pr-points button:focus-visible { outline: 3px solid var(--pr-encre); outline-offset: 2px; border-radius: 999px; }
+.socle-pr-credits { margin-top: 1rem; border: 0; padding: 0; font-size: .85rem; color: var(--wp--preset--color--muted); }
+.socle-pr-credits summary { min-height: 44px; font-weight: 400; text-decoration: underline; text-underline-offset: .2em; }
+.socle-pr-credits p { margin: .4rem 0 0; max-width: 62rem; }
+@media (prefers-reduced-motion: reduce) { .socle-pr-points button::before { transition: none; } }
+@media (max-width: 900px) { .socle-pr-cas { grid-template-columns: minmax(0, 1fr); } }
+
 /* Étapes : grand bloc encre, pastilles aux couleurs des métiers. */
 .socle-pr-etapes {
 	background: var(--wp--preset--color--contrast); color: #fff; border-radius: calc(var(--pr-rayon) + 8px);
