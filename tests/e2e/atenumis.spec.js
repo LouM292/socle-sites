@@ -59,6 +59,14 @@ test.describe( 'Pages du site ATENUMIS', () => {
 		}
 	} );
 
+	test( 'sites internet : les six contrôles et la question « le faire moi-même »', async ( { page } ) => {
+		await page.goto( '/sites-internet/' );
+		await expect( page.getByRole( 'heading', { level: 2, name: /Contrôlé avant/ } ) ).toBeVisible();
+		await expect( page.locator( '.socle-pr-engagements h3' ) ).toHaveCount( 6 );
+		await page.getByText( 'Pourquoi ne pas faire mon site moi-même ?' ).click();
+		await expect( page.getByText( /C’est ce travail que vous nous confiez/ ) ).toBeVisible();
+	} );
+
 	test( 'menu principal : les six rubriques et le bouton devis', async ( { page, isMobile } ) => {
 		test.skip( isMobile, 'Menu replié sur mobile.' );
 		await page.goto( '/' );
@@ -95,6 +103,17 @@ test.describe( 'Pages du site ATENUMIS', () => {
 		}
 	} );
 
+	test( 'icône du site, e-mail dans le pied de page, bandeau sans promesse de devis en 48 h', async ( { page } ) => {
+		await page.goto( '/' );
+		await expect( page.locator( 'link[rel~="icon"]' ).first() ).toHaveAttribute( 'href', /icone/ );
+		await expect( page.locator( 'footer .socle-pied-email a' ) ).toHaveAttribute( 'href', /^mailto:/ );
+		const donnees = JSON.parse( await page.locator( 'script[type="application/ld+json"]' ).first().textContent() );
+		expect( donnees.address ).toBeUndefined();
+		await page.goto( '/realisations/' );
+		await expect( page.locator( 'main' ) ).toContainText( 'Une réponse sous 48 h ouvrées.' );
+		await expect( page.locator( 'main' ) ).not.toContainText( 'Un devis clair, sous 48 h' );
+	} );
+
 	test( 'description pour les moteurs et données structurées', async ( { page } ) => {
 		for ( const adresse of [ '/', '/sites-internet/', '/automatisation/', '/devis/' ] ) {
 			await page.goto( adresse );
@@ -105,6 +124,71 @@ test.describe( 'Pages du site ATENUMIS', () => {
 		expect( donnees[ '@type' ] ).toBe( 'ProfessionalService' );
 		expect( donnees.name ).toBe( 'ATENUMIS' );
 		expect( donnees.telephone ).toBeUndefined();
+	} );
+} );
+
+test.describe( 'Page Automatisation : trois exemples en carrousel', () => {
+	test.beforeEach( async ( { page } ) => {
+		await page.goto( '/automatisation/' );
+	} );
+
+	test( 'chaque exemple a sa vidéo sous-titrée et trois illustrations, titres au-dessus', async ( { page, request } ) => {
+		const carrousels = page.locator( '.socle-pr-carrousel' );
+		await expect( carrousels ).toHaveCount( 3 );
+		for ( const carrousel of await carrousels.all() ) {
+			await expect( carrousel.locator( '.socle-pr-vue' ) ).toHaveCount( 4 );
+			await expect( carrousel.locator( 'figcaption' ) ).toHaveCount( 0 );
+			const images = carrousel.locator( 'img' );
+			await expect( images ).toHaveCount( 3 );
+			for ( const image of await images.all() ) {
+				await expect( image ).toHaveAttribute( 'alt', /^(?!Photo|Capture).{20,}/ );
+			}
+			const video = carrousel.locator( 'video' );
+			const fichiers = [
+				[ await video.getAttribute( 'src' ), /\.mp4$/ ],
+				[ await video.getAttribute( 'poster' ), /\.webp$/ ],
+				[ await video.locator( 'track[srclang="fr"]' ).getAttribute( 'src' ), /\.vtt$/ ],
+			];
+			for ( const [ adresse, extension ] of fichiers ) {
+				expect( adresse ).toMatch( extension );
+				expect( ( await request.head( adresse ) ).status(), adresse ).toBe( 200 );
+			}
+			const titre = await carrousel.locator( '.socle-pr-vue h3' ).first().boundingBox();
+			const affiche = await video.boundingBox();
+			expect( titre.y + titre.height ).toBeLessThanOrEqual( affiche.y );
+		}
+	} );
+
+	test( 'flèches et points font défiler, sans élargir la page', async ( { page } ) => {
+		const carrousel = page.locator( '.socle-pr-carrousel' ).first();
+		const points = carrousel.locator( '.socle-pr-points button' );
+		await expect( carrousel.getByRole( 'button', { name: 'Image précédente' } ) ).toBeDisabled();
+		await carrousel.getByRole( 'button', { name: 'Image suivante' } ).click();
+		await expect( points.nth( 1 ) ).toHaveAttribute( 'aria-current', 'true' );
+		await expect( carrousel.locator( '.socle-pr-vue' ).nth( 1 ).locator( 'img' ) ).toBeInViewport( { ratio: 0.5 } );
+		await points.nth( 3 ).click();
+		await expect( points.nth( 3 ) ).toHaveAttribute( 'aria-current', 'true' );
+		await expect( carrousel.getByRole( 'button', { name: 'Image suivante' } ) ).toBeDisabled();
+		const debordement = await page.evaluate( () => document.documentElement.scrollWidth - document.documentElement.clientWidth );
+		expect( debordement ).toBe( 0 );
+	} );
+
+	test( 'la vidéo ne se charge qu’au clic, sans requête externe', async ( { page } ) => {
+		const requetes = [];
+		page.on( 'request', ( r ) => /^https?:/.test( r.url() ) && requetes.push( r.url() ) );
+		await page.reload();
+		expect( requetes.filter( ( u ) => u.endsWith( '.mp4' ) ) ).toEqual( [] );
+		await page.getByRole( 'button', { name: /^Voir la vidéo/ } ).first().click();
+		await expect( page.locator( '.socle-pr-carrousel video' ).first() ).toHaveJSProperty( 'controls', true );
+		await expect.poll( () => requetes.filter( ( u ) => u.endsWith( '.mp4' ) ).length ).toBeGreaterThan( 0 );
+		expect( requetes.filter( ( u ) => ! /localhost|127\.0\.0\.1/.test( u ) ) ).toEqual( [] );
+	} );
+
+	test( 'exemples signalés comme fictifs, crédits des vidéos présents', async ( { page } ) => {
+		const credits = page.locator( '.socle-pr-credits' );
+		await expect( credits.locator( 'summary' ) ).toContainText( 'fictifs' );
+		await expect( credits ).toContainText( 'CC BY 4.0' );
+		await expect( credits ).toContainText( 'Mixkit' );
 	} );
 } );
 
@@ -161,6 +245,28 @@ test.describe( 'Réalisations : les démos', () => {
 		await expect( page.locator( 'main .wp-block-gallery figcaption' ).first() ).toContainText( 'Capture d’écran' );
 	} );
 
+	test( 'bandeau foncé des réalisations : le titre reste lisible', async ( { page } ) => {
+		await page.goto( '/realisations/' );
+		const couleurs = await page.locator( '.is-style-section-accent h2' ).first().evaluate( ( titre ) => ( {
+			titre: getComputedStyle( titre ).color,
+			bandeau: getComputedStyle( titre.closest( '.is-style-section-accent' ) ).color,
+		} ) );
+		expect( couleurs.titre ).toBe( couleurs.bandeau );
+	} );
+
+	test( 'chaque page a une description pour les moteurs de recherche', async ( { page } ) => {
+		for ( const adresse of [ '/', '/sites-internet/', '/devis/', '/realisations/', '/mentions-legales/', '/confidentialite/' ] ) {
+			await page.goto( adresse );
+			await expect( page.locator( 'meta[name="description"]' ), adresse ).toHaveAttribute( 'content', /.{40,}/ );
+		}
+	} );
+
+	test( 'les pages « auteur » ne dévoilent pas l’identifiant de connexion', async ( { request } ) => {
+		const reponse = await request.get( '/?author=1', { maxRedirects: 0 } );
+		expect( reponse.status() ).toBe( 301 );
+		expect( reponse.headers().location ).not.toContain( 'author' );
+	} );
+
 	test( 'toutes les images ont un texte de remplacement', async ( { page } ) => {
 		for ( const adresse of [ '/', '/sites-internet/', '/realisations/' ] ) {
 			await page.goto( adresse );
@@ -171,15 +277,18 @@ test.describe( 'Réalisations : les démos', () => {
 } );
 
 test.describe( 'Formulaire', () => {
-	test( 'mode prestataire de services : « Votre commune », sans type de lieu, envoi confirmé', async ( { page } ) => {
+	test( 'mode prestataire de services : « Votre commune », sans type de lieu, e-mail obligatoire, envoi confirmé', async ( { page } ) => {
 		await page.goto( '/devis/' );
 		await expect( page.getByLabel( 'Type de lieu' ) ).toHaveCount( 0 );
+		await expect( page.getByLabel( 'Quand vous rappeler ?' ) ).toHaveCount( 0 );
+		await expect( page.getByLabel( 'E-mail *' ) ).toHaveAttribute( 'required', '' );
+		await expect( page.getByLabel( 'Téléphone (facultatif)' ) ).not.toHaveAttribute( 'required', '' );
 		await page.getByLabel( 'Site internet', { exact: true } ).check();
 		await page.getByLabel( 'Création d’un site', { exact: true } ).check();
 		await page.getByLabel( 'Votre commune *' ).fill( 'Brest' );
 		await page.getByLabel( 'Décrivez votre besoin *' ).fill( 'Test automatique : site vitrine pour une menuiserie.' );
 		await page.getByLabel( 'Nom *' ).fill( 'Test automatique' );
-		await page.getByLabel( 'Téléphone *' ).fill( '06 00 00 00 00' );
+		await page.getByLabel( 'E-mail *' ).fill( 'test@exemple.fr' );
 		await page.getByLabel( /J’accepte/ ).check();
 		await page.waitForTimeout( 3200 );
 		await page.getByRole( 'button', { name: /Envoyer/ } ).click();

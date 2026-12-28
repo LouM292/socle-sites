@@ -168,6 +168,18 @@ $socle_ancres = array(
 				<?php $socle_erreur( 'nom' ); ?>
 				<input type="text" id="socle-nom" name="nom" required autocomplete="name" value="<?php echo esc_attr( $socle_val( 'nom' ) ); ?>"<?php echo $socle_aria( 'nom' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- échappé dans la fonction. ?>>
 			</div>
+			<?php if ( $socle_services ) : // Réponse par e-mail : e-mail obligatoire, téléphone facultatif, pas de rappel. ?>
+			<div class="socle-devis__champ">
+				<label for="socle-email"><?php esc_html_e( 'E-mail *', 'socle-fonctions' ); ?></label>
+				<?php $socle_erreur( 'email' ); ?>
+				<input type="email" id="socle-email" name="email" required autocomplete="email" value="<?php echo esc_attr( $socle_val( 'email' ) ); ?>"<?php echo $socle_aria( 'email' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- échappé dans la fonction. ?>>
+			</div>
+			<div class="socle-devis__champ">
+				<label for="socle-telephone"><?php esc_html_e( 'Téléphone (facultatif)', 'socle-fonctions' ); ?></label>
+				<?php $socle_erreur( 'telephone' ); ?>
+				<input type="tel" id="socle-telephone" name="telephone" autocomplete="tel" value="<?php echo esc_attr( $socle_val( 'telephone' ) ); ?>"<?php echo $socle_aria( 'telephone' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- échappé dans la fonction. ?>>
+			</div>
+			<?php else : ?>
 			<div class="socle-devis__champ">
 				<label for="socle-telephone"><?php esc_html_e( 'Téléphone *', 'socle-fonctions' ); ?></label>
 				<?php $socle_erreur( 'telephone' ); ?>
@@ -186,6 +198,7 @@ $socle_ancres = array(
 					<?php endforeach; ?>
 				</select>
 			</div>
+			<?php endif; ?>
 		</div>
 
 		<div class="socle-devis__piege" aria-hidden="true">

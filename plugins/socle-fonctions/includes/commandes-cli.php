@@ -159,8 +159,8 @@ function socle_demo_garder( $post, $ecraser, $conseil = 'lancez d’abord « wp 
  * @return int Identifiant du fichier dans la médiathèque, 0 en cas d'échec.
  */
 function socle_demo_image( $nom, $alt, $legende = '' ) {
-	$cle       = socle_demo_cle_image( $nom );
-	$existant  = get_posts(
+	$cle      = socle_demo_cle_image( $nom );
+	$existant = get_posts(
 		array(
 			'post_type'      => 'attachment',
 			'post_status'    => 'inherit',
@@ -171,7 +171,14 @@ function socle_demo_image( $nom, $alt, $legende = '' ) {
 			'meta_value'     => $cle, // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_value
 		)
 	);
-	$source    = socle_demo_dossier() . "/images/$nom.webp";
+	$source   = socle_demo_dossier() . "/images/$nom.webp";
+	// Icône, image de partage : PNG ou JPEG, mieux lus par les réseaux sociaux que le WebP.
+	foreach ( array( 'png', 'jpg' ) as $autre ) {
+		if ( ! is_readable( $source ) && is_readable( socle_demo_dossier() . "/images/$nom.$autre" ) ) {
+			$source = socle_demo_dossier() . "/images/$nom.$autre";
+		}
+	}
+	$extension = pathinfo( $source, PATHINFO_EXTENSION );
 	$empreinte = is_readable( $source ) ? md5_file( $source ) : '';
 	if ( $existant ) {
 		// Même fichier qu'à l'import précédent : on garde l'image, on met à jour ses textes.
@@ -192,13 +199,13 @@ function socle_demo_image( $nom, $alt, $legende = '' ) {
 	require_once ABSPATH . 'wp-admin/includes/file.php';
 	require_once ABSPATH . 'wp-admin/includes/media.php';
 
-	$tmp = wp_tempnam( "$nom.webp" );
+	$tmp = wp_tempnam( "$nom.$extension" );
 	if ( ! is_readable( $source ) || ! copy( $source, $tmp ) ) {
 		return 0;
 	}
 	$id = media_handle_sideload(
 		array(
-			'name'     => socle_demo_nom() . "-$nom.webp",
+			'name'     => socle_demo_nom() . "-$nom.$extension",
 			'tmp_name' => $tmp,
 		),
 		0,
@@ -231,6 +238,70 @@ function socle_demo_cle_image( $nom ) {
 }
 
 /**
+ * Fichier vidéo de la démo dans la médiathèque (sans l'importer).
+ *
+ * @param string $fichier Nom du fichier dans le dossier videos de la démo (vidéo .mp4 ou sous-titres .vtt).
+ * @return int Identifiant, 0 si le fichier n'est pas encore importé.
+ */
+function socle_demo_video_id( $fichier ) {
+	$existant = get_posts(
+		array(
+			'post_type'      => 'attachment',
+			'post_status'    => 'inherit',
+			'posts_per_page' => 1,
+			'fields'         => 'ids',
+			// phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_key, WordPress.DB.SlowDBQuery.slow_db_query_meta_value -- commande d'atelier.
+			'meta_key'       => '_socle_demo_video',
+			'meta_value'     => socle_demo_nom() . ':' . $fichier, // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_value
+		)
+	);
+	return $existant ? (int) $existant[0] : 0;
+}
+
+/**
+ * Importe une vidéo de la démo ou ses sous-titres (dossier videos) une seule fois, ou la remplace si le fichier a changé.
+ *
+ * @param string $fichier Nom du fichier, avec son extension.
+ * @return string Adresse dans la médiathèque, vide en cas d'échec.
+ */
+function socle_demo_video( $fichier ) {
+	$source = socle_demo_dossier() . "/videos/$fichier";
+	if ( ! is_readable( $source ) ) {
+		WP_CLI::warning( "Vidéo $fichier introuvable." );
+		return '';
+	}
+	$empreinte = md5_file( $source );
+	$id        = socle_demo_video_id( $fichier );
+	if ( $id && get_post_meta( $id, '_socle_demo_empreinte', true ) === $empreinte ) {
+		return (string) wp_get_attachment_url( $id );
+	}
+	require_once ABSPATH . 'wp-admin/includes/image.php';
+	require_once ABSPATH . 'wp-admin/includes/file.php';
+	require_once ABSPATH . 'wp-admin/includes/media.php';
+
+	$tmp = wp_tempnam( $fichier );
+	if ( ! copy( $source, $tmp ) ) {
+		return '';
+	}
+	$nouveau = media_handle_sideload(
+		array(
+			'name'     => socle_demo_nom() . "-$fichier",
+			'tmp_name' => $tmp,
+		)
+	);
+	if ( is_wp_error( $nouveau ) ) {
+		WP_CLI::warning( "Vidéo $fichier : " . $nouveau->get_error_message() );
+		return '';
+	}
+	if ( $id ) {
+		wp_delete_attachment( $id, true );
+	}
+	update_post_meta( $nouveau, '_socle_demo_video', socle_demo_nom() . ':' . $fichier );
+	update_post_meta( $nouveau, '_socle_demo_empreinte', $empreinte );
+	return (string) wp_get_attachment_url( $nouveau );
+}
+
+/**
  * Crédits des photos de démonstration (images/credits.json de la démo).
  *
  * @return array<string, array> Par nom de fichier : description, auteur, lien_auteur, lien_photo, source.
@@ -252,12 +323,25 @@ function socle_demo_est_capture( $credit ) {
 }
 
 /**
+ * L'image est-elle une illustration créée par l'atelier (ni photo à créditer, ni capture d'écran) ?
+ *
+ * @param array $credit Crédit de l'image.
+ * @return bool
+ */
+function socle_demo_est_illustration( $credit ) {
+	return 'Illustration' === ( $credit['source'] ?? '' );
+}
+
+/**
  * Texte alternatif d'une image de démo : « Photo d'illustration : … » ou « Capture d'écran : … ».
  *
  * @param array $credit Crédit de l'image.
  * @return string Texte brut.
  */
 function socle_demo_alt( $credit ) {
+	if ( socle_demo_est_illustration( $credit ) ) {
+		return $credit['description'] ?? '';
+	}
 	return ( socle_demo_est_capture( $credit ) ? 'Capture d’écran : ' : 'Photo d’illustration : ' ) . ( $credit['description'] ?? '' );
 }
 
@@ -268,6 +352,9 @@ function socle_demo_alt( $credit ) {
  * @return string HTML.
  */
 function socle_demo_legende( $credit ) {
+	if ( socle_demo_est_illustration( $credit ) ) {
+		return '';
+	}
 	if ( socle_demo_est_capture( $credit ) ) {
 		/* translators: %s: description de la capture. */
 		return esc_html( sprintf( __( 'Capture d’écran : %s', 'socle-fonctions' ), $credit['description'] ?? '' ) );
@@ -289,7 +376,7 @@ function socle_demo_legende( $credit ) {
 function socle_demo_liste_credits( $credits ) {
 	$items = '';
 	foreach ( $credits as $credit ) {
-		if ( socle_demo_est_capture( $credit ) ) {
+		if ( socle_demo_est_capture( $credit ) || socle_demo_est_illustration( $credit ) ) {
 			continue;
 		}
 		$items .= '<!-- wp:list-item -->' . "\n" . '<li>' . esc_html( ucfirst( $credit['description'] ) ) . ' : <a href="' . esc_url( $credit['lien_photo'] ) . '">' . esc_html( $credit['auteur'] ) . '</a> sur ' . esc_html( $credit['source'] ?? 'Pexels' ) . '</li>' . "\n" . '<!-- /wp:list-item -->' . "\n";
@@ -459,6 +546,13 @@ function socle_demo_contenus( $ecraser = false ) {
 		$html = str_replace( '{{theme}}', get_template_directory_uri(), $html );
 		$html = str_replace( '{{credits}}', socle_demo_liste_credits( $credits ), $html );
 		$html = preg_replace_callback(
+			'/\{\{video:([a-z-]+\.(?:mp4|vtt))\}\}/',
+			static function ( $m ) {
+				return socle_demo_video( $m[1] );
+			},
+			$html
+		);
+		$html = preg_replace_callback(
 			'/\{\{avant-apres:([a-z-]+):([a-z-]+)\}\}/',
 			static function ( $m ) use ( $ids, $credits ) {
 				return socle_demo_bloc_avant_apres( $ids[ $m[1] ] ?? 0, $ids[ $m[2] ] ?? 0, $credits[ $m[1] ] ?? array(), $credits[ $m[2] ] ?? array() );
@@ -509,6 +603,22 @@ function socle_demo_contenus( $ecraser = false ) {
 	update_option( 'page_on_front', $p[ $config['accueil'] ] );
 	update_option( 'wp_page_for_privacy_policy', $p[ $config['confidentialite'] ] );
 	update_option( 'socle_description_realisations', $config['description_realisation'] );
+	if ( ! empty( $config['promesse_devis'] ) ) {
+		update_option( 'socle_promesse_devis', $config['promesse_devis'] );
+	} else {
+		delete_option( 'socle_promesse_devis' );
+	}
+
+	// Icône du site (onglet du navigateur, favoris) et image d'aperçu quand on partage un lien.
+	if ( ! empty( $config['icone'] ) ) {
+		$id_icone = socle_demo_image( $config['icone'], '' );
+		if ( $id_icone ) {
+			update_option( 'site_icon', $id_icone );
+		}
+	}
+	if ( ! empty( $config['image_partage'] ) ) {
+		update_option( 'socle_image_partage', socle_demo_image( $config['image_partage'], $config['site'][0] . ' : ' . $config['site'][1] ) );
+	}
 
 	// Réalisations fictives, de la plus récente à la plus ancienne.
 	foreach ( $config['realisations'] as $i => $r ) {

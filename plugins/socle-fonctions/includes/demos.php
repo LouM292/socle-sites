@@ -45,6 +45,8 @@ function socle_demo_dossier( $demo = null ) {
  *
  * - infos : fiche « Infos entreprise » ; site : nom et slogan ; schema : type schema.org ; identite : style par défaut.
  * - fictive : false pour une vraie entreprise (pas de mode démo, fiche saisie dans WordPress gardée).
+ * - promesse_devis (facultatif) : titre du bandeau d’appel au devis (défaut « Un devis clair, sous 48 h. »).
+ * - icone, image_partage (facultatifs) : fichiers PNG de images/ pour l’icône du site et l’aperçu des liens partagés (option socle_image_partage).
  * - mention_realisation : phrase ajoutée au texte de chaque réalisation.
  * - icone, image_partage : fichiers du dossier images (icône de l'onglet, aperçu de partage).
  * - pages : [ fichier, titre, gabarit, extrait, page parente (fichier) ] ; accueil et confidentialite : fichiers.
@@ -72,13 +74,16 @@ function socle_demo_config( $demo = null ) {
 				'code_postal' => '',
 				'ville'       => '',
 				'horaires'    => 'Sur rendez-vous, en visio ou chez vous',
-				'zone'        => 'Pays de Brest, et partout en France à distance',
+				'zone'        => 'Toute la France',
 				'siret'       => '',
 				'exploitant'  => '',
 			),
 			'site'                    => array( 'ATENUMIS', 'Sites internet · Automatisation · Maintenance' ),
 			'schema'                  => 'ProfessionalService',
 			'identite'                => 'prisme',
+			'icone'                   => 'icone',
+			'image_partage'           => 'partage',
+			'promesse_devis'          => 'Une réponse sous 48 h ouvrées.',
 			'description_realisation' => 'Sites internet réalisés par l’atelier ATENUMIS : démonstrations pour des artisans fictifs, avec captures d’écran.',
 			'mention_realisation'     => 'Site de démonstration : l’entreprise, ses avis et ses réalisations sont fictifs.',
 			'accueil'                 => 'accueil',
@@ -86,13 +91,13 @@ function socle_demo_config( $demo = null ) {
 			'pages'                   => array(
 				array( 'accueil', 'Accueil', 'page-sans-titre', 'ATENUMIS, atelier numérique des petites entreprises : sites internet clairs et rapides, puis accompagnement selon vos besoins : maintenance, automatisation, outils sur-mesure.' ),
 				array( 'sites-internet', 'Sites internet', 'page-sans-titre', 'Sites vitrines multipages pour les petites entreprises : rapides, lisibles sur téléphone, formulaire de devis intégré, modifiables par vous. Le site reste à votre nom.' ),
-				array( 'automatisation', 'Automatisation', 'page-sans-titre', 'Demandes de devis triées, relances, rappels de rendez-vous, factures rangées : ATENUMIS automatise les tâches répétitives des petites entreprises.' ),
+				array( 'automatisation', 'Automatisation', 'page-sans-titre', 'E-mails triés, factures contrôlées, clients à contacter, plannings : trois exemples en vidéo des assistants sur mesure qu’ATENUMIS construit pour les petites entreprises.' ),
 				array( 'maintenance', 'Maintenance', 'page-sans-titre', 'Mises à jour, sauvegardes, surveillance et petites retouches de votre site internet, chaque mois, avec un seul interlocuteur.' ),
 				array( 'sur-mesure', 'Intégration et sur-mesure', 'page-sans-titre', 'Relier vos outils entre eux, reprendre un fichier Excel devenu ingérable, créer le logiciel qui vous manque : solutions sur-mesure pour TPE.' ),
 				array( 'methode', 'Méthode', 'page-sans-titre', 'Comment ATENUMIS travaille : échange, maquette, construction, mise en ligne. Vous restez propriétaire de votre site, sans service tiers imposé.' ),
 				array( 'devis', 'Demander un devis', 'page-sans-titre', 'Décrivez votre projet de site internet ou d’automatisation en deux minutes : ATENUMIS vous répond par e-mail avec une proposition.' ),
-				array( 'mentions-legales', 'Mentions légales', '', '' ),
-				array( 'confidentialite', 'Politique de confidentialité', '', '' ),
+				array( 'mentions-legales', 'Mentions légales', '', 'Mentions légales du site ATENUMIS : éditeur, hébergeur et propriété intellectuelle.' ),
+				array( 'confidentialite', 'Politique de confidentialité', '', 'Ce que deviennent les informations envoyées à ATENUMIS par le formulaire : usage, durée de conservation et droits. Aucun cookie publicitaire.' ),
 			),
 			'realisations'            => array(
 				array( 'Cuivrance, plombier-chauffagiste', 'Démo · Plombier-chauffagiste · 8 pages', 'cuivrance-accueil', 'Un site pensé pour l’urgence : le numéro toujours visible, un bouton d’appel fixe sur téléphone, un formulaire de devis qui pose les bonnes questions, la carte des communes desservies et des réalisations avec avant / après.', '', array( 'cuivrance-mobile', 'cuivrance-devis' ) ),

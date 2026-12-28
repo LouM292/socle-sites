@@ -15,7 +15,7 @@
 <div class="wp-block-group alignfull is-style-section-accent" style="padding-top:var(--wp--preset--spacing--50);padding-bottom:var(--wp--preset--spacing--50)">
 <!-- wp:group {"align":"wide","layout":{"type":"flex","flexWrap":"wrap","justifyContent":"space-between","verticalAlignment":"center"}} -->
 <div class="wp-block-group alignwide">
-<!-- wp:heading -->
+<!-- wp:heading {"metadata":{"bindings":{"content":{"source":"socle/infos","args":{"key":"promesse_devis"}}}}} -->
 <h2 class="wp-block-heading"><?php esc_html_e( 'Un devis clair, sous 48 h.', 'socle' ); ?></h2>
 <!-- /wp:heading -->
 <!-- wp:buttons -->
