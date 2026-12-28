@@ -245,6 +245,28 @@ test.describe( 'Réalisations : les démos', () => {
 		await expect( page.locator( 'main .wp-block-gallery figcaption' ).first() ).toContainText( 'Capture d’écran' );
 	} );
 
+	test( 'bandeau foncé des réalisations : le titre reste lisible', async ( { page } ) => {
+		await page.goto( '/realisations/' );
+		const couleurs = await page.locator( '.is-style-section-accent h2' ).first().evaluate( ( titre ) => ( {
+			titre: getComputedStyle( titre ).color,
+			bandeau: getComputedStyle( titre.closest( '.is-style-section-accent' ) ).color,
+		} ) );
+		expect( couleurs.titre ).toBe( couleurs.bandeau );
+	} );
+
+	test( 'chaque page a une description pour les moteurs de recherche', async ( { page } ) => {
+		for ( const adresse of [ '/', '/sites-internet/', '/devis/', '/realisations/', '/mentions-legales/', '/confidentialite/' ] ) {
+			await page.goto( adresse );
+			await expect( page.locator( 'meta[name="description"]' ), adresse ).toHaveAttribute( 'content', /.{40,}/ );
+		}
+	} );
+
+	test( 'les pages « auteur » ne dévoilent pas l’identifiant de connexion', async ( { request } ) => {
+		const reponse = await request.get( '/?author=1', { maxRedirects: 0 } );
+		expect( reponse.status() ).toBe( 301 );
+		expect( reponse.headers().location ).not.toContain( 'author' );
+	} );
+
 	test( 'toutes les images ont un texte de remplacement', async ( { page } ) => {
 		for ( const adresse of [ '/', '/sites-internet/', '/realisations/' ] ) {
 			await page.goto( adresse );

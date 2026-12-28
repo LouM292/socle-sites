@@ -271,3 +271,6 @@ body:not(:has(.socle-pr-entete[class*="socle-pr--"])) .socle-pr-note { backgroun
 /* Pastilles de l'accueil : les lettres de l'acronyme en gras. */
 .socle-pr-pastille { font-weight: 400; }
 .socle-pr-pastille strong { font-weight: 800; }
+
+/* Bandeau foncé : les titres reprennent le blanc du bandeau (sinon foncé sur foncé, donc invisibles). */
+.is-style-section-accent :is(h1, h2, h3, h4) { color: inherit; }

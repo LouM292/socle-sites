@@ -22,3 +22,16 @@ add_filter( 'xmlrpc_enabled', '__return_false' );
 
 // Ne pas afficher la version de WordPress dans le code des pages.
 remove_action( 'wp_head', 'wp_generator' );
+
+// Pas de page « auteur » : elle afficherait l'identifiant de connexion (adresses /?author=1 et /author/…).
+// Priorité 1 : avant la redirection de WordPress, qui dévoilerait déjà l'identifiant dans l'adresse.
+add_action(
+	'template_redirect',
+	static function () {
+		if ( is_author() || isset( $_GET['author'] ) ) { // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- simple lecture de l'adresse.
+			wp_safe_redirect( home_url( '/' ), 301 );
+			exit;
+		}
+	},
+	1
+);
