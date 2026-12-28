@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600" role="img" aria-label="Schéma : la pompe à chaleur, posée dehors, chauffe l’eau du module intérieur, qui alimente les radiateurs, le plancher chauffant et le ballon d’eau chaude.">
+<rect width="1200" height="600" rx="32" fill="#c5d5ee"/>
+<path d="M0 510h1200v58a32 32 0 0 1-32 32H32a32 32 0 0 1-32-32z" fill="#a9bfe0"/>
+<path d="M352 186 744 22q16-7 32 0l392 164z" fill="#10264a"/>
+<path d="M400 178h720v362H400z" fill="#fff"/>
+<path d="M400 296h720v10H400z" fill="#dfe8f6"/>
+<path d="M400 500h720v40H400z" fill="#dfe8f6"/>
+<g fill="none" stroke-width="10" stroke-linejoin="round">
+<g stroke="#1f5fbf"><path d="M286 462H470"/><path d="M540 440h40a14 14 0 0 1 14 14v64a14 14 0 0 0 14 14h452"/><path d="M1000 262h44a16 16 0 0 1 16 16v240a14 14 0 0 1-14 14h-10"/></g>
+<g stroke="#c8794a"><path d="M286 418H470"/><path d="M506 340v-68a16 16 0 0 1 16-16h318"/><path d="M540 380h112"/><path d="M620 380v112a14 14 0 0 0 14 14h26"/><path d="M660 506q20 0 20 11t20 11 20-11 20-11 20 11 20 11 20-11 20-11 20 11 20 11 20-11 20-11 20 11 20 11 20-11 20-11h75"/></g>
+</g>
+<g><rect x="96" y="376" width="196" height="128" rx="14" fill="#fff"/><circle cx="166" cy="440" r="48" fill="#dfe8f6"/><path d="M166 440c-6-20 4-38 18-38s10 26-18 38zm0 0c20-6 38 4 38 18s-26 10-38-18zm0 0c6 20-4 38-18 38s-10-26 18-38zm0 0c-20 6-38-4-38-18s26-10 38 18z" fill="#425673"/><path d="M236 400h36M236 420h36M236 440h36M236 460h36M236 480h36" stroke="#a9bfe0" stroke-width="7" stroke-linecap="round"/><path d="M112 504h30v8h-30zM246 504h30v8h-30z" fill="#425673"/></g>
+<rect x="462" y="340" width="86" height="136" rx="12" fill="#10264a"/><rect x="480" y="360" width="50" height="26" rx="5" fill="#c5d5ee"/>
+<g><rect x="650" y="336" width="92" height="160" rx="26" fill="#fff" stroke="#10264a" stroke-width="8"/><path d="M654 420h84v48a24 24 0 0 1-24 24h-36a24 24 0 0 1-24-24z" fill="#f4d9c5"/></g>
+<g fill="#fff" stroke="#10264a" stroke-width="8"><rect x="840" y="216" width="160" height="66" rx="8"/><path d="M872 220v58M904 220v58M936 220v58M968 220v58"/></g>
+<path d="M838 440h150a14 14 0 0 1 14 14v34H824v-34a14 14 0 0 1 14-14zM852 398h122a16 16 0 0 1 16 16v26H836v-26a16 16 0 0 1 16-16z" fill="#c5d5ee"/>
+<g fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round"><path d="M34 400q14-12 28 0M34 440q14-12 28 0M34 480q14-12 28 0"/></g>
+<g fill="#10264a"><circle cx="194" cy="332" r="27"/><circle cx="431" cy="372" r="27"/><circle cx="770" cy="215" r="27"/><circle cx="780" cy="372" r="27"/></g>
+<g font-family="inherit" font-size="32" font-weight="700" text-anchor="middle" fill="#fff"><text x="194" y="343">1</text><text x="431" y="383">2</text><text x="770" y="226">3</text><text x="780" y="383">4</text></g>
+</svg>

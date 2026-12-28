@@ -1,0 +1,372 @@
+/*
+ * Identité « Eau vive » (démo plombier Cuivrance) : blanc, bleu ciel, bleu nuit, et le cuivre réservé à la tuyauterie.
+ * Chargée seulement quand cette identité est active (voir functions.php).
+ * Signature : un tuyau de cuivre qui entre en haut de page, contourne la photo, alimente les trois métiers
+ * et finit au robinet du bas de page. Le cuivre ne sert à rien d'autre.
+ */
+
+body {
+	--tuyau: 14px;
+	--ecart: 14px;
+	--coude: clamp(4.5rem, 9vw, 8rem);
+	--colonne: 54%;
+	--air: clamp(4.5rem, 9vw, 8rem);
+	--bord: max(clamp(1.25rem, 4vw, 3.5rem), calc((100vw - 1280px) / 2));
+	--cuivre: var(--wp--custom--cuivre);
+	--cuivre-sombre: var(--wp--custom--cuivre-sombre);
+	--ciel: var(--wp--custom--ciel);
+	--eau: var(--wp--custom--eau);
+	--nuit: var(--wp--preset--color--contrast);
+}
+
+.wp-site-blocks > main { margin-block-start: 0; }
+
+/* Rythme : chaque section a le même air, le fond change seulement quand le sujet change. */
+:where(.wp-block-post-content) > .wp-block-group.alignfull:not(.socle-ev-tete, .is-style-section-accent) { padding-block: var(--air); overflow-x: clip; }
+.socle-ev-ciel { background: var(--ciel); --socle-discret: var(--nuit); }
+.socle-ev-pale { background: var(--wp--preset--color--base-2); }
+main :is(h1, h2, h3) { margin-block: 0; text-wrap: balance; }
+.socle-chapeau { margin-block: 0; font-size: clamp(1.125rem, 1.45vw, 1.3rem); line-height: 1.5; text-wrap: pretty; }
+.socle-ev-ciel .socle-chapeau, .socle-accroche .socle-chapeau, .socle-accroche .has-muted-color { color: var(--nuit) !important; }
+.socle-mention { font-size: .9rem; color: var(--wp--preset--color--muted); }
+.is-style-etiquette { font-size: 1rem; font-weight: 500; letter-spacing: 0; text-transform: none; color: var(--wp--preset--color--muted); }
+.socle-lien-fleche a { color: var(--eau); }
+.socle-ev-ciel .socle-lien-fleche a { color: var(--nuit); }
+:where(a, button, summary, input, select, textarea):focus-visible { outline: 3px solid var(--eau); outline-offset: 3px; }
+main figcaption, main figcaption a { color: var(--wp--preset--color--muted); }
+
+/* En-tête : collant, le nom suivi d'un petit coude de cuivre. */
+.wp-block-template-part:has(> .socle-entete) { position: sticky; top: 0; z-index: 20; }
+.socle-entete { background: var(--ciel); padding-block: .9rem !important; }
+.socle-entete .wp-block-site-tagline { display: none; }
+.socle-entete .wp-block-site-title a { display: inline-flex; align-items: center; gap: .5rem; color: var(--nuit); }
+.socle-entete .wp-block-site-title a::before { content: ""; width: .8em; height: .8em; box-sizing: border-box; border: solid var(--cuivre); border-width: .27em 0 0 .27em; border-top-left-radius: .6em; }
+.socle-entete .wp-block-navigation { gap: 1.9rem; }
+.socle-entete .wp-block-navigation a { text-decoration: none; }
+.socle-entete .wp-block-navigation a:hover, .socle-entete .wp-block-navigation .current-menu-item > a { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: .5em; }
+.socle-entete .socle-appel .wp-element-button { padding: .65rem 1.25rem; }
+@media (min-width: 782px) { .socle-entete .wp-block-navigation + .wp-block-buttons { margin-left: 1rem; } }
+.wp-block-navigation__responsive-container.is-menu-open { background: var(--ciel) !important; color: var(--nuit) !important; }
+.wp-block-navigation__responsive-container.is-menu-open .wp-block-navigation__container { gap: 1.25rem; font-size: 1.75rem; font-weight: 700; letter-spacing: -.03em; }
+body .socle-bandeau-demo { background: var(--nuit); color: #fff; font-size: .85rem; letter-spacing: 0; text-transform: none; }
+
+/* Boutons. */
+.wp-block-button.is-style-outline > .wp-element-button { padding: calc(.95rem - 2px) 1.75rem; border-width: 2px; }
+.is-style-outline .wp-element-button:hover { background: var(--nuit) !important; border-color: var(--nuit) !important; color: #fff !important; }
+
+/* ——— La tuyauterie ——— */
+.socle-tuyau { position: absolute; margin: 0 !important; box-sizing: border-box; pointer-events: none; border: 0 solid var(--cuivre); }
+.socle-tuyau--coude { inset: calc(-1 * (var(--tuyau) + var(--ecart))) 0 0 calc(-1 * (var(--tuyau) + var(--ecart))); border-width: var(--tuyau) 0 0 var(--tuyau); border-top-left-radius: calc(var(--coude) + var(--ecart)); }
+.socle-tuyau--descente { left: var(--colonne); top: calc(-1 * var(--air)); bottom: 0; width: var(--tuyau); background: var(--cuivre); }
+/* Raccords : une bague plus large et plus sombre. */
+.socle-tuyau--coude::before, .socle-tuyau--coude::after, .socle-tuyau--descente::after { content: ""; position: absolute; background: var(--cuivre-sombre); border-radius: 4px; }
+.socle-tuyau--coude::before { right: 18%; top: calc(-1 * var(--tuyau) - 5px); width: 20px; height: calc(var(--tuyau) + 10px); }
+.socle-tuyau--coude::after { left: calc(-1 * var(--tuyau) - 5px); bottom: 22%; height: 20px; width: calc(var(--tuyau) + 10px); }
+.socle-tuyau--descente { z-index: 1; }
+.socle-tuyau--descente::after { left: -5px; bottom: 1.25rem; height: 22px; width: calc(var(--tuyau) + 10px); }
+
+/* ——— Haut de page : texte à gauche, photo qui touche le bord droit, tuyau autour ——— */
+.socle-ev-cadre { position: relative; }
+.socle-ev-tete { background: var(--ciel); overflow-x: clip; }
+.socle-ev-tete .socle-ev-cadre { display: grid; grid-template-columns: var(--colonne) minmax(0, 1fr); min-height: clamp(26rem, 58vh, 34rem); }
+.socle-ev-tete--accueil .socle-ev-cadre { min-height: clamp(34rem, 80vh, 47rem); }
+.socle-ev-tete__texte { align-self: center; padding: 3.5rem 3.5rem 4rem 0; }
+.socle-ev-tete__texte > * { margin-block: 0; max-width: 36rem; }
+.socle-ev-tete__texte > h1 { max-width: none; }
+.socle-ev-tete__texte > * + * { margin-top: 1.6rem; }
+.socle-ev-tete__texte > .socle-fil + h1 { margin-top: .75rem; }
+.socle-ev-tete--accueil h1 { font-size: clamp(2.9rem, 6.1vw, 5.6rem); }
+.socle-accroche .socle-ev-tete__photo { display: block; position: relative; margin: calc(1.25rem + var(--tuyau) + var(--ecart)) calc(-1 * var(--bord)) 0 calc(var(--tuyau) + var(--ecart)); }
+.socle-ev-tete__photo .wp-block-image { position: absolute; inset: 0; }
+.socle-ev-tete__photo.socle-illustration img { width: 100%; height: 100%; aspect-ratio: auto; object-fit: cover; border-radius: var(--coude) 0 0 0; }
+.socle-ev-tete--accueil .socle-ev-tete__photo img { object-position: 60% 88%; }
+.socle-ev-tete__photo.socle-illustration figcaption { top: auto; bottom: .75rem; right: 1rem; padding: .2rem .7rem; border-radius: 999px; background: #fff; font-size: .75rem; }
+.socle-ev-atouts { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: .4rem 1.75rem; font-weight: 600; }
+.socle-ev-atouts li { margin: 0; }
+/* Pages sans photo : le tuyau passe seulement dans l'angle. */
+.socle-accroche:not(:has(.socle-ev-tete__photo)) { position: relative; background: var(--ciel); overflow: clip; }
+.socle-accroche:not(.socle-ev-tete) { padding-block: 4rem !important; }
+.socle-ev-tete--simple .socle-ev-cadre { display: block; min-height: 0; }
+.socle-ev-tete--simple .socle-ev-tete__texte { padding-block: 4rem 4.5rem; max-width: 58rem; }
+/* Tuyau qui ne continue pas dans la section suivante : une bague le termine. */
+.socle-ev-tete:has(+ .socle-ev-schema) .socle-tuyau--coude::after { bottom: 0; }
+.socle-accroche:not(:has(.socle-ev-tete__photo))::after { content: ""; position: absolute; box-sizing: border-box; right: 0; bottom: 0; width: clamp(9rem, 17vw, 20rem); max-width: none !important; height: 58%; margin: 0 !important; border: solid var(--cuivre); border-width: var(--tuyau) 0 0 var(--tuyau); border-top-left-radius: var(--coude); }
+.socle-ev-tete:has(+ .socle-ev-zone--page)::after { content: none !important; }
+@media (max-width: 900px) { .socle-accroche:not(:has(.socle-ev-tete__photo))::after { display: none; } }
+
+/* ——— Trois métiers : une nourrice. Le tuyau arrive, se partage en trois, une vanne par métier ——— */
+.socle-ev-metiers { padding-bottom: calc(var(--air) * .8) !important; }
+.socle-ev-metiers__tete { padding-bottom: 3.25rem; }
+.socle-ev-metiers__tete > :not(.socle-tuyau) { max-width: calc(var(--colonne) - 3rem) !important; }
+.socle-ev-metiers__tete > .socle-chapeau { margin-top: 1rem; }
+.socle-ev-nourrice { --branche: 6.5rem; --pas: 2rem; gap: var(--pas) !important; margin-top: 0 !important; padding-top: var(--branche); }
+.socle-ev-nourrice > .wp-block-column { position: relative; overflow: visible; box-shadow: none; border: 0; background: var(--wp--preset--color--base-2); border-radius: 1.75rem; }
+.socle-ev-nourrice > .wp-block-column:hover { transform: none; box-shadow: none; }
+.socle-ev-nourrice > .wp-block-column::before { content: ""; position: absolute; box-sizing: border-box; top: calc(-1 * var(--branche)); height: var(--branche); left: 0; right: calc(-1 * var(--pas)); border: solid var(--cuivre); border-width: var(--tuyau) 0 0; background: linear-gradient(var(--cuivre) 0 0) calc(50% - var(--pas) / 2) 0 / var(--tuyau) 100% no-repeat; }
+.socle-ev-nourrice > .wp-block-column:first-child::before { left: calc(50% - var(--tuyau) / 2); border-left-width: var(--tuyau); border-top-left-radius: 3.25rem; background: none; }
+.socle-ev-nourrice > .wp-block-column:last-child::before { right: calc(50% - var(--tuyau) / 2); border-right-width: var(--tuyau); border-top-right-radius: 3.25rem; background: none; }
+.socle-ev-nourrice > .wp-block-column::after { content: ""; position: absolute; left: calc(50% - 2rem); top: -3.9rem; width: 4rem; height: 4rem; margin: 0; background: url(../illustrations/vanne.svg) center / contain no-repeat; }
+.socle-ev-nourrice .wp-block-image { margin: 0 0 1.5rem !important; }
+.socle-ev-nourrice .wp-block-image::before { content: ""; position: absolute; left: calc(50% - var(--tuyau) / 2); bottom: 100%; width: var(--tuyau); height: 1.45rem; background: var(--eau); transform: scaleY(0); transform-origin: top; }
+.socle-ev-nourrice .wp-block-image img { aspect-ratio: 4 / 3; border-radius: 1.75rem 1.75rem 0 0; }
+.socle-ev-nourrice .wp-block-image figcaption { border-radius: 999px; padding: .15rem .6rem; background: #fff; }
+.socle-ev-nourrice > .wp-block-column > :not(.wp-block-image) { margin-inline: 1.75rem; }
+.socle-ev-nourrice h3 { margin-bottom: .5rem; font-size: 1.6rem; }
+.socle-ev-nourrice .socle-lien-fleche { padding-bottom: 1.75rem; }
+.socle-ev-nourrice .socle-lien-fleche a::before { content: ""; position: absolute; inset: 0; border-radius: 1.75rem; }
+.socle-ev-nourrice .wp-block-image figcaption a { position: relative; z-index: 1; }
+.socle-ev-nourrice .wp-block-image figcaption { z-index: 1; }
+/* Survoler une carte ouvre sa vanne : la poignée s'aligne sur le tuyau, l'eau arrive. */
+.socle-ev-nourrice > .wp-block-column:is(:hover, :focus-within)::after { transform: rotate(90deg); }
+.socle-ev-nourrice > .wp-block-column:is(:hover, :focus-within) .wp-block-image::before { transform: none; }
+@media (prefers-reduced-motion: no-preference) {
+	.socle-ev-nourrice > .wp-block-column::after { transition: transform .35s cubic-bezier(.3, .8, .3, 1); }
+	.socle-ev-nourrice .wp-block-image::before { transition: transform .3s .2s ease-out; }
+	.socle-ev-tete .socle-tuyau--coude { animation: ev-pose 1.5s cubic-bezier(.45, .1, .2, 1) both; }
+}
+@keyframes ev-pose { from { clip-path: inset(-6px 0 calc(100% - 2rem) 100%); } 50% { clip-path: inset(-6px 0 calc(100% - var(--coude)) -6px); } to { clip-path: inset(-6px 0 0 -6px); } }
+
+.socle-ev-garanties { margin-top: 3.5rem !important; gap: 2rem !important; }
+.socle-ev-garanties p { margin: 0; color: var(--wp--preset--color--muted); }
+.socle-ev-garanties strong { display: block; color: var(--nuit); font-size: 1.1rem; }
+
+/* ——— Trois gestes : liste ordonnée le long du tuyau ——— */
+.socle-ev-gestes .socle-ev-cadre { display: grid; grid-template-columns: var(--colonne) minmax(0, 1fr); }
+.socle-ev-gestes__texte { padding-right: 4rem; }
+.socle-ev-gestes__texte > * + * { margin-top: 1.25rem; }
+.socle-ev-gestes__liste { position: relative; list-style: none; margin: 0; padding: 0; counter-reset: geste; }
+.socle-ev-gestes__liste li { position: relative; margin: 0; padding: .55rem 0 2.75rem 4.25rem; counter-increment: geste; }
+.socle-ev-gestes__liste li:last-child { padding-bottom: 0; }
+.socle-ev-gestes__liste li::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: var(--tuyau); background: var(--cuivre); }
+.socle-ev-gestes__liste li:first-child::before { top: calc(-1 * var(--air)); }
+.socle-ev-gestes__liste li:last-child::before { bottom: auto; height: 1.5rem; }
+.socle-ev-gestes__liste li::after { content: counter(geste); position: absolute; left: calc(var(--tuyau) / 2 - 1.5rem); top: 0; display: grid; place-items: center; width: 3rem; height: 3rem; border-radius: 50%; background: var(--nuit); color: #fff; font-size: 1.25rem; font-weight: 700; }
+.socle-ev-gestes__liste strong { display: block; margin-bottom: .25rem; font-size: 1.5rem; line-height: 1.2; letter-spacing: -.02em; }
+
+/* ——— Avant / après ——— */
+.socle-ev-chantier__cadre { display: grid; grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr); gap: clamp(2rem, 5vw, 4.5rem); align-items: center; }
+.socle-ev-chantier__texte > * + * { margin-top: 1.25rem; }
+.socle-avant-apres.est-actif .socle-avant-apres__cadre { border-radius: 1.75rem; }
+.socle-avant-apres__libelle { padding: .35rem .85rem; border-radius: 999px; background: #fff; color: var(--nuit); font-size: .9rem; font-weight: 600; letter-spacing: 0; text-transform: none; }
+.socle-avant-apres.est-actif .socle-avant-apres__poignee { width: 4px; margin-left: -2px; background: #fff; }
+.socle-avant-apres figcaption { opacity: 1; }
+
+/* ——— Réalisations ——— */
+.socle-ev-recents { padding-top: 0 !important; }
+.socle-ev-ouverture { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 1rem 3rem; margin-bottom: clamp(2rem, 4vw, 3.25rem) !important; }
+.socle-ev-ouverture > * { margin: 0; }
+.socle-ev-ouverture > h2 { max-width: 20ch; }
+.socle-ev-ouverture > .socle-chapeau { flex: 0 1 32rem; }
+.socle-realisations .wp-block-post-template { gap: 2.5rem 2rem; grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr)) !important; }
+.socle-realisations .wp-block-post-featured-image { overflow: hidden; border-radius: 1.75rem; }
+.socle-realisations .wp-block-post-featured-image img { aspect-ratio: 5 / 4 !important; border-radius: 0; }
+.socle-realisations .wp-block-post-title { margin-top: .2rem; font-size: 1.375rem; font-weight: 700; line-height: 1.2; letter-spacing: -.02em; color: var(--nuit); }
+.socle-realisations .wp-block-post-excerpt { margin-top: 1rem; }
+@media (prefers-reduced-motion: no-preference) {
+	.socle-realisations .wp-block-post-featured-image img { transition: transform .5s cubic-bezier(.2, .7, .2, 1); }
+	.socle-realisations .wp-block-post:hover .wp-block-post-featured-image img { transform: scale(1.03); }
+}
+.post-type-archive-realisation .socle-accroche .is-style-etiquette { display: none; }
+.single-realisation .socle-accroche .wp-block-post-title { font-size: clamp(2.2rem, 4.2vw, 3.6rem); }
+.single-realisation main .wp-block-gallery img { border-radius: 1.75rem; }
+
+/* ——— Avis et chiffres ——— */
+.socle-avis { gap: 1.5rem !important; }
+.socle-avis > .wp-block-column { display: flex; padding: 2rem; border: 0; border-radius: 1.75rem; background: #fff; }
+.socle-avis > .wp-block-column::before { content: none; }
+.socle-avis .wp-block-quote { display: flex; flex-direction: column; font-size: 1.3rem; font-weight: 600; line-height: 1.4; letter-spacing: -.015em; }
+.socle-avis .wp-block-quote p { margin: 0 0 1.75rem; }
+.socle-avis .wp-block-quote cite { margin-top: auto; padding: 0; border: 0; font-size: 1rem; font-weight: 400; letter-spacing: 0; color: var(--wp--preset--color--muted); }
+.socle-chiffres { margin-top: 4.5rem !important; gap: 1.5rem !important; }
+.socle-chiffres > .wp-block-column { padding: 0; border: 0; border-radius: 0; background: none; }
+.socle-chiffres .socle-chiffre__valeur { font-size: clamp(1.75rem, 2.9vw, 2.6rem); letter-spacing: -.035em; line-height: 1.1; }
+
+/* ——— Zone : la mer de la carte est le fond de la section ——— */
+.socle-ev-zone__cadre { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.7fr); align-items: center; gap: 1rem; }
+.socle-ev-zone__texte > * + * { margin-top: 1.1rem; }
+.socle-ev-zone { padding-block: calc(var(--air) * .6) !important; }
+.socle-zone svg { -webkit-mask: radial-gradient(closest-side, #000 80%, transparent 100%); mask: radial-gradient(closest-side, #000 80%, transparent 100%); }
+.socle-ev-zone__cadre .socle-zone { margin-right: calc(-1 * min(var(--bord), 5rem)); }
+.socle-zone__cadre, .socle-zone__legende, .socle-zone__echelle { display: none; }
+.socle-zone__lieu { font-size: 10.5px; letter-spacing: 0; }
+.socle-zone__commune--desservie { stroke: #fff; stroke-width: 1; }
+.socle-zone__nom { font-size: 12px; font-weight: 600; letter-spacing: 0; text-transform: none; stroke: #fff !important; }
+.socle-zone__nom--centre { font-size: 17px; font-weight: 800; }
+.socle-zone__source { text-align: center; font-size: .8rem; opacity: 1; }
+.socle-ev-zone--page { padding-top: 0 !important; }
+.socle-ev-zone--page .socle-zone { max-width: 62rem; margin-inline: auto; }
+.socle-ev-zone--page .socle-zone__liste { justify-content: center; gap: .5rem; margin-top: 2rem; }
+.socle-ev-zone--page .socle-zone__liste li { margin: 0; padding: .4rem 1rem; border-radius: 999px; background: #fff; }
+.socle-ev-zone--page .socle-zone__liste li::before { content: none; }
+
+/* ——— Fin de page : le tuyau finit au robinet, le numéro en très grand ——— */
+.is-style-section-accent:not(.socle-contact) { position: relative; overflow: clip; padding-block: clamp(4rem, 8vw, 7rem) clamp(3.5rem, 6vw, 5rem) !important; }
+.is-style-section-accent:not(.socle-contact) > .alignwide { display: block; }
+.is-style-section-accent h2 { max-width: 16ch; }
+.is-style-section-accent:not(.socle-contact) h2 { color: var(--ciel); font-size: clamp(1.6rem, 2.6vw, 2.25rem); }
+.is-style-section-accent:not(.socle-contact) .wp-block-buttons { display: flex; flex-direction: column; align-items: flex-start; gap: 2rem; margin-top: .75rem; }
+.is-style-section-accent:not(.socle-contact) .socle-appel { order: -1; }
+.is-style-section-accent:not(.socle-contact) .socle-appel .wp-element-button { padding: 0 !important; border: 0 !important; border-radius: .1em; background: none !important; color: #fff !important; font-size: clamp(2.5rem, 8.2vw, 7.25rem); font-weight: 700; line-height: 1.05; letter-spacing: -.04em; white-space: nowrap; }
+.is-style-section-accent:not(.socle-contact) .socle-appel .wp-element-button:hover { text-decoration: underline; text-decoration-thickness: .05em; text-underline-offset: .12em; }
+.is-style-section-accent:not(.socle-contact) .wp-block-button:not(.is-style-outline) .wp-element-button:hover { background: var(--ciel); color: var(--nuit); }
+.is-style-section-accent:not(.socle-contact)::after { content: ""; position: absolute; right: 0; top: 0; margin: 0 !important; width: 420px; height: 210px; max-width: none !important; background: url(../illustrations/robinet.svg) no-repeat; }
+.is-style-section-accent:not(.socle-contact)::before { content: ""; position: absolute; right: 345px; top: 206px; margin: 0 !important; width: 18px; height: 18px; border-radius: 0 50% 50% 50%; background: var(--ciel); transform: rotate(45deg); }
+@media (prefers-reduced-motion: no-preference) {
+	@supports (animation-timeline: view()) { .is-style-section-accent:not(.socle-contact)::before { animation: ev-goutte 2.2s .4s cubic-bezier(.6, 0, .9, .6) 2 both; } }
+}
+@keyframes ev-goutte { 0% { transform: rotate(45deg) scale(0); opacity: 1; } 45% { transform: rotate(45deg) scale(1); opacity: 1; } 90% { transform: translateY(11rem) rotate(45deg); opacity: 0; } 91% { transform: rotate(45deg) scale(0); opacity: 0; } 100% { transform: rotate(45deg) scale(1); opacity: 1; } }
+
+/* Pied de page : la suite du même bleu nuit. */
+.socle-pied.has-background { background: var(--wp--custom--sombre--fond) !important; color: #fff; }
+.socle-pied > .wp-block-columns { padding-top: 2.5rem; border-top: 1px solid var(--wp--custom--sombre--filet); }
+.socle-pied a:not(.wp-element-button), .socle-pied :is(p, h2, h3, li) { color: inherit; }
+.socle-pied .wp-block-heading { font-size: 1.05rem !important; letter-spacing: 0; color: var(--ciel) !important; }
+.socle-pied .socle-nom { font-size: 1.5rem !important; letter-spacing: -.04em; }
+.socle-pied .has-muted-color { color: var(--ciel) !important; }
+.socle-pied .socle-barre-mobile .is-style-outline .wp-element-button { color: var(--nuit); border-color: var(--nuit); }
+
+/* ——— Prestations : une colonne montante, chaque photo branchée dessus ——— */
+.socle-ev-service { position: relative; display: grid; grid-template-columns: var(--colonne) minmax(0, 1fr); align-items: center; }
+.socle-service.socle-ev-service + .socle-ev-service { margin-top: 5rem !important; }
+.socle-ev-service { scroll-margin-top: 7rem; }
+.socle-ev-service__texte { padding-right: 4rem; }
+.socle-ev-service__texte > * + * { margin-top: 1.25rem; }
+.socle-ev-service__photo { margin-left: 4.5rem; }
+.socle-ev-service__photo .wp-block-image { position: relative; margin: 0; }
+.socle-ev-service__photo img { display: block; width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 1.75rem; }
+.socle-ev-service__photo figcaption { margin: .5rem 0 0; font-size: .8rem; }
+.socle-ev-service::before, .socle-ev-service::after { content: ""; position: absolute; left: var(--colonne); box-sizing: border-box; border: 0 solid var(--cuivre); }
+.socle-ev-service::before { top: 0; bottom: -5rem; border-left-width: var(--tuyau); }
+.socle-ev-service::after { top: calc(50% - var(--tuyau) / 2); width: 4.6rem; height: var(--tuyau); background: linear-gradient(var(--cuivre-sombre) 0 0) 2.4rem 0 / 20px 100% no-repeat var(--cuivre); }
+.socle-ev-service:first-child::before { top: calc(-1 * var(--air)); }
+.socle-ev-service:last-child::before { bottom: calc(50% - var(--tuyau) / 2); width: 4.6rem; border-bottom-width: var(--tuyau); border-bottom-left-radius: 2.75rem; }
+.socle-ev-service:last-child::after { left: calc(var(--colonne) + 3rem); width: 1.6rem; background: var(--cuivre); }
+.is-style-coches { margin: 1.5rem 0 0; }
+.is-style-coches li::before { border-color: var(--eau); border-width: 0 0 2.5px 2.5px; }
+
+/* ——— Étapes : un tuyau horizontal, un numéro par raccord ——— */
+.socle-ev-etapes .socle-etapes { gap: 2.5rem !important; }
+.socle-ev-etapes .socle-etapes > .wp-block-column { padding: 0; background: none; border-radius: 0; box-shadow: none; }
+.socle-ev-etapes .socle-etapes > .wp-block-column::before { content: ""; position: absolute; top: calc(1.75rem - var(--tuyau) / 2); left: 0; right: -2.5rem; height: var(--tuyau); background: var(--cuivre); }
+.socle-ev-etapes .socle-etapes > .wp-block-column:first-child::before { left: calc(-1 * var(--bord)); }
+.socle-ev-etapes .socle-etapes > .wp-block-column:last-child::before { right: calc(-1 * var(--bord)); }
+.socle-ev-etapes .socle-etape__numero { position: relative; width: 3.5rem; height: 3.5rem; margin-bottom: 1.5rem; box-shadow: none; background: var(--nuit); }
+.socle-ev-etapes h3 { font-size: 1.5rem; }
+.socle-ev-etapes p:last-child { max-width: 24rem; }
+
+/* ——— Questions, délais, promesses ——— */
+.socle-ev-duo { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr); gap: 2.5rem clamp(2.5rem, 6vw, 6rem); align-items: start; }
+.socle-ev-duo > * { margin: 0; }
+.socle-ev-duo > :first-child > * + * { margin-top: 1.25rem; }
+.socle-faq { gap: 0; }
+.socle-faq .wp-block-details { padding: 0; border: 0; border-bottom: 1px solid var(--wp--custom--filet); border-radius: 0; background: none; }
+.socle-faq .wp-block-details:first-child { border-top: 1px solid var(--wp--custom--filet); }
+.socle-faq .wp-block-details summary { padding-block: 1.25rem; font-size: 1.25rem; font-weight: 600; letter-spacing: -.015em; }
+.socle-faq .wp-block-details summary::after { flex: none; color: var(--eau); font-size: 1.75rem; }
+.socle-faq .wp-block-details > :not(summary) { max-width: 42rem; margin: 0 0 1.5rem; color: var(--wp--preset--color--muted); }
+.socle-ev-carte { padding: clamp(1.5rem, 3vw, 2.5rem); border-radius: 1.75rem; background: #fff; }
+.socle-delais { gap: 0; margin: 0; }
+.socle-delai { padding: 1.1rem 0; border: 0; border-bottom: 1px solid var(--wp--custom--filet); border-radius: 0; background: none; font-size: 1rem; color: var(--wp--preset--color--muted); }
+.socle-delai:first-child { padding-top: 0; }
+.socle-delai strong, .socle-delai .socle-delai__valeur { font-size: 1.2rem; color: var(--nuit); letter-spacing: -.015em; }
+.socle-ev-promesses { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr)); gap: 2.75rem 3rem; }
+.socle-ev-promesses > .socle-engagement { margin: 0; padding: 0; background: none; }
+.socle-engagement h3 { font-size: 1.375rem; }
+.socle-engagement p { color: var(--nuit); }
+.socle-ev-marques h3 { margin-bottom: .4rem; }
+.socle-ev-marques p { margin: 0; font-size: 1.1rem; }
+.socle-marques p { max-width: none; margin-inline: 0; }
+.socle-marques .socle-marques__note { max-width: 46rem; margin-top: 2.5rem; }
+
+/* ——— L'entreprise : l'histoire le long du tuyau ——— */
+.socle-ev-histoire .socle-ev-cadre { display: grid; grid-template-columns: var(--colonne) minmax(0, 1fr); }
+.socle-ev-histoire__texte { padding-right: 4rem; }
+.socle-ev-histoire__texte > * + * { margin-top: 1.25rem; }
+.socle-frise { margin: 0; }
+.socle-frise::before { content: none; }
+.socle-frise li { margin: 0; padding: 0 0 2rem 3.25rem; }
+.socle-frise li:last-child { padding-bottom: 0; }
+.socle-frise li::before { left: 0; top: 0; bottom: 0; width: var(--tuyau); height: auto; border: 0; border-radius: 0; background: var(--cuivre); }
+.socle-frise li:first-child::before { top: calc(-1 * var(--air)); }
+.socle-frise li:last-child::before { bottom: auto; height: 1.4rem; }
+.socle-frise li::after { content: ""; position: absolute; left: -5px; top: .4rem; width: calc(var(--tuyau) + 10px); height: 20px; border-radius: 4px; background: var(--cuivre-sombre); }
+.socle-frise strong { font-size: 1.5rem; line-height: 1.3; letter-spacing: -.02em; }
+
+/* ——— Schéma de la pompe à chaleur ——— */
+.socle-ev-schema__dessin svg { display: block; width: 100%; height: auto; }
+.socle-ev-schema__legende { list-style: none; counter-reset: repere; display: grid; grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr)); gap: 1.5rem 2rem; margin: 2rem 0 0; padding: 0; }
+.socle-ev-schema__legende li { position: relative; margin: 0; padding-left: 3rem; counter-increment: repere; color: var(--wp--preset--color--muted); }
+.socle-ev-schema__legende li::before { content: counter(repere); position: absolute; left: 0; top: 0; display: grid; place-items: center; width: 2.1rem; height: 2.1rem; border-radius: 50%; background: var(--nuit); color: #fff; font-weight: 700; }
+.socle-ev-schema__legende strong { display: block; font-size: 1.15rem; color: var(--nuit); }
+
+/* ——— Devis et contact ——— */
+.socle-carte-formulaire { border-radius: 1.75rem; background: #fff; box-shadow: none; }
+.socle-devis { --socle-devis-rayon: .9rem; }
+.socle-ev-formulaire > .wp-block-columns { gap: 1.5rem !important; }
+@media (min-width: 782px) {
+	.socle-ev-formulaire > .wp-block-columns > :first-child { flex: 1 1 64%; }
+	.socle-ev-formulaire > .wp-block-columns > .socle-colonne-contact { flex: 0 0 22rem; }
+	.socle-colonne-contact > .socle-contact { top: 6.5rem; }
+}
+.socle-contact { border-radius: 1.75rem; background: var(--nuit); }
+.socle-contact__intro { opacity: 1; }
+.socle-contact .socle-contact__libelle { font-size: .95rem; letter-spacing: 0; text-transform: none; opacity: 1; color: var(--ciel); }
+.socle-contact [class*="socle-icone-"]::before { background: var(--ciel); }
+.socle-contact .socle-contact__lien .wp-element-button { overflow-wrap: anywhere; }
+.wp-block-buttons.socle-barre-mobile { background: #fff; }
+
+/* Pages de texte (mentions légales, confidentialité). */
+.page:not(.home) main > .wp-block-post-content:not(:has(> .alignfull)) h2 { margin-top: 3rem; font-size: 1.75rem; }
+.page:not(.home) main > .wp-block-post-content:not(:has(> .alignfull)) h3 { margin-top: 2rem; }
+.page:not(.home) main > .wp-block-post-title { margin-top: 3.5rem; font-size: clamp(2.2rem, 4.2vw, 3.6rem); }
+
+/* ——— Téléphone : le tuyau longe le bord gauche ——— */
+@media (max-width: 781px) {
+	.socle-ev-tete:not(.socle-ev-tete--accueil) .socle-tuyau--coude::after { bottom: 0; }
+	/* La barre Appeler / Devis recouvre le bas : le pied de page fait la place, dans sa couleur. */
+	body { padding-bottom: 0; }
+	.socle-pied.has-background { padding-bottom: 7rem !important; }
+	.socle-zone__lieu { display: none; }
+	body { --tuyau: 10px; --ecart: 10px; --coude: 4rem; }
+	:is(.socle-ev-tete, .socle-ev-gestes, .socle-ev-histoire) .socle-ev-cadre, .socle-ev-service, .socle-ev-chantier__cadre, .socle-ev-zone__cadre, .socle-ev-duo { grid-template-columns: minmax(0, 1fr); }
+	.socle-ev-tete .socle-ev-cadre { min-height: 0; }
+	.socle-ev-tete__texte { padding: 2.25rem 0 2.5rem; }
+	.socle-ev-tete--simple .socle-ev-tete__texte { padding-block: 2.5rem 3rem; }
+	.socle-accroche .socle-ev-tete__photo { margin-top: calc(var(--tuyau) + var(--ecart)); aspect-ratio: 1; }
+	.socle-tuyau--descente { left: 0; bottom: calc(-1 * var(--branche, 2rem)); }
+	.socle-tuyau--descente::after { content: none; }
+	.socle-ev-metiers__tete { padding: 0 0 2rem 2.25rem; }
+	.socle-ev-metiers__tete > :not(.socle-tuyau) { max-width: none !important; }
+	.socle-ev-nourrice { --pas: 1.5rem; padding: 0 0 0 2.25rem; }
+	.socle-ev-nourrice > .wp-block-column::before,
+	.socle-ev-nourrice > .wp-block-column:is(:first-child, :last-child)::before { box-sizing: border-box; left: -2.25rem; right: auto; top: -2rem; width: 2.25rem; height: auto; bottom: calc(-1 * var(--pas)); border: 0; border-radius: 0; background: linear-gradient(var(--cuivre) 0 0) 0 0 / var(--tuyau) 100% no-repeat, linear-gradient(var(--cuivre) 0 0) 0 7rem / 100% var(--tuyau) no-repeat; }
+	.socle-ev-nourrice > .wp-block-column:last-child::before { bottom: auto; height: calc(7rem + var(--tuyau)); border: solid var(--cuivre); border-width: 0 0 var(--tuyau) var(--tuyau); border-bottom-left-radius: 1.75rem; background: none; }
+	.socle-ev-nourrice > .wp-block-column::after, .socle-ev-nourrice .wp-block-image::before { content: none; }
+	.socle-ev-garanties { gap: 1.25rem !important; }
+	.socle-ev-gestes__texte, .socle-ev-histoire__texte, .socle-ev-service__texte { padding: 0 0 2.5rem; }
+	.socle-ev-gestes__liste { margin-left: 1.2rem; }
+	.socle-ev-gestes__liste li { padding-left: 3rem; }
+	.socle-ev-gestes__liste li:first-child::before, .socle-frise li:first-child::before { top: 0; }
+	.socle-ev-service__photo { margin-left: 0; }
+	.socle-ev-service__photo img { aspect-ratio: 4 / 3; }
+	.socle-ev-service::before, .socle-ev-service::after { display: none; }
+	.socle-ev-service__texte { padding-bottom: 1.75rem; }
+	.socle-ev-etapes .socle-etapes { gap: 0 !important; }
+	.socle-ev-etapes .socle-etapes > .wp-block-column { padding: 0 0 2rem 4.25rem; }
+	.socle-ev-etapes .socle-etapes > .wp-block-column::before, .socle-ev-etapes .socle-etapes > .wp-block-column:is(:first-child, :last-child)::before { left: calc(1.5rem - var(--tuyau) / 2); right: auto; top: 0; bottom: 0; width: var(--tuyau); height: auto; }
+	.socle-ev-etapes .socle-etapes > .wp-block-column:last-child { padding-bottom: 0; }
+	.socle-ev-etapes .socle-etapes > .wp-block-column:last-child::before { bottom: auto; height: 1.5rem; }
+	.socle-ev-etapes .socle-etape__numero { position: absolute; left: 0; top: 0; width: 3rem; height: 3rem; margin: 0; }
+	.socle-ev-etapes h3 { padding-top: .5rem; }
+	.socle-avis .wp-block-quote { font-size: 1.15rem; }
+	.socle-chiffres { margin-top: 3rem !important; }
+	.socle-ev-zone__cadre .socle-zone { margin-inline: -1rem; }
+	.socle-zone__nom { font-size: 15px; }
+	.is-style-section-accent:not(.socle-contact) { padding-top: 11rem !important; }
+	.is-style-section-accent:not(.socle-contact)::after { width: 294px; height: 147px; background-size: contain; }
+	.is-style-section-accent:not(.socle-contact)::before { right: 238px; top: 144px; width: 15px; height: 15px; animation: none !important; }
+}
+@media (min-width: 782px) and (max-width: 1100px) {
+	.socle-ev-tete__texte, .socle-ev-gestes__texte, .socle-ev-histoire__texte, .socle-ev-service__texte { padding-right: 2rem; }
+	.is-style-section-accent:not(.socle-contact) { padding-top: 13rem !important; }
+}
