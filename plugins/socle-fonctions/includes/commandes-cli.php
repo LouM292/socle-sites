@@ -388,7 +388,8 @@ function socle_demo_liste_credits( $credits ) {
 }
 
 /**
- * Bloc avant / après de la démo, avec la mention obligatoire : deux photos d'illustration, pas un vrai chantier.
+ * Bloc avant / après de la démo, avec la mention obligatoire : images de synthèse, ou deux photos
+ * d'illustration, jamais un vrai chantier.
  *
  * @param int   $avant        Photo avant (0 : bloc vide, rien ne s'affiche).
  * @param int   $apres        Photo après.
@@ -407,6 +408,9 @@ function socle_demo_bloc_avant_apres( $avant, $apres, $credit_avant = array(), $
 		esc_url( $credit_apres['lien_photo'] ?? '' ),
 		esc_html( $credit_apres['auteur'] ?? '' )
 	);
+	if ( socle_demo_est_illustration( $credit_avant ) && socle_demo_est_illustration( $credit_apres ) ) {
+		$legende = 'Chantier fictif, images de synthèse.';
+	}
 	return '<!-- wp:socle/avant-apres ' . wp_json_encode(
 		array(
 			'avantId' => (int) $avant,
@@ -626,11 +630,13 @@ function socle_demo_contenus( $ecraser = false ) {
 		$id_avant                                = empty( $r[4] ) ? 0 : ( $ids[ $r[4] ] ?? 0 );
 		$id_image                                = $ids[ $image ] ?? 0;
 		$photos                                  = '';
-		foreach ( array_merge( array( $image ), $r[5] ?? array() ) as $nom_photo ) {
+		// Avec un avant / après et d'autres photos, l'image « après » n'est pas répétée dans la galerie.
+		foreach ( array_merge( $id_avant && ! empty( $r[5] ) ? array() : array( $image ), $r[5] ?? array() ) as $nom_photo ) {
 			$id_photo = $ids[ $nom_photo ] ?? 0;
 			$photos  .= "<!-- wp:image {\"id\":$id_photo,\"sizeSlug\":\"large\",\"linkDestination\":\"none\"} -->\n<figure class=\"wp-block-image size-large\"><img src=\"" . esc_url( (string) wp_get_attachment_image_url( $id_photo, 'large' ) ) . '" alt="' . esc_attr( $images[ $nom_photo ] ?? '' ) . "\" class=\"wp-image-$id_photo\"/><figcaption class=\"wp-element-caption\">" . socle_demo_legende( $credits[ $nom_photo ] ?? array() ) . "</figcaption></figure>\n<!-- /wp:image -->";
 		}
-		$contenu   = "<!-- wp:paragraph {\"placeholder\":\"Commune, type de travaux, durée du chantier…\"} -->\n<p>" . esc_html( $texte ) . ' <em>' . esc_html( $config['mention_realisation'] ?? 'Réalisation fictive, photo d’illustration non contractuelle.' ) . "</em></p>\n<!-- /wp:paragraph -->\n\n"
+		$photos    = str_replace( '<figcaption class="wp-element-caption"></figcaption>', '', $photos );
+		$contenu   = "<!-- wp:paragraph {\"placeholder\":\"Commune, type de travaux, durée du chantier…\"} -->\n<p>" . esc_html( $texte ) . ' <em>' . esc_html( $r[6] ?? $config['mention_realisation'] ?? 'Réalisation fictive, photo d’illustration non contractuelle.' ) . "</em></p>\n<!-- /wp:paragraph -->\n\n"
 			. socle_demo_bloc_avant_apres( $id_avant, $id_image, $credits[ $r[4] ?? '' ] ?? array(), $credits[ $image ] ?? array() ) . "\n\n"
 			. "<!-- wp:gallery {\"linkTo\":\"none\"} -->\n<figure class=\"wp-block-gallery has-nested-images columns-default is-cropped\">$photos</figure>\n<!-- /wp:gallery -->";
 		$existante = get_page_by_path( sanitize_title( $titre ), OBJECT, 'realisation' );

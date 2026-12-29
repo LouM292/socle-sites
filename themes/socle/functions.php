@@ -143,22 +143,22 @@ add_action(
 	}
 );
 
-// Précharge les polices du texte et des titres de l'identité active : texte affiché plus tôt, sans saut de mise en page.
+// Pièce à survoler (salle de bains illustrée) : seulement sur les pages qui en contiennent une.
 add_action(
-	'wp_head',
+	'wp_enqueue_scripts',
 	static function () {
-		$familles = wp_get_global_settings( array( 'typography', 'fontFamilies' ) );
-		foreach ( array_merge( ...array_values( array_filter( (array) $familles, 'is_array' ) ) ) as $famille ) {
-			if ( ! in_array( $famille['slug'] ?? '', array( 'texte', 'titres' ), true ) || empty( $famille['fontFace'][0]['src'] ) ) {
-				continue;
-			}
-			$src = (array) $famille['fontFace'][0]['src'];
-			$src = str_replace( 'file:./', get_stylesheet_directory_uri() . '/', (string) $src[0] );
-			if ( ! str_ends_with( $src, '.woff2' ) ) {
-				continue;
-			}
-			printf( '<link rel="preload" href="%s" as="font" type="font/woff2" crossorigin>' . "\n", esc_url( $src ) );
+		if ( ! is_singular() || ! str_contains( (string) get_post_field( 'post_content', get_queried_object_id() ), 'socle-piece' ) ) {
+			return;
 		}
-	},
-	2
+		wp_enqueue_script(
+			'socle-piece',
+			get_template_directory_uri() . '/assets/piece.js',
+			array(),
+			wp_get_theme( 'socle' )->get( 'Version' ),
+			array(
+				'in_footer' => true,
+				'strategy'  => 'defer',
+			)
+		);
+	}
 );
