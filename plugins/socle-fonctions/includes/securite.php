@@ -35,3 +35,55 @@ add_action(
 	},
 	1
 );
+
+/*
+ * Discrétion : le nom du compte qui publie ne doit apparaître nulle part sur le site public.
+ */
+
+// Liste des comptes (/wp-json/wp/v2/users) : réservée aux personnes connectées (l'éditeur s'en sert).
+add_filter(
+	'rest_endpoints',
+	static function ( $routes ) {
+		if ( ! is_user_logged_in() ) {
+			unset( $routes['/wp/v2/users'], $routes['/wp/v2/users/(?P<id>[\d]+)'] );
+		}
+		return $routes;
+	}
+);
+
+// Aperçus intégrés (oEmbed) : pas de nom d'auteur.
+add_filter(
+	'oembed_response_data',
+	static function ( $donnees ) {
+		unset( $donnees['author_name'], $donnees['author_url'] );
+		return $donnees;
+	}
+);
+
+// Flux RSS : l'auteur affiché est le nom du site.
+add_filter(
+	'the_author',
+	static function ( $auteur ) {
+		return is_feed() ? get_bloginfo( 'name' ) : $auteur;
+	}
+);
+
+// E-mails envoyés par le site : au nom du site (et non « WordPress »), depuis l'adresse de la fiche
+// quand elle est sur le domaine du site (sinon l'hébergeur garde son adresse, pour ne pas finir en indésirables).
+add_filter(
+	'wp_mail_from_name',
+	static function ( $nom ) {
+		return 'WordPress' === $nom ? wp_specialchars_decode( get_bloginfo( 'name' ), ENT_QUOTES ) : $nom;
+	}
+);
+add_filter(
+	'wp_mail_from',
+	static function ( $adresse ) {
+		$email   = function_exists( 'socle_info' ) ? (string) socle_info( 'email' ) : '';
+		$domaine = preg_replace( '/^www\./', '', (string) wp_parse_url( home_url(), PHP_URL_HOST ) );
+		if ( is_email( $email ) && $domaine && strtolower( substr( strrchr( $email, '@' ), 1 ) ) === strtolower( $domaine ) ) {
+			return $email;
+		}
+		return $adresse;
+	}
+);
