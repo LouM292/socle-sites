@@ -143,6 +143,37 @@ add_action(
 	}
 );
 
+// Composeur (choix de matières) : seulement sur les pages qui en contiennent un.
+add_action(
+	'wp_enqueue_scripts',
+	static function () {
+		if ( ! is_singular() || ! str_contains( (string) get_post_field( 'post_content', get_queried_object_id() ), 'socle-composeur' ) ) {
+			return;
+		}
+		wp_enqueue_script(
+			'socle-composeur',
+			get_template_directory_uri() . '/assets/composeur.js',
+			array(),
+			wp_get_theme( 'socle' )->get( 'Version' ),
+			array(
+				'in_footer' => true,
+				'strategy'  => 'defer',
+			)
+		);
+		wp_localize_script(
+			'socle-composeur',
+			'socleComposeur',
+			array(
+				/* translators: %s: matières choisies, par exemple « carrelage bleu nuit, robinetterie cuivre, meuble chêne ». */
+				'image'  => __( 'Image de synthèse : salle de bains, %s', 'socle' ),
+				/* translators: %s: matières choisies. */
+				'projet' => __( 'Salle de bains composée sur le site : %s.', 'socle' ),
+				'type'   => __( 'Salle de bains', 'socle' ),
+			)
+		);
+	}
+);
+
 // Précharge les polices du texte et des titres de l'identité active : texte affiché plus tôt, sans saut de mise en page.
 add_action(
 	'wp_head',

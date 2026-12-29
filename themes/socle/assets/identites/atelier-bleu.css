@@ -1,0 +1,384 @@
+/*
+ * Identité « Atelier bleu » (démo plombier Cuivrance) : blanc, bleu très pâle, bleu outil, bleu marine.
+ * Chargée seulement quand cette identité est active (voir functions.php).
+ * Formes : grandes sections arrondies, cartes blanches, boutons en pastille. Une seule petite touche de rouge,
+ * comme l'étiquette d'un bleu de travail, sur la photo d'accueil.
+ */
+
+body {
+	--bleu: var(--wp--preset--color--accent);
+	--marine: var(--wp--preset--color--contrast);
+	--clair: var(--wp--preset--color--base-2);
+	--ciel: var(--wp--custom--ciel);
+	--trait: var(--wp--custom--filet);
+	--texte: var(--wp--preset--color--muted);
+	--ombre: 0 24px 60px -28px rgb(28 43 74 / .3);
+	--air: clamp(4.25rem, 8vw, 7rem);
+	--marge: max(16px, (100vw - 1408px) / 2);
+}
+
+.wp-site-blocks > main { margin-block-start: 0; }
+main :is(h1, h2, h3) { margin-block: 0; text-wrap: balance; }
+main h1, main .socle-accroche h1 { max-width: 20ch; }
+.socle-chapeau { max-width: 36rem; margin-block: 0; font-size: 1.25rem; line-height: 1.5; color: var(--texte); text-wrap: pretty; }
+.socle-mention { margin: 0; font-size: .95rem; color: var(--texte); }
+.is-style-etiquette { font-size: 1rem; font-weight: 560; letter-spacing: 0; text-transform: none; color: var(--texte); }
+:where(a, button, summary, input, select, textarea):focus-visible { outline: 3px solid var(--bleu); outline-offset: 3px; }
+
+/* Sections : blanches, ou bleu pâle avec de grands arrondis (le fond est posé derrière, en retrait des bords). */
+:where(.wp-block-post-content) > :is(.socle-ab-blanc, .socle-ab-pale) { padding-block: var(--air); }
+.socle-ab-pale, .is-style-section-accent:not(.socle-contact) { position: relative; isolation: isolate; }
+.socle-ab-pale::before, .is-style-section-accent:not(.socle-contact)::before {
+	content: ""; position: absolute; z-index: -1; inset: 0 var(--marge); max-width: none !important; margin: 0 !important; border-radius: 40px; background: var(--clair);
+}
+.socle-ab-ciel::before { background: linear-gradient(160deg, #d3e4f4, #e9f1f9 70%); }
+:is(.socle-ab-pale, .socle-ab-ciel) .socle-mention a, :is(.socle-ab-pale, .socle-ab-ciel) .socle-mention { color: var(--marine); }
+[id] { scroll-margin-top: 6.5rem; }
+/* Les zones à fond gardent de l'air sur les côtés quand la fenêtre est plus étroite que le contenu. */
+.socle-ab-pale > .alignwide, .is-style-section-accent:not(.socle-contact) > .alignwide { width: calc(100% - clamp(0px, (1440px - 100vw), 2.5rem)); }
+.socle-ab-ouverture { display: grid; grid-template-columns: 1.25fr 1fr; gap: 1rem 4rem; align-items: end; margin-bottom: clamp(2rem, 4vw, 3.25rem) !important; }
+.socle-ab-ouverture:has(> :only-child) { display: block; }
+.socle-ab-ouverture + * { margin-top: 0; }
+/* Dans une grille, l'espace vient de la grille, pas de la marge entre blocs. */
+:is(.socle-ab-cartes, .socle-ab-inclus, .socle-ab-reperes, .socle-ab-ouverture, .socle-ab-duo, .socle-ab-methode, .socle-ab-service, .socle-ab-chantier, .socle-ab-details, .socle-ab-tete__cadre, .socle-ab-zone, .socle-composeur, .is-style-section-accent > .alignwide) > * { margin-block: 0 !important; }
+* + .socle-mention, .alignwide:has(> .socle-mention:only-child) { margin-top: 1.75rem !important; }
+.socle-ab-duo { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: 3rem 5rem; align-items: start; }
+.socle-ab-duo .socle-chapeau { margin-top: 1.25rem; }
+.socle-ab-duo .wp-block-buttons { margin-top: 2rem; }
+.socle-lien-fleche { margin: 1.5rem 0 0; }
+.socle-lien-fleche a { font-weight: 620; text-decoration: none; }
+.socle-lien-fleche a::after { content: ""; width: .55em; height: .55em; margin-left: .5em; border: solid currentColor; border-width: 2.5px 2.5px 0 0; border-radius: 1px; transform: rotate(45deg); }
+.socle-lien-fleche a:hover::after { transform: translateX(3px) rotate(45deg); }
+
+/* En-tête : collant, translucide, écrou bleu devant le nom. */
+.wp-block-template-part:has(> .socle-entete) { position: sticky; top: 0; z-index: 20; }
+.socle-entete { background: rgb(255 255 255 / .9); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); padding-block: 1.05rem !important; }
+.socle-entete .wp-block-site-tagline { display: none; }
+.socle-entete .wp-block-site-title a { display: inline-flex; align-items: center; gap: .65rem; }
+.socle-entete .wp-block-site-title a::before {
+	content: ""; width: 1.95rem; height: 1.95rem;
+	background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 34 34'%3E%3Cpath d='M17 1 31 9v16l-14 8L3 25V9z' fill='%230F6CBD' stroke='%230F6CBD' stroke-width='2' stroke-linejoin='round'/%3E%3Ccircle cx='17' cy='17' r='7' fill='%23fff'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+.socle-entete .wp-block-navigation { gap: 1.9rem; color: var(--marine); }
+.socle-entete .wp-block-navigation a { text-decoration: none; }
+.socle-entete .wp-block-navigation :is(a:hover, .current-menu-item > a) { color: var(--bleu); }
+.socle-entete .socle-appel .wp-element-button { padding: .7rem 1.3rem; }
+@media (min-width: 782px) { .socle-entete .wp-block-navigation + .wp-block-buttons { margin-left: 1rem; } }
+@media (min-width: 782px) and (max-width: 1100px) {
+	.socle-entete .wp-block-navigation { gap: 1.1rem; font-size: .95rem; }
+	.socle-entete .wp-block-navigation + .wp-block-buttons { margin-left: 0; }
+	.socle-entete .wp-block-site-title a { font-size: 1.55rem; gap: .45rem; }
+}
+.wp-block-navigation__responsive-container.is-menu-open { background: #fff !important; color: var(--marine) !important; }
+.wp-block-navigation__responsive-container.is-menu-open .wp-block-navigation__container { gap: 1.25rem; font-size: 1.75rem; font-weight: 660; letter-spacing: -.02em; }
+body .socle-bandeau-demo { background: var(--clair); color: var(--texte); }
+
+/* Boutons. */
+.is-style-outline > .wp-element-button { padding: calc(.95rem - 1.5px) 1.65rem; background: #fff; border: 1.5px solid #b9c6d8 !important; color: var(--marine) !important; }
+.is-style-outline > .wp-element-button:hover { background: var(--clair) !important; border-color: var(--bleu) !important; }
+@media (prefers-reduced-motion: no-preference) {
+	.wp-element-button { transition: background-color .2s, transform .2s; }
+	.wp-element-button:hover { transform: translateY(-1px); }
+}
+
+/* ——— Accueil : photo de métier, texte dans un panneau blanc découpé dans la photo ——— */
+.socle-ab-heros { padding-top: .75rem; }
+.socle-ab-heros > .socle-ab-heros__cadre { position: relative; display: flex; align-items: flex-end; box-sizing: border-box; max-width: none !important; margin-inline: calc(-1 * clamp(1.25rem, 4vw, 3.5rem) + max(16px, (100vw - 1360px) / 2)) !important; height: min(660px, 76vh); min-height: 580px; }
+.socle-accroche .socle-ab-heros__photo { display: block; position: absolute; inset: 0 0 0 34%; overflow: hidden; border-radius: 36px; }
+.socle-ab-heros__photo .wp-block-image { height: 100%; }
+.socle-ab-heros__photo.socle-illustration img { width: 100%; height: 100%; aspect-ratio: auto; object-fit: cover; object-position: 26% 50%; border-radius: 0; }
+.socle-illustration figcaption { top: auto; right: 1rem; bottom: 1rem; padding: .2rem .7rem; border-radius: 99px; background: #fff; color: var(--marine); font-size: .8rem; }
+.socle-ab-heros__texte { position: relative; box-sizing: border-box; width: min(650px, 54%); padding: 3.5rem 2rem 2.1rem 2.5rem; border-radius: 0 36px 0 0; background: #fff; }
+.socle-ab-heros__texte::before { content: ""; position: absolute; left: 100%; bottom: 0; width: 36px; height: 36px; background: radial-gradient(circle at 100% 0, transparent 35.5px, #fff 36px); }
+.socle-ab-heros__texte::after { content: ""; position: absolute; top: -12px; right: 62px; width: 22px; height: 46px; border-radius: 4px; background: var(--wp--custom--rouge); }
+.socle-ab-heros__texte h1::before { content: ""; position: absolute; left: calc((100vw - 2 * max(16px, (100vw - 1360px) / 2)) * .34); bottom: calc(100% - .5px); width: 36px; height: 36px; background: radial-gradient(circle at 100% 0, transparent 35.5px, #fff 36px); }
+.socle-ab-heros__texte h1 { max-width: 13em; }
+.socle-ab-heros__texte .socle-chapeau { max-width: 27em; margin: 1.25rem 0 1.9rem; }
+.socle-ab-engagements { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.5rem; margin: 0; padding: 2.5rem 0 3.25rem; list-style: none; }
+.socle-ab-engagements li { padding: .1rem 0 .1rem 1.1rem; border-left: 2px solid var(--ciel); font-size: 1.03rem; line-height: 1.4; }
+.socle-ab-engagements strong { display: block; margin-bottom: .25rem; color: var(--marine); font-size: 1.5rem; font-weight: 640; line-height: 1.1; letter-spacing: -.02em; }
+
+/* ——— En-têtes des autres pages ——— */
+.socle-ab-tete { padding-block: 1.5rem 0; }
+.socle-ab-tete__cadre { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 4rem; align-items: center; }
+.socle-ab-tete__texte { padding-block: 2rem; }
+.socle-ab-tete__texte > * + * { margin-top: 1.4rem; }
+.socle-fil { font-size: 1rem; margin: 0; }
+.socle-accroche .socle-ab-tete__photo { display: block; }
+.socle-ab-tete__photo.socle-illustration img { width: 100%; height: clamp(20rem, 34vw, 29rem); aspect-ratio: auto; object-fit: cover; object-position: 50% 45%; border-radius: 36px; }
+.socle-ab-tete--simple .socle-ab-tete__cadre { display: block; }
+.socle-ab-tete--simple .socle-ab-tete__texte { padding-block: 2.5rem 0; }
+.socle-accroche:not(.socle-ab-tete, .socle-ab-heros, .socle-ab-pale) { padding-block: 3.5rem 0 !important; }
+.socle-accroche:not(.socle-ab-tete, .socle-ab-heros, .socle-ab-pale) .has-muted-color { font-size: 1.25rem !important; max-width: 40rem; }
+.post-type-archive-realisation .socle-accroche .is-style-etiquette { display: none; }
+:where(.wp-block-post-content) > .socle-ab-colle { padding-top: 3rem; }
+.socle-ab-tete:has(+ .socle-ab-pale) { padding-bottom: 3.5rem; }
+.socle-ab-atelier { margin-top: .75rem !important; padding-top: clamp(3rem, 5vw, 4.5rem) !important; }
+
+/* ——— Cartes de métiers ——— */
+.socle-ab-cartes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.5rem; }
+.socle-ab-carte { position: relative; padding: 10px 10px 1.6rem; border-radius: 26px; background: #fff; }
+.socle-ab-carte .wp-block-image { margin: 0 0 1.4rem; overflow: hidden; border-radius: 18px; }
+.socle-ab-carte img { display: block; width: 100%; height: 236px; object-fit: cover; object-position: 50% 40%; }
+.socle-ab-carte > :not(.wp-block-image) { margin: 0 1.1rem; }
+.socle-ab-carte > h3 + p { margin-top: .55rem !important; }
+.socle-ab-carte h3 a { color: inherit; text-decoration: none; }
+.socle-ab-carte h3 a::after { content: ""; position: absolute; inset: 0; border-radius: 26px; }
+.socle-ab-carte h3 a:focus-visible { outline: 0; }
+.socle-ab-carte h3 a:focus-visible::after { outline: 3px solid var(--bleu); outline-offset: 3px; }
+.socle-ab-carte:has(a):hover { box-shadow: var(--ombre); }
+.socle-ab-carte:has(a):hover h3 { color: var(--bleu); }
+.socle-ab-carte--liste > .is-style-coches { margin-top: 1.1rem; }
+@media (prefers-reduced-motion: no-preference) {
+	.socle-ab-carte, .socle-ab-carte img { transition: box-shadow .3s, transform .4s; }
+	.socle-ab-carte:has(a):hover { transform: translateY(-3px); }
+	.socle-ab-carte:has(a):hover img { transform: scale(1.04); }
+}
+.is-style-coches { margin-block: 1.4rem 0; color: var(--marine); }
+.is-style-coches li::before { top: .4em; border-width: 0 0 2.5px 2.5px; border-color: var(--bleu); border-radius: 1px; }
+
+/* ——— Avant / après ——— */
+.socle-ab-chantier { display: grid; grid-template-columns: minmax(0, 1.9fr) minmax(0, 1fr); gap: 3.25rem; align-items: center; }
+.socle-ab-chantier + .socle-ab-chantier { margin-top: 4.75rem !important; }
+.socle-ab-chantier--inverse { grid-template-columns: minmax(0, 1fr) minmax(0, 1.9fr); }
+.socle-ab-chantier--inverse > figure { order: 2; }
+.socle-ab-chantier__texte h3 { margin-bottom: .9rem; font-size: 2.05rem; line-height: 1.1; letter-spacing: -.028em; }
+.socle-ab-chantier__texte > p { margin-block: 0; }
+.socle-ab-fiche { margin: 1.4rem 0 1.6rem; padding: 0; list-style: none; }
+.socle-ab-fiche li { display: flex; justify-content: space-between; gap: 1rem; padding: .75rem 0; border-top: 1px solid var(--trait); }
+.socle-ab-fiche strong { color: var(--marine); font-weight: 640; }
+.socle-avant-apres.est-actif .socle-avant-apres__cadre { border-radius: 32px; }
+.socle-avant-apres__photo { border-radius: 22px; }
+.socle-avant-apres .socle-avant-apres__libelle { top: auto; bottom: 1.1rem; padding: .6rem 1.05rem; border-radius: 99px; background: #fff; color: var(--marine); font-size: 1.25rem; font-weight: 640; line-height: 1; letter-spacing: 0; text-transform: none; }
+.socle-avant-apres__photo--avant .socle-avant-apres__libelle { left: 1.1rem; }
+.socle-avant-apres__photo--apres .socle-avant-apres__libelle { right: 1.1rem; background: var(--bleu); color: #fff; }
+.socle-avant-apres.est-actif .socle-avant-apres__poignee { width: 3px; background: #fff; }
+.socle-avant-apres.est-actif .socle-avant-apres__poignee::after {
+	content: ""; width: 60px; height: 60px; border: 0; box-shadow: 0 2px 12px rgb(23 32 56 / .25);
+	background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 60'%3E%3Cpath d='M23 20 13 30l10 10M37 20l10 10-10 10' fill='none' stroke='%231C2B4A' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+}
+.socle-avant-apres.est-actif .socle-avant-apres__cadre:has(.socle-avant-apres__curseur:focus-visible) .socle-avant-apres__poignee::after { outline: 4px solid var(--bleu); }
+.socle-avant-apres figcaption { margin-top: .75rem; font-size: .95rem; opacity: 1; }
+
+/* ——— Composeur ——— */
+.socle-composeur { display: grid; grid-template-columns: minmax(0, 1fr) 380px; padding: 12px; border-radius: 32px; background: #fff; box-shadow: var(--ombre); }
+.socle-composeur__vue { position: relative; margin: 0; aspect-ratio: 4 / 3; overflow: hidden; border-radius: 22px; background: var(--clair); }
+.socle-composeur__vue img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.socle-composeur__choix { display: flex; flex-direction: column; gap: 1.75rem; padding: 2.1rem 2.1rem 1.75rem; }
+.socle-composeur__choix > * { margin: 0; }
+.socle-composeur__choix > .wp-block-buttons { margin-top: auto; }
+.socle-composeur__choix .wp-block-button, .socle-composeur__choix .wp-element-button { width: 100%; box-sizing: border-box; }
+.socle-composeur :is(h2, h3) { margin-bottom: .85rem; font-size: 1.5rem; line-height: 1.1; letter-spacing: -.02em; }
+.socle-composeur__teintes { display: flex; flex-wrap: wrap; gap: .75rem; }
+.socle-composeur__teintes label { position: relative; display: block; width: 54px; height: 54px; cursor: pointer; }
+.socle-composeur__teintes input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.socle-composeur__teintes span, .socle-composeur li::before { display: block; width: 100%; height: 100%; border-radius: 50%; background: var(--teinte); box-shadow: inset 0 0 0 1px rgb(23 32 56 / .2); }
+.socle-composeur__teintes input:checked + span { box-shadow: 0 0 0 3px #fff, 0 0 0 6px var(--bleu); }
+.socle-composeur__teintes input:focus-visible + span { outline: 3px solid var(--marine); outline-offset: 8px; }
+.socle-composeur__nom { margin: .8rem 0 0 !important; line-height: 1.3; }
+.socle-composeur ul { display: flex; flex-wrap: wrap; gap: .5rem 1.1rem; margin: 0; padding: 0; list-style: none; }
+.socle-composeur li { display: flex; align-items: center; gap: .5rem; }
+.socle-composeur li::before { content: ""; width: 1.5rem; height: 1.5rem; }
+.socle-teinte-bleu { --teinte: #2f4f77; }
+.socle-teinte-blanc { --teinte: #f1f1ee; }
+.socle-teinte-vert { --teinte: #5f786a; }
+.socle-teinte-anthracite { --teinte: #3c4145; }
+.socle-teinte-cuivre { --teinte: linear-gradient(135deg, #e0b393, #b27a55 55%, #8e5a3a); }
+.socle-teinte-chrome { --teinte: linear-gradient(135deg, #f7f9fa, #b9c0c5 55%, #8c959b); }
+.socle-teinte-noir { --teinte: #1f2022; }
+.socle-teinte-chene { --teinte: #c19a6a; }
+.socle-teinte-noyer { --teinte: #6b4830; }
+
+/* ——— Méthode, étapes, prestations en alternance ——— */
+.socle-ab-methode { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4.5rem; align-items: center; }
+.socle-ab-methode .socle-chapeau { margin-top: 1.25rem; }
+.socle-ab-photo .wp-block-image { margin: 0; }
+.socle-ab-photo img { display: block; width: 100%; object-fit: cover; border-radius: 32px; }
+.socle-ab-methode .socle-ab-photo img { height: 600px; object-position: 70% 70%; }
+.socle-ab-etapes { margin: 1.6rem 0 0; padding: 0; list-style: none; }
+.socle-ab-duo > .socle-ab-etapes { margin-top: 0; }
+.socle-ab-etapes li { display: grid; grid-template-columns: 9.5rem 1fr; gap: 1.25rem; padding: 1.25rem 0; border-top: 1px solid var(--trait); }
+.socle-ab-pale .socle-ab-etapes li { border-color: #c9d8e8; }
+.socle-ab-etapes strong { color: var(--marine); font-size: 1.5rem; font-weight: 650; line-height: 1.1; letter-spacing: -.02em; }
+.socle-ab-service { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4.5rem; align-items: center; }
+.socle-ab-service + .socle-ab-service { margin-top: clamp(3.5rem, 6vw, 5.5rem) !important; }
+.socle-ab-service--inverse > .socle-ab-photo { order: 2; }
+.socle-ab-service .socle-ab-photo img { height: clamp(18rem, 32vw, 27rem); }
+.socle-ab-service h2 + p { margin-top: 1rem; }
+.socle-ab-inclus { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.25rem; }
+.socle-engagement { padding: 1.9rem 1.75rem; border-radius: 26px; background: #fff; }
+.socle-engagement h3 { margin: 0 0 .6rem; font-size: 1.5rem; }
+.socle-engagement p { color: var(--texte); }
+.socle-ab-encart { padding: 2.25rem; border-radius: 32px; background: var(--clair); }
+.socle-ab-reperes { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.25rem; margin: 0; padding: 0; list-style: none; counter-reset: repere; }
+.socle-ab-reperes li { padding: 1.75rem; border-radius: 26px; background: #fff; counter-increment: repere; }
+.socle-ab-reperes li::before { content: counter(repere); display: grid; place-items: center; width: 2.75rem; height: 2.75rem; margin-bottom: 2.25rem; border-radius: 50%; background: var(--bleu); color: #fff; font-size: 1.25rem; font-weight: 660; }
+.socle-ab-reperes strong { display: block; margin-bottom: .4rem; color: var(--marine); font-size: 1.4rem; font-weight: 660; line-height: 1.15; letter-spacing: -.02em; }
+.socle-marques p { max-width: 44rem; margin-inline: 0; }
+.socle-ab-marques { gap: 1.25rem !important; }
+.socle-ab-marques > .wp-block-column { padding: 1.75rem; border-radius: 26px; background: #fff; }
+.socle-ab-marques h3 { font-size: 1.35rem; }
+.socle-ab-marques p { margin: .5rem 0 0; }
+
+/* Détails de la salle de bains : le texte et trois images. */
+.socle-ab-details { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem; }
+.socle-ab-details__texte { align-self: center; padding: 0 3rem 2rem 0; }
+.socle-ab-details__texte .socle-chapeau { margin-top: 1.25rem; }
+.socle-ab-details > .wp-block-image { margin: 0; }
+.socle-ab-details img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 32px; }
+
+/* ——— Réalisations ——— */
+.socle-realisations .wp-block-post-template { gap: 2.5rem 1.5rem; grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr)) !important; }
+.socle-realisations .wp-block-post-featured-image { margin: 0; overflow: hidden; border-radius: 26px; }
+.socle-realisations .wp-block-post-featured-image img { border-radius: 0; }
+.socle-realisations .wp-block-post-title { margin-top: .25rem; color: var(--marine); font-size: 1.5rem; font-weight: 660; line-height: 1.15; letter-spacing: -.02em; }
+.socle-realisations .wp-block-post-excerpt { margin-top: 1.1rem; }
+@media (prefers-reduced-motion: no-preference) {
+	.socle-realisations .wp-block-post-featured-image img { transition: transform .5s; }
+	.socle-realisations .wp-block-post:hover img { transform: scale(1.04); }
+}
+.single-realisation main > .socle-accroche + .wp-block-group { padding-block: 2rem 5rem !important; }
+.single-realisation .wp-block-post-content > * { max-width: 1040px !important; }
+.single-realisation .wp-block-post-content > p { font-size: 1.25rem; }
+.single-realisation .socle-accroche > * { max-width: 1040px !important; }
+.single-realisation main h1 { max-width: 20ch !important; margin-left: max(0px, (100% - 1040px) / 2) !important; }
+.single-realisation main .wp-block-gallery { gap: 1.5rem; margin-top: 1.5rem; }
+@media (min-width: 782px) { .single-realisation main .wp-block-gallery:has(> :nth-child(2):last-child) { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); } .single-realisation main .wp-block-gallery:has(> :nth-child(2):last-child) > .wp-block-image { width: auto !important; } }
+.single-realisation main .wp-block-gallery img { border-radius: 26px; }
+.single-realisation main .wp-block-gallery.is-cropped .wp-block-image { flex-direction: column; }
+.single-realisation main .wp-block-gallery .wp-block-image figcaption { position: static; padding: .6rem 0 0; background: none; color: var(--texte); font-size: .95rem; text-align: left; text-shadow: none; }
+.single-realisation main .wp-block-gallery .wp-block-image::before { content: none; }
+
+/* ——— Avis ——— */
+.socle-avis { gap: 1.5rem !important; }
+.socle-avis > .wp-block-column { display: flex; padding: 2rem 1.9rem; border: 0; border-radius: 26px; background: #fff; }
+.socle-avis > .wp-block-column::before { content: none; }
+.socle-avis .wp-block-quote { display: flex; flex-direction: column; color: var(--marine); font-size: 1.25rem; line-height: 1.45; }
+.socle-avis .wp-block-quote p { margin: 0 0 1.5rem; }
+.socle-avis .wp-block-quote cite { margin-top: auto; padding: 0; border: 0; color: var(--texte); font-size: 1rem; font-weight: 400; }
+.socle-avis cite strong { display: block; color: var(--marine); }
+
+/* ——— Questions ——— */
+.socle-faq .wp-block-details { padding: 0 1.6rem; border: 0; border-radius: 22px; background: var(--clair); }
+.socle-ab-pale .socle-faq .wp-block-details { background: #fff; }
+.socle-faq .wp-block-details summary { padding-block: 1.15rem; color: var(--marine); font-size: 1.2rem; font-weight: 640; }
+.socle-faq .wp-block-details summary::after { flex: none; font-size: 1.7rem; font-weight: 400; color: var(--bleu); }
+.socle-faq .wp-block-details > :not(summary) { margin: 0 0 1.4rem; }
+
+/* ——— Carte ——— */
+.socle-ab-zone { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr); gap: 4rem; align-items: center; }
+.socle-ab-zone .socle-chapeau { margin-top: 1.25rem; }
+.socle-zone svg { border-radius: 32px; }
+.socle-zone { color: var(--marine); }
+.socle-zone__cadre, .socle-zone__legende, .socle-zone__echelle { display: none; }
+.socle-zone__rayon { stroke: var(--bleu); }
+.socle-zone__commune--desservie { stroke: #fff; stroke-width: 1; }
+.socle-zone__lieu { font-size: 10.5px; letter-spacing: 0; }
+.socle-zone--fond .socle-zone__nom { font-size: 12px; font-weight: 620; letter-spacing: 0; text-transform: none; stroke: #fff; }
+.socle-zone--fond .socle-zone__nom--centre { font-size: 17px; font-weight: 750; }
+.socle-zone__source { font-size: .85rem; opacity: 1; color: var(--texte); }
+.socle-ab-carte-zone .socle-zone { display: grid; grid-template-columns: minmax(0, 1.75fr) minmax(0, 1fr); gap: .5rem 3.5rem; align-items: center; }
+.socle-ab-carte-zone figcaption { grid-column: 2; grid-row: 1; margin: 0; }
+.socle-ab-carte-zone .socle-zone__source { grid-column: 1; grid-row: 2; }
+.socle-ab-carte-zone .socle-zone__liste { display: block; margin: 0; }
+.socle-zone__liste li { padding: .42rem 0; border-top: 1px solid var(--trait); color: var(--marine); font-weight: 560; }
+.socle-zone__liste li:first-child { border-top: 0; }
+.socle-zone__liste li::before { content: none; }
+
+/* ——— Demande de devis ——— */
+.socle-ab-formulaire { gap: 1.5rem !important; }
+@media (min-width: 782px) { .socle-ab-formulaire > .wp-block-column.socle-colonne-contact { flex: 0 0 min(24rem, 38%) !important; } }
+.socle-carte-formulaire { padding: clamp(1.5rem, 3.5vw, 3rem); border-radius: 32px; background: var(--clair); box-shadow: none; }
+.socle-carte-formulaire > h2 { margin-bottom: 1rem; }
+.socle-carte-formulaire .socle-devis { color: var(--marine); --socle-devis-filet: #8093ad; --socle-devis-rayon: 14px; }
+.socle-carte-formulaire .socle-devis :is(.socle-devis__option, .socle-devis__case, input, select, textarea) { background-color: #fff !important; }
+.socle-carte-formulaire .socle-devis div:has(> #socle-consentement) { background: none !important; }
+.socle-contact.is-style-section-accent { padding: 2.25rem; border-radius: 32px; }
+.socle-contact > h2 { font-size: 2rem; color: #fff; }
+.socle-contact [class*="socle-icone-"]::before { background: #fff; }
+.socle-contact__ligne { border-color: rgb(255 255 255 / .3); }
+.socle-contact :is(.socle-contact__libelle, .socle-contact__intro) { font-size: 1rem; letter-spacing: 0; text-transform: none; opacity: 1; }
+.socle-contact .socle-appel.socle-contact__lien .wp-element-button { font-size: 1.9rem; font-weight: 680; letter-spacing: -.02em; }
+.socle-contact .socle-contact__lien .wp-element-button:hover { transform: none; }
+
+/* ——— Fin de page : carte bleue arrondie, le numéro en grand ——— */
+.is-style-section-accent:not(.socle-contact) { margin-block-start: clamp(3rem, 6vw, 5rem) !important; padding-block: clamp(3rem, 6vw, 5.25rem) !important; background: none; }
+.socle-ab-pale + .is-style-section-accent:not(.socle-contact) { margin-block-start: 1rem !important; }
+.socle-ab-blanc + .is-style-section-accent:not(.socle-contact) { margin-block-start: 0 !important; }
+.is-style-section-accent:not(.socle-contact)::before { background: var(--bleu); }
+.is-style-section-accent:not(.socle-contact) > .alignwide { display: grid; grid-template-columns: 1.3fr 1fr; gap: 2rem 4rem; align-items: center; }
+.is-style-section-accent h2 { color: #fff; }
+.is-style-section-accent:not(.socle-contact) h2 + p { max-width: 28em; margin: 1.1rem 0 0; font-size: 1.25rem; }
+.is-style-section-accent:not(.socle-contact) .wp-block-buttons { display: flex; flex-direction: column; align-items: flex-start; gap: 1.5rem; }
+.is-style-section-accent:not(.socle-contact) .wp-block-button:not(.is-style-outline) .wp-element-button { background: #fff; color: var(--marine); }
+.is-style-section-accent:not(.socle-contact) .wp-block-button:not(.is-style-outline) .wp-element-button:hover { background: var(--ciel); }
+.is-style-section-accent:not(.socle-contact) .socle-appel { order: -1; }
+.is-style-section-accent:not(.socle-contact) .socle-appel .wp-element-button { padding: 0; border: 0 !important; border-radius: 8px; background: none !important; color: #fff !important; font-size: clamp(2.6rem, 5vw, 4.4rem); font-weight: 680; line-height: 1; letter-spacing: -.03em; white-space: nowrap; }
+.is-style-section-accent:not(.socle-contact) .socle-appel .wp-element-button:hover { text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: .15em; }
+.is-style-section-accent a:focus-visible { outline-color: #fff; }
+
+/* Pied de page blanc. */
+.socle-pied.has-background { background: #fff !important; color: var(--texte); font-size: 1rem; }
+.socle-pied .wp-block-heading { font-size: 1.2rem !important; }
+.socle-pied .socle-nom { font-size: 1.6rem; color: var(--marine); letter-spacing: -.02em; }
+.socle-pied .socle-pied-email .wp-element-button { transform: none; }
+
+/* Pages de texte. */
+main > .wp-block-post-title { margin-top: 3.5rem; }
+body:is(.privacy-policy, .page-template-default) main > .wp-block-post-content h2 { margin-top: 2.5rem; font-size: 1.75rem; }
+body.page-template-default main > .wp-block-post-content h3 { margin-top: 1.75rem; }
+
+@media (max-width: 1100px) {
+	.socle-contact.is-style-section-accent { padding: 1.6rem; }
+	.socle-contact .socle-contact__lien:not(.socle-appel) .wp-element-button { font-size: 1rem; white-space: nowrap; }
+	.socle-ab-carte-zone .socle-zone { align-items: start; gap: .5rem 2rem; }
+	.socle-composeur { grid-template-columns: minmax(0, 1fr); }
+	.socle-composeur__choix { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); }
+	.socle-composeur__choix > .wp-block-buttons { align-self: end; }
+	.socle-ab-cartes, .socle-ab-inclus, .socle-ab-reperes { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+	.socle-ab-engagements { grid-template-columns: 1fr 1fr; }
+	.socle-ab-methode, .socle-ab-service, .socle-ab-duo, .socle-ab-tete__cadre { gap: 2.5rem; }
+	.socle-ab-etapes li { grid-template-columns: 1fr; gap: .3rem; }
+}
+@media (max-width: 781px) {
+	/* La barre Appeler / Devis recouvre le bas : le pied de page fait la place. */
+	body { --marge: 8px; padding-bottom: 0; }
+	.socle-pied.has-background { padding-bottom: 7rem !important; }
+	.socle-ab-pale::before, .is-style-section-accent:not(.socle-contact)::before { border-radius: 28px; }
+	.socle-ab-pale > .alignwide, .is-style-section-accent:not(.socle-contact) > .alignwide { width: calc(100% - .75rem); }
+	.socle-ab-ouverture, .socle-ab-duo, .socle-ab-methode, .socle-ab-service, .socle-ab-chantier, .socle-ab-tete__cadre, .socle-ab-zone, .socle-ab-details, .is-style-section-accent:not(.socle-contact) > .alignwide, .socle-ab-carte-zone .socle-zone { grid-template-columns: minmax(0, 1fr); }
+	.socle-ab-cartes, .socle-ab-inclus, .socle-ab-reperes { grid-template-columns: minmax(0, 1fr); gap: 1rem; }
+	.socle-chapeau, .is-style-section-accent:not(.socle-contact) h2 + p { font-size: 1.15rem; }
+	.socle-ab-heros > .socle-ab-heros__cadre { display: block; height: auto; min-height: 0; margin-inline: 0 !important; }
+	.socle-accroche .socle-ab-heros__photo { position: relative; inset: auto; height: 330px; margin-inline: -.5rem; border-radius: 26px; }
+	.socle-ab-heros__texte { width: auto; padding: 1.75rem 0 0; border-radius: 0; }
+	:is(.socle-ab-heros__texte, .socle-ab-heros__texte h1)::before, .socle-ab-heros__texte::after { content: none; }
+	.socle-ab-engagements { gap: 1.25rem; padding-block: 2.25rem 2.5rem; }
+	.socle-ab-engagements strong { font-size: 1.25rem; }
+	.socle-ab-engagements li { padding-left: .8rem; font-size: 1rem; }
+	.socle-ab-carte img { height: 210px; }
+	.socle-ab-chantier { gap: 1.5rem; }
+	.socle-ab-chantier--inverse > figure, .socle-ab-service--inverse > .socle-ab-photo { order: 0; }
+	.socle-ab-chantier > figure { margin-inline: -.5rem; }
+	.socle-ab-chantier__texte h3 { font-size: 1.75rem; }
+	.socle-avant-apres.est-actif .socle-avant-apres__cadre { border-radius: 24px; }
+	.socle-avant-apres .socle-avant-apres__libelle { font-size: 1.05rem; }
+	.socle-composeur { margin-inline: -.5rem !important; width: auto !important; padding: 8px; border-radius: 24px; }
+	.socle-composeur__vue { border-radius: 18px; }
+	.socle-composeur__choix { grid-template-columns: minmax(0, 1fr); padding: 1.6rem 1rem 1.1rem; }
+	.socle-ab-methode > .socle-ab-photo { order: -1; }
+	.socle-ab-methode .socle-ab-photo img { height: 340px; }
+	.socle-ab-methode, .socle-ab-service, .socle-ab-duo { gap: 2rem; }
+	.socle-ab-tete__cadre { gap: .5rem; }
+	.socle-ab-tete__texte { padding-block: .5rem 1.5rem; }
+	.socle-ab-details__texte { padding: 0 0 1rem; }
+	.socle-ab-details img, .socle-ab-photo img, .socle-ab-tete__photo.socle-illustration img { border-radius: 26px; }
+	.socle-ab-carte-zone figcaption { grid-column: 1; grid-row: 3; }
+	.socle-ab-carte-zone .socle-zone__liste { columns: 2; column-gap: 1.5rem; }
+	.socle-ab-carte-zone .socle-zone { gap: 1rem; }
+	.socle-zone__liste li { break-inside: avoid; border-top: 0; border-bottom: 1px solid var(--trait); }
+	.socle-zone__lieu { display: none; }
+	.socle-zone--fond .socle-zone__nom { font-size: 15px; }
+	.socle-ab-colle { padding-top: 2rem; }
+	.socle-carte-formulaire, .socle-contact.is-style-section-accent { margin-inline: -.5rem; border-radius: 26px; }
+}
