@@ -136,3 +136,40 @@ add_filter(
 	10,
 	2
 );
+
+/**
+ * Page des mentions légales à garder hors des moteurs de recherche ?
+ * Oui dès que la fiche porte le nom d'un exploitant (entreprise individuelle) : la page reste publique
+ * et liée dans le pied de page, mais une recherche sur ce nom ne doit pas y mener.
+ *
+ * @return WP_Post|null Page concernée.
+ */
+function socle_mentions_non_indexees() {
+	return '' !== socle_info( 'exploitant' ) ? get_page_by_path( 'mentions-legales' ) : null;
+}
+
+add_filter(
+	'wp_robots',
+	static function ( $robots ) {
+		$mentions = socle_mentions_non_indexees();
+		if ( $mentions && is_page( $mentions->ID ) ) {
+			$robots['noindex']   = true;
+			$robots['noarchive'] = true;
+		}
+		return $robots;
+	}
+);
+
+// Une page non indexée n'a pas sa place dans le plan du site.
+add_filter(
+	'wp_sitemaps_posts_query_args',
+	static function ( $args, $type ) {
+		$mentions = 'page' === $type ? socle_mentions_non_indexees() : null;
+		if ( $mentions ) {
+			$args['post__not_in'] = array_merge( $args['post__not_in'] ?? array(), array( $mentions->ID ) ); // phpcs:ignore WordPressVIPMinimum.Performance.WPQueryParams.PostNotIn_post__not_in -- une seule page exclue.
+		}
+		return $args;
+	},
+	10,
+	2
+);
