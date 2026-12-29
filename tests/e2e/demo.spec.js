@@ -10,6 +10,7 @@ const PAGES = [
 	'/',
 	'/prestations/',
 	'/prestations/pompe-a-chaleur/',
+	'/salle-de-bains/',
 	'/realisations/',
 	'/l-entreprise/',
 	'/zone-d-intervention/',
@@ -52,7 +53,7 @@ test.describe( 'Pages de la démo', () => {
 	} );
 
 	test( 'chaque page a une description pour les moteurs de recherche', async ( { page } ) => {
-		for ( const adresse of [ '/', '/prestations/', '/zone-d-intervention/', '/devis/' ] ) {
+		for ( const adresse of [ '/', '/prestations/', '/salle-de-bains/', '/zone-d-intervention/', '/devis/' ] ) {
 			await page.goto( adresse );
 			await expect( page.locator( 'meta[name="description"]' ) ).toHaveAttribute( 'content', /.{50,}/ );
 		}
@@ -68,13 +69,7 @@ test.describe( 'Pages de la démo', () => {
 test.describe( 'Contenus fictifs signalés', () => {
 	test( 'les avis sont marqués comme fictifs', async ( { page } ) => {
 		await page.goto( '/' );
-		await expect( page.getByText( 'Avis fictifs – démonstration' ) ).toBeVisible();
-	} );
-
-	test( 'les chiffres clés sont marqués comme fictifs', async ( { page } ) => {
-		await page.goto( '/' );
-		await expect( page.getByText( 'Chiffres fictifs – démonstration' ) ).toBeVisible();
-		await expect( page.locator( '.socle-chiffres > .wp-block-column' ) ).toHaveCount( 3 );
+		await expect( page.getByText( 'Avis fictifs, écrits pour la démonstration.' ) ).toBeVisible();
 	} );
 
 	test( 'marques citées en texte, sans logo, sans prétendre à un partenariat', async ( { page } ) => {
@@ -85,22 +80,30 @@ test.describe( 'Contenus fictifs signalés', () => {
 		await expect( marques ).not.toContainText( /partenaire/i );
 	} );
 
-	test( 'sept réalisations, illustrations et mention « fictive »', async ( { page } ) => {
+	test( 'neuf réalisations, illustrations et mention « fictive »', async ( { page } ) => {
 		await page.goto( '/realisations/' );
 		const cartes = page.locator( '.socle-realisations .wp-block-post' );
-		await expect( cartes ).toHaveCount( 7 );
-		await cartes.first().locator( 'h2 a' ).click();
+		await expect( cartes ).toHaveCount( 9 );
+		await cartes.nth( 2 ).locator( 'h2 a' ).click();
 		await expect( page.locator( 'main' ) ).toContainText( 'Réalisation fictive' );
 		await expect( page.locator( 'main img' ).first() ).toHaveAttribute( 'alt', /^Photo d’illustration/ );
-		await expect( page.locator( 'main figcaption' ).first() ).toContainText( /(Photo|Montage) d’illustration.+ \/ (Pexels|Unsplash)/ );
+		await expect( page.locator( 'main figcaption' ).first() ).toContainText( /Photo d’illustration.+ \/ Pexels/ );
 	} );
 
-	test( 'photos d’illustration créditées : accroche, entreprise, mentions légales', async ( { page } ) => {
+	test( 'images de synthèse signalées partout où elles servent', async ( { page } ) => {
+		for ( const adresse of [ '/', '/salle-de-bains/', '/realisations/de-la-baignoire-a-la-douche-a-litalienne/' ] ) {
+			await page.goto( adresse );
+			await expect( page.locator( 'main' ), adresse ).toContainText( /images de synthèse/i );
+			await expect( page.locator( '.socle-avant-apres img' ).first() ).toHaveAttribute( 'alt', /^Image de synthèse/ );
+		}
+	} );
+
+	test( 'photos d’illustration créditées : accueil, entreprise, mentions légales', async ( { page } ) => {
 		await page.goto( '/' );
 		const accroche = page.locator( '.socle-illustration img' );
 		await expect( accroche ).toHaveAttribute( 'alt', /^Photo d’illustration/ );
 		await expect( accroche ).toHaveAttribute( 'src', /\.webp$/ );
-		await expect( page.locator( '.socle-illustration figcaption' ) ).toContainText( /Pexels|Unsplash/ );
+		await expect( page.locator( '.socle-illustration figcaption' ) ).toContainText( 'Pexels' );
 		await page.goto( '/l-entreprise/' );
 		await expect( page.locator( 'main figure img' ).first() ).toHaveAttribute( 'alt', /^Photo d’illustration/ );
 		await page.goto( '/mentions-legales/' );
@@ -109,23 +112,17 @@ test.describe( 'Contenus fictifs signalés', () => {
 	} );
 } );
 
-test.describe( 'Identité « Eau vive »', () => {
-	test( 'le tuyau relie la photo d’accueil aux trois métiers, une vanne par carte', async ( { page, isMobile } ) => {
-		await page.emulateMedia( { reducedMotion: 'reduce' } );
+test.describe( 'Identité « Atelier bleu »', () => {
+	test( 'six métiers sur l’accueil, chaque carte mène à une page et à un repère existants', async ( { page } ) => {
 		await page.goto( '/' );
-		await expect( page.locator( '.socle-ev-nourrice > .wp-block-column' ) ).toHaveCount( 3 );
-		const coude = await page.locator( '.socle-tuyau--coude' ).boundingBox();
-		const descente = await page.locator( '.socle-tuyau--descente' ).boundingBox();
-		// Même colonne, et aucun trou entre les deux morceaux.
-		expect( Math.abs( coude.x - descente.x ) ).toBeLessThan( 1.5 );
-		expect( Math.abs( coude.y + coude.height - descente.y ) ).toBeLessThan( 1.5 );
-		if ( ! isMobile ) {
-			const vanne = () => page.locator( '.socle-ev-nourrice > .wp-block-column' ).first().evaluate( ( c ) => getComputedStyle( c, '::after' ).transform );
-			expect( await vanne() ).toBe( 'none' );
-			await page.locator( '.socle-ev-nourrice > .wp-block-column' ).first().hover();
-			expect( await vanne() ).not.toBe( 'none' );
-			// L’eau arrive dans le tube de verre.
-			await expect.poll( () => page.locator( '.socle-ev-nourrice .wp-block-image' ).first().evaluate( ( c ) => getComputedStyle( c, '::before' ).backgroundPositionY.split( ', ' )[ 1 ] ) ).toBe( '0px' );
+		const liens = page.locator( '.socle-ab-carte h3 a' );
+		await expect( liens ).toHaveCount( 6 );
+		for ( const adresse of await liens.evaluateAll( ( as ) => as.map( ( a ) => a.getAttribute( 'href' ) ) ) ) {
+			await page.goto( adresse );
+			const repere = new URL( page.url() ).hash;
+			if ( repere ) {
+				await expect( page.locator( repere ), adresse ).toHaveCount( 1 );
+			}
 		}
 	} );
 
@@ -136,20 +133,66 @@ test.describe( 'Identité « Eau vive »', () => {
 			expect( contenu, adresse ).toBeLessThanOrEqual( ecran );
 		}
 	} );
+} );
 
-	test( 'pompe à chaleur : schéma décrit pour les lecteurs d’écran, quatre repères expliqués', async ( { page } ) => {
-		await page.goto( '/prestations/pompe-a-chaleur/' );
-		await expect( page.locator( '.socle-ev-schema__dessin svg[role="img"]' ) ).toHaveAttribute( 'aria-label', /module intérieur/ );
-		await expect( page.locator( '.socle-ev-schema__legende li' ) ).toHaveCount( 4 );
+test.describe( 'Composeur de salle de bains', () => {
+	test( 'les 36 images existent', async ( { page, request } ) => {
+		await page.goto( '/salle-de-bains/' );
+		const depart = await page.locator( '.socle-composeur__vue img' ).getAttribute( 'src' );
+		const choix = await page.locator( '.socle-composeur__groupe' ).evaluateAll( ( gs ) => gs.map( ( g ) => [ ...g.querySelectorAll( 'input' ) ].map( ( i ) => i.value ) ) );
+		expect( choix.map( ( c ) => c.length ) ).toEqual( [ 4, 3, 3 ] );
+		for ( const a of choix[ 0 ] ) {
+			for ( const b of choix[ 1 ] ) {
+				for ( const c of choix[ 2 ] ) {
+					const reponse = await request.head( depart.replace( /[^/]+$/, `${ a }-${ b }-${ c }.webp` ) );
+					expect( reponse.status(), `${ a }-${ b }-${ c }` ).toBe( 200 );
+				}
+			}
+		}
+	} );
+
+	test( 'l’image suit les choix, à la souris et au clavier, et le projet part dans la demande de devis', async ( { page } ) => {
+		await page.goto( '/' );
+		const bloc = page.locator( '.socle-composeur' );
+		await bloc.getByRole( 'radio', { name: 'Vert sauge' } ).check();
+		await bloc.getByRole( 'radiogroup', { name: 'Robinetterie' } ).getByRole( 'radio', { name: 'Cuivre' } ).focus();
+		await page.keyboard.press( 'ArrowRight' );
+		await bloc.getByRole( 'radio', { name: 'Noyer' } ).check();
+		const image = bloc.locator( 'img' ).last();
+		await expect( image ).toHaveAttribute( 'src', /vert-chrome-noyer\.webp$/ );
+		await expect( image ).toHaveAttribute( 'alt', /carrelage vert sauge, robinetterie chrome, meuble noyer/ );
+
+		await bloc.getByRole( 'link', { name: 'Faire chiffrer ce projet' } ).click();
+		await expect( page.getByLabel( 'Salle de bains', { exact: true } ) ).toBeChecked();
+		await expect( page.getByLabel( 'Décrivez votre besoin *' ) ).toHaveValue( 'Salle de bains composée sur le site : carrelage vert sauge, robinetterie chrome, meuble noyer.' );
+	} );
+
+	test( 'un lien piégé ne peut rien injecter dans le formulaire', async ( { page } ) => {
+		await page.goto( '/devis/?type=Inconnu&projet=' + encodeURIComponent( '</textarea><script>window.pirate=1</script>Bonjour' ) );
+		expect( await page.evaluate( () => window.pirate ) ).toBeUndefined();
+		await expect( page.locator( '#socle-message' ) ).not.toHaveValue( /script/ );
+		await expect( page.locator( 'input[name="type"]:checked' ) ).toHaveCount( 0 );
+	} );
+
+	test( 'sans JavaScript, l’image, la liste des choix et le bouton restent là', async ( { browser } ) => {
+		const contexte = await browser.newContext( { javaScriptEnabled: false } );
+		const page = await contexte.newPage();
+		await page.goto( '/salle-de-bains/' );
+		const bloc = page.locator( '.socle-composeur' );
+		await expect( bloc.locator( 'img' ) ).toBeVisible();
+		await expect( bloc.getByText( 'Vert sauge' ) ).toBeVisible();
+		await expect( bloc.getByRole( 'link', { name: 'Faire chiffrer ce projet' } ) ).toHaveAttribute( 'href', /\/devis\/$/ );
+		await contexte.close();
 	} );
 } );
 
 test.describe( 'Avant / après', () => {
 	test( 'le curseur se déplace à la souris et au clavier, la mention d’illustration est visible', async ( { page } ) => {
 		await page.goto( '/' );
+		await expect( page.locator( '.socle-avant-apres' ) ).toHaveCount( 2 );
 		const bloc = page.locator( '.socle-avant-apres' ).first();
 		await expect( bloc ).toHaveClass( /est-actif/ );
-		await expect( bloc.locator( 'figcaption' ) ).toContainText( 'pas un chantier réel' );
+		await expect( bloc.locator( 'figcaption' ) ).toContainText( 'images de synthèse' );
 		await expect( bloc.locator( 'img' ) ).toHaveCount( 2 );
 		const curseur = bloc.getByRole( 'slider', { name: /Comparer les photos Avant et Après/ } );
 		await expect( curseur ).toHaveAttribute( 'aria-valuetext', 'Avant visible à 50 %' );
@@ -178,8 +221,9 @@ test.describe( 'Avant / après', () => {
 	} );
 
 	test( 'la réalisation de démonstration montre aussi l’avant / après', async ( { page } ) => {
-		await page.goto( '/realisations/salle-de-bains-des-annees-70-renovee-de-a-a-z/' );
+		await page.goto( '/realisations/de-la-baignoire-a-la-douche-a-litalienne/' );
 		await expect( page.locator( 'main .socle-avant-apres' ) ).toHaveCount( 1 );
+		await expect( page.locator( 'main .wp-block-gallery img' ) ).toHaveCount( 2 );
 	} );
 } );
 
@@ -230,7 +274,7 @@ test.describe( 'Formulaire de devis', () => {
 	 * @param {import('@playwright/test').Page} page Page.
 	 */
 	async function remplir( page ) {
-		await page.getByLabel( 'Dépannage ou fuite' ).check();
+		await page.getByLabel( 'Entretien ou réparation' ).check();
 		await page.getByLabel( 'Fuite d’eau' ).check();
 		await page.getByLabel( 'Urgent', { exact: true } ).check();
 		await page.getByLabel( 'Commune du chantier *' ).fill( 'Guipavas' );
@@ -243,7 +287,7 @@ test.describe( 'Formulaire de devis', () => {
 	test( 'la précision n’apparaît que pour le type choisi', async ( { page } ) => {
 		await page.goto( '/devis/' );
 		await expect( page.getByLabel( 'Fuite d’eau' ) ).toBeHidden();
-		await page.getByLabel( 'Dépannage ou fuite' ).check();
+		await page.getByLabel( 'Entretien ou réparation' ).check();
 		await expect( page.getByLabel( 'Fuite d’eau' ) ).toBeVisible();
 		await expect( page.getByLabel( 'Remplacement de chaudière' ) ).toBeHidden();
 	} );
