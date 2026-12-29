@@ -84,6 +84,11 @@ function socle_demo_config( $demo = null ) {
 			'icone'                   => 'icone',
 			'image_partage'           => 'partage',
 			'promesse_devis'          => 'Une réponse sous 48 h ouvrées.',
+			// Adresses des démos en ligne : captures et réalisations y mènent ({{lien:cuivrance}}).
+			'liens_demos'             => array(
+				'cuivrance'  => 'https://plombier.atenumis.fr/',
+				'feuillance' => 'https://paysagiste.atenumis.fr/',
+			),
 			'description_realisation' => 'Sites internet réalisés par l’atelier ATENUMIS : démonstrations pour des artisans fictifs, avec captures d’écran.',
 			'mention_realisation'     => 'Site de démonstration : l’entreprise, ses avis et ses réalisations sont fictifs.',
 			'accueil'                 => 'accueil',
@@ -100,8 +105,8 @@ function socle_demo_config( $demo = null ) {
 				array( 'confidentialite', 'Politique de confidentialité', '', 'Ce que deviennent les informations envoyées à ATENUMIS par le formulaire : usage, durée de conservation et droits. Aucun cookie publicitaire.' ),
 			),
 			'realisations'            => array(
-				array( 'Cuivrance, plombier-chauffagiste', 'Démo · Plombier-chauffagiste · 9 pages', 'cuivrance-accueil', 'Un site qui donne envie de lancer ses travaux : deux salles de bains en avant / après à faire glisser, une pièce à survoler qui montre ce qu’on installe et ce qui se cache derrière, une page par grand métier, la carte des communes et le numéro toujours à portée de main.', '', array( 'cuivrance-mobile', 'cuivrance-devis' ) ),
-				array( 'Feuillance, paysagiste', 'Démo · Paysagiste · 7 pages', 'feuillance-accueil', 'Un site qui montre les jardins avant d’en parler : grandes photos, plan de jardin dessiné qui présente les six savoir-faire, réalisations récentes, calendrier des saisons pour l’entretien et formulaire de projet.', '', array( 'feuillance-mobile', 'feuillance-jardin' ) ),
+				array( 'Cuivrance, plombier-chauffagiste', 'Démo · Plombier-chauffagiste · 9 pages', 'cuivrance-accueil', 'Un site qui donne envie de lancer ses travaux : deux salles de bains en avant / après à faire glisser, une pièce à survoler qui montre ce qu’on installe et ce qui se cache derrière, une page par grand métier, la carte des communes et le numéro toujours à portée de main.', '', array( 'cuivrance-mobile', 'cuivrance-devis' ), null, 'cuivrance' ),
+				array( 'Feuillance, paysagiste', 'Démo · Paysagiste · 7 pages', 'feuillance-accueil', 'Un site qui montre les jardins avant d’en parler : grandes photos, plan de jardin dessiné qui présente les six savoir-faire, réalisations récentes, calendrier des saisons pour l’entretien et formulaire de projet.', '', array( 'feuillance-mobile', 'feuillance-jardin' ), null, 'feuillance' ),
 			),
 			'menu'                    => array(
 				array( 'Sites internet', 'sites-internet' ),

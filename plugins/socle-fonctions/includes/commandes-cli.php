@@ -1,12 +1,34 @@
 <?php
 /**
  * Commandes WP-CLI de l'atelier (non utilisées chez le client).
+ * Les fonctions servent aussi à la page Outils > Remplir le site (mise en ligne sans WP-CLI).
  * Dans Studio : studio wp socle remplir-demo
  *
  * @package Socle
  */
 
 defined( 'ABSPATH' ) || exit;
+
+/**
+ * Avertissement pendant un remplissage : affiché par WP-CLI, ou gardé pour la page d'administration.
+ *
+ * @param string|null $message Message à ajouter ; null pour lire (et vider) la liste.
+ * @return string[] Avertissements gardés.
+ */
+function socle_demo_avertir( $message = null ) {
+	static $avertissements = array();
+	if ( null === $message ) {
+		$liste          = $avertissements;
+		$avertissements = array();
+		return $liste;
+	}
+	if ( defined( 'WP_CLI' ) && WP_CLI ) {
+		WP_CLI::warning( $message );
+	} else {
+		$avertissements[] = $message;
+	}
+	return $avertissements;
+}
 
 /**
  * Styles du site (Apparence > Éditeur > Styles) rattachés au thème actif.
@@ -146,7 +168,7 @@ function socle_demo_garder( $post, $ecraser, $conseil = 'lancez d’abord « wp 
 	if ( $ecraser || ! socle_demo_modifie( $post ) ) {
 		return false;
 	}
-	WP_CLI::warning( sprintf( '« %s » a été modifié dans WordPress : gardé tel quel (%s, ou --ecraser pour le remplacer).', $post->post_title, $conseil ) );
+	socle_demo_avertir( sprintf( '« %s » a été modifié dans WordPress : gardé tel quel (%s, ou --ecraser pour le remplacer).', $post->post_title, $conseil ) );
 	return true;
 }
 
@@ -212,7 +234,7 @@ function socle_demo_image( $nom, $alt, $legende = '' ) {
 		$alt
 	);
 	if ( is_wp_error( $id ) ) {
-		WP_CLI::warning( "Image $nom : " . $id->get_error_message() );
+		socle_demo_avertir( "Image $nom : " . $id->get_error_message() );
 		return 0;
 	}
 	update_post_meta( $id, '_wp_attachment_image_alt', $alt );
@@ -267,7 +289,7 @@ function socle_demo_video_id( $fichier ) {
 function socle_demo_video( $fichier ) {
 	$source = socle_demo_dossier() . "/videos/$fichier";
 	if ( ! is_readable( $source ) ) {
-		WP_CLI::warning( "Vidéo $fichier introuvable." );
+		socle_demo_avertir( "Vidéo $fichier introuvable." );
 		return '';
 	}
 	$empreinte = md5_file( $source );
@@ -290,7 +312,7 @@ function socle_demo_video( $fichier ) {
 		)
 	);
 	if ( is_wp_error( $nouveau ) ) {
-		WP_CLI::warning( "Vidéo $fichier : " . $nouveau->get_error_message() );
+		socle_demo_avertir( "Vidéo $fichier : " . $nouveau->get_error_message() );
 		return '';
 	}
 	if ( $id ) {
@@ -527,6 +549,19 @@ function socle_demo_ranger_retirees( $demo, $titres ) {
 }
 
 /**
+ * Bouton « Visiter le site de démo » (nouvel onglet) en bas d'une réalisation.
+ *
+ * @param string $url Adresse du site de démonstration (rien si vide).
+ * @return string Bloc Boutons.
+ */
+function socle_demo_bouton_visite( $url ) {
+	if ( ! $url ) {
+		return '';
+	}
+	return "\n\n<!-- wp:buttons -->\n<div class=\"wp-block-buttons\"><!-- wp:button -->\n<div class=\"wp-block-button\"><a class=\"wp-block-button__link wp-element-button\" href=\"" . esc_url( $url ) . '" target="_blank" rel="noreferrer noopener">' . esc_html__( 'Visiter le site de démo', 'socle-fonctions' ) . " ↗</a></div>\n<!-- /wp:button --></div>\n<!-- /wp:buttons -->";
+}
+
+/**
  * Pages, réalisations, images et menu de la démo du site (voir socle_demo_config()).
  * Les contenus modifiés dans WordPress depuis le dernier remplissage ou export sont gardés.
  *
@@ -546,8 +581,16 @@ function socle_demo_contenus( $ecraser = false ) {
 		$ids[ $nom ]    = socle_demo_image( $nom, $images[ $nom ], socle_demo_legende( $credit ) );
 	}
 
-	$remplacer = static function ( $html ) use ( $ids, $images, $credits ) {
+	$liens     = $config['liens_demos'] ?? array();
+	$remplacer = static function ( $html ) use ( $ids, $images, $credits, $liens ) {
 		$html = str_replace( '{{theme}}', get_template_directory_uri(), $html );
+		$html = preg_replace_callback(
+			'/\{\{lien:([a-z-]+)\}\}/',
+			static function ( $m ) use ( $liens ) {
+				return esc_url( $liens[ $m[1] ] ?? home_url( '/realisations/' ) );
+			},
+			$html
+		);
 		$html = str_replace( '{{credits}}', socle_demo_liste_credits( $credits ), $html );
 		$html = preg_replace_callback(
 			'/\{\{video:([a-z-]+\.(?:mp4|vtt))\}\}/',
@@ -638,7 +681,8 @@ function socle_demo_contenus( $ecraser = false ) {
 		$photos    = str_replace( '<figcaption class="wp-element-caption"></figcaption>', '', $photos );
 		$contenu   = "<!-- wp:paragraph {\"placeholder\":\"Commune, type de travaux, durée du chantier…\"} -->\n<p>" . esc_html( $texte ) . ' <em>' . esc_html( $r[6] ?? $config['mention_realisation'] ?? 'Réalisation fictive, photo d’illustration non contractuelle.' ) . "</em></p>\n<!-- /wp:paragraph -->\n\n"
 			. socle_demo_bloc_avant_apres( $id_avant, $id_image, $credits[ $r[4] ?? '' ] ?? array(), $credits[ $image ] ?? array() ) . "\n\n"
-			. "<!-- wp:gallery {\"linkTo\":\"none\"} -->\n<figure class=\"wp-block-gallery has-nested-images columns-default is-cropped\">$photos</figure>\n<!-- /wp:gallery -->";
+			. "<!-- wp:gallery {\"linkTo\":\"none\"} -->\n<figure class=\"wp-block-gallery has-nested-images columns-default is-cropped\">$photos</figure>\n<!-- /wp:gallery -->"
+			. socle_demo_bouton_visite( $config['liens_demos'][ $r[7] ?? '' ] ?? '' );
 		$existante = get_page_by_path( sanitize_title( $titre ), OBJECT, 'realisation' );
 		if ( $existante && socle_demo_garder( $existante, $ecraser, 'les réalisations ne s’exportent pas : demandez à Claude de reporter le changement' ) ) {
 			continue;
@@ -808,6 +852,11 @@ function socle_carte_decouper( $points, $cadre ) {
 	return $points;
 }
 
+// La suite ne concerne que WP-CLI (le remplissage depuis l'administration n'utilise que les fonctions ci-dessus).
+if ( ! defined( 'WP_CLI' ) || ! WP_CLI ) {
+	return;
+}
+
 WP_CLI::add_command(
 	'socle carte',
 	/**
@@ -899,6 +948,72 @@ WP_CLI::add_command(
 	}
 );
 
+/**
+ * Remplit le site avec une démo (voir la commande « wp socle remplir-demo »).
+ * Sert aussi au bouton de la page Outils > Remplir le site, sur un hébergement sans WP-CLI.
+ *
+ * @param string|null $demo          Démo (cuivrance, feuillance, atenumis) ; celle du site si null.
+ * @param bool        $ecraser       Réécrire aussi les contenus modifiés dans WordPress.
+ * @param bool        $sans_contenus Ne remplir que la fiche et l'identité.
+ * @param string|null $identite      Identité du thème ; celle de la démo si null.
+ * @return string|WP_Error Message de réussite.
+ */
+function socle_remplir_demo( $demo = null, $ecraser = false, $sans_contenus = false, $identite = null ) {
+	$demo = $demo ? $demo : socle_demo_nom();
+	if ( ! in_array( $demo, socle_demos(), true ) ) {
+		return new WP_Error( 'socle_demo', "Démo inconnue : $demo (choix : " . implode( ', ', socle_demos() ) . ').' );
+	}
+	$change = socle_demo_nom() !== $demo;
+	update_option( 'socle_demo_nom', $demo );
+	$config = socle_demo_config( $demo );
+
+	$demo_fictive = $config['fictive'] ?? true;
+	if ( $demo_fictive ) {
+		update_option( 'socle_infos', $config['infos'] );
+	} else {
+		// Vraie entreprise : la fiche saisie dans WordPress est gardée, seuls les champs vides sont remplis.
+		$infos = get_option( 'socle_infos', array() );
+		$infos = is_array( $infos ) && ! $change ? $infos : array();
+		update_option( 'socle_infos', array_merge( $config['infos'], array_filter( $infos, 'strlen' ) ) );
+	}
+	update_option( 'socle_demo', $demo_fictive ? 1 : 0 );
+	update_option( 'blogname', $config['site'][0] );
+	update_option( 'blogdescription', $config['site'][1] );
+	update_option( 'socle_type_schema', $config['schema'] );
+	// Vraie entreprise : visible des moteurs de recherche (les démos fictives sont exclues par le mode démo).
+	if ( ! $demo_fictive ) {
+		update_option( 'blog_public', '1' );
+	}
+	// Adresses lisibles (/devis/…), utilisées par les liens des pages.
+	if ( ! get_option( 'permalink_structure' ) ) {
+		update_option( 'permalink_structure', '/%postname%/' );
+		flush_rewrite_rules();
+	}
+
+	$identite = $identite ? $identite : $config['identite'];
+	// Styles modifiés dans l'éditeur : gardés, sauf si on demande une autre identité.
+	if ( socle_demo_garder( socle_demo_styles_site(), $ecraser || get_option( 'socle_demo_identite' ) !== $identite ) ) {
+		$identite .= ' (avec vos modifications)';
+	} else {
+		$resultat = socle_appliquer_identite( $identite );
+		if ( is_wp_error( $resultat ) ) {
+			socle_demo_avertir( $resultat->get_error_message() );
+		}
+	}
+
+	$pages = 0;
+	if ( ! $sans_contenus ) {
+		socle_demo_installer_cartes();
+		// Changement de démo sur le même site : les pages communes (accueil, devis…) sont réécrites.
+		$pages = socle_demo_contenus( $ecraser || $change );
+	}
+
+	$contenus = $pages ? sprintf( ', %d pages et %d réalisations', $pages, count( $config['realisations'] ) ) : '';
+	return $demo_fictive
+		? "Fiche de démonstration remplie ({$config['nom']}, entreprise fictive), mode démo actif, identité « $identite »$contenus."
+		: "Site {$config['nom']} rempli (vraie entreprise : fiche gardée, mode démo coupé), identité « $identite »$contenus.";
+}
+
 WP_CLI::add_command(
 	'socle remplir-demo',
 	/**
@@ -930,52 +1045,15 @@ WP_CLI::add_command(
 	 * @param array $assoc_args Options.
 	 */
 	static function ( $args, $assoc_args ) {
-		$demo = $assoc_args['demo'] ?? socle_demo_nom();
-		if ( ! in_array( $demo, socle_demos(), true ) ) {
-			WP_CLI::error( "Démo inconnue : $demo (choix : " . implode( ', ', socle_demos() ) . ').' );
-		}
-		$change = socle_demo_nom() !== $demo;
-		update_option( 'socle_demo_nom', $demo );
-		$config = socle_demo_config( $demo );
-
-		$demo_fictive = $config['fictive'] ?? true;
-		if ( $demo_fictive ) {
-			update_option( 'socle_infos', $config['infos'] );
-		} else {
-			// Vraie entreprise : la fiche saisie dans WordPress est gardée, seuls les champs vides sont remplis.
-			$infos = get_option( 'socle_infos', array() );
-			$infos = is_array( $infos ) && ! $change ? $infos : array();
-			update_option( 'socle_infos', array_merge( $config['infos'], array_filter( $infos, 'strlen' ) ) );
-		}
-		update_option( 'socle_demo', $demo_fictive ? 1 : 0 );
-		update_option( 'blogname', $config['site'][0] );
-		update_option( 'blogdescription', $config['site'][1] );
-		update_option( 'socle_type_schema', $config['schema'] );
-
-		$ecraser  = ! empty( $assoc_args['ecraser'] );
-		$identite = $assoc_args['identite'] ?? $config['identite'];
-		// Styles modifiés dans l'éditeur : gardés, sauf si on demande une autre identité.
-		if ( socle_demo_garder( socle_demo_styles_site(), $ecraser || get_option( 'socle_demo_identite' ) !== $identite ) ) {
-			$identite .= ' (avec vos modifications)';
-		} else {
-			$resultat = socle_appliquer_identite( $identite );
-			if ( is_wp_error( $resultat ) ) {
-				WP_CLI::warning( $resultat->get_error_message() );
-			}
-		}
-
-		$pages = 0;
-		if ( empty( $assoc_args['sans-contenus'] ) ) {
-			socle_demo_installer_cartes();
-			// Changement de démo sur le même site : les pages communes (accueil, devis…) sont réécrites.
-			$pages = socle_demo_contenus( $ecraser || $change );
-		}
-
-		$contenus = $pages ? sprintf( ', %d pages et %d réalisations', $pages, count( $config['realisations'] ) ) : '';
-		WP_CLI::success(
-			$demo_fictive
-				? "Fiche de démonstration remplie ({$config['nom']}, entreprise fictive), mode démo actif, identité « $identite »$contenus."
-				: "Site {$config['nom']} rempli (vraie entreprise : fiche gardée, mode démo coupé), identité « $identite »$contenus."
+		$resultat = socle_remplir_demo(
+			$assoc_args['demo'] ?? null,
+			! empty( $assoc_args['ecraser'] ),
+			! empty( $assoc_args['sans-contenus'] ),
+			$assoc_args['identite'] ?? null
 		);
+		if ( is_wp_error( $resultat ) ) {
+			WP_CLI::error( $resultat->get_error_message() );
+		}
+		WP_CLI::success( $resultat );
 	}
 );

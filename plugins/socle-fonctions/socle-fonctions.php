@@ -2,7 +2,7 @@
 /**
  * Plugin Name:       Socle – fonctions
  * Description:       Fonctions communes des sites vitrines : infos entreprise, réalisations, formulaire de devis, carte de zone, mode démonstration, données structurées, SEO de base, réglages de sécurité.
- * Version:           0.7.0
+ * Version:           0.7.1
  * Requires at least: 7.0
  * Requires PHP:      8.1
  * Author:            Atelier (nom provisoire)
@@ -14,7 +14,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'SOCLE_FONCTIONS_VERSION', '0.7.0' );
+define( 'SOCLE_FONCTIONS_VERSION', '0.7.1' );
 define( 'SOCLE_FONCTIONS_DIR', __DIR__ );
 
 require_once __DIR__ . '/includes/infos-entreprise.php';
@@ -27,10 +27,15 @@ require_once __DIR__ . '/includes/mode-demo.php';
 require_once __DIR__ . '/includes/donnees-structurees.php';
 require_once __DIR__ . '/includes/securite.php';
 
-if ( defined( 'WP_CLI' ) && WP_CLI ) {
+if ( ( defined( 'WP_CLI' ) && WP_CLI ) || is_admin() ) {
 	require_once __DIR__ . '/includes/demos.php';
 	require_once __DIR__ . '/includes/commandes-cli.php';
+}
+if ( defined( 'WP_CLI' ) && WP_CLI ) {
 	require_once __DIR__ . '/includes/commandes-export.php';
+}
+if ( is_admin() ) {
+	require_once __DIR__ . '/includes/remplir-admin.php';
 }
 
 register_activation_hook(

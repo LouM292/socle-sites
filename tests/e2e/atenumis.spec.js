@@ -283,6 +283,25 @@ test.describe( 'Réalisations : les démos', () => {
 		expect( reponse.headers().location ).not.toContain( 'author' );
 	} );
 
+	test( 'la liste des comptes et les aperçus intégrés ne dévoilent aucun nom', async ( { request } ) => {
+		const comptes = await request.get( '/wp-json/wp/v2/users' );
+		expect( comptes.status() ).toBe( 404 );
+		const apercu = await request.get( '/wp-json/oembed/1.0/embed?url=' + encodeURIComponent( new URL( '/', comptes.url() ).href ) );
+		const donnees = await apercu.json();
+		expect( donnees.author_name ).toBeUndefined();
+	} );
+
+	test( 'les captures des démos mènent aux sites de démo en ligne, dans un nouvel onglet', async ( { page } ) => {
+		for ( const adresse of [ '/', '/sites-internet/', '/realisations/cuivrance-plombier-chauffagiste/' ] ) {
+			await page.goto( adresse );
+			const liens = page.locator( 'a[href="https://plombier.atenumis.fr/"]' );
+			expect( await liens.count(), adresse ).toBeGreaterThan( 0 );
+			await expect( liens.first() ).toHaveAttribute( 'target', '_blank' );
+		}
+		await page.goto( '/' );
+		await expect( page.getByRole( 'link', { name: 'Visiter la démo Feuillance' } ) ).toHaveAttribute( 'href', 'https://paysagiste.atenumis.fr/' );
+	} );
+
 	test( 'toutes les images ont un texte de remplacement', async ( { page } ) => {
 		for ( const adresse of [ '/', '/sites-internet/', '/realisations/' ] ) {
 			await page.goto( adresse );

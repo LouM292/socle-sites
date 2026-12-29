@@ -66,6 +66,18 @@ C'est une vraie entreprise, pas une démo : pas de bandeau ni d'exclusion des mo
 
 Elle crée : 9 pages (accueil, sites internet, automatisation, maintenance, intégration et sur-mesure, méthode, demander un devis, mentions légales, confidentialité), 2 réalisations (les démos Cuivrance et Feuillance, chacune avec trois captures d'écran légendées « Capture d'écran » et la mention « Site de démonstration »), le menu et l'identité « Prisme » : fond gris clair #F4F5F9, cartes blanches très arrondies, boutons en pastille encre #101828, une couleur pastel par métier (A violet #ECE8FF, TE·NU bleu #E1EDFF, M vert #DBF5E8, IS pêche #FFE8D6 ; classes `socle-pr--violet`, `--bleu`, `--vert`, `--peche`, posées sur l'en-tête d'une page pour la colorer entière), titres Sora, texte Inter (polices libres, servies par le site). L'ancienne identité reste disponible : `socle remplir-demo --demo=atenumis --identite=bleu-travail`. Textes dans `plugins/socle-fonctions/demo/atenumis/pages/`, captures dans `demo/atenumis/images/`. Le formulaire de devis y est en mode « Prestataire de services » (nouvelle option du bloc : « Votre commune » au lieu de « Commune du chantier », sans la question sur le type de lieu). Restent à compléter avant la mise en ligne : nom de l'exploitant et SIRET dans la fiche, adresse (ou domiciliation), et médiateur dans les mentions légales (hébergeur : o2switch, rempli).
 
+## Mise en ligne chez l'hébergeur (o2switch)
+
+Pas de WP-CLI ni de copie du site Studio : on installe un WordPress neuf par site (ATENUMIS sur `atenumis.fr`, démos sur `plombier.atenumis.fr` et `paysagiste.atenumis.fr`), puis :
+
+1. double-clic sur `Preparer la mise en ligne.cmd` (ou `.\scripts\preparer-mise-en-ligne.ps1`) : fabrique dans `mise-en-ligne\` le thème `socle.zip` et l'extension, en deux versions (`socle-fonctions-atenumis.zip` avec les vidéos, `socle-fonctions-demos.zip` plus légère) ;
+2. dans chaque WordPress : téléverser et activer le thème et l'extension, puis **Outils > Remplir le site** (même effet que `socle remplir-demo`, sans ligne de commande). Ce menu n'apparaît que sur un site vide ou déjà rempli par l'atelier ;
+3. ATENUMIS : remplir Réglages > Infos entreprise (exploitant, SIRET, mentions).
+
+Les captures d'ATENUMIS mènent aux démos en ligne : adresses dans `liens_demos` de `includes/demos.php`.
+
+Discrétion : la liste des comptes (`/wp-json/wp/v2/users`), les pages auteur, les flux et les aperçus intégrés ne montrent aucun nom de compte ; les e-mails partent au nom du site, depuis l'adresse de la fiche quand elle est sur le domaine du site.
+
 ## Alterner modifications dans WordPress et dans le code
 
 Vous pouvez modifier la démo directement dans WordPress (pages, couleurs et polices dans Apparence > Éditeur > Styles, en-tête, pied de page), puis Claude reprend dans le code, et ainsi de suite. Une seule commande, depuis le dossier du dépôt, sur la branche `main` :
