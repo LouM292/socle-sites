@@ -1,0 +1,248 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/theme.json",
+  "version": 3,
+  "title": "Atelier bleu",
+  "settings": {
+    "layout": {
+      "contentSize": "760px",
+      "wideSize": "1280px"
+    },
+    "color": {
+      "palette": [
+        {
+          "slug": "base",
+          "name": "Fond (blanc)",
+          "color": "#ffffff"
+        },
+        {
+          "slug": "base-2",
+          "name": "Fond secondaire (bleu très pâle)",
+          "color": "#eef4fa"
+        },
+        {
+          "slug": "contrast",
+          "name": "Texte (bleu marine)",
+          "color": "#1c2b4a"
+        },
+        {
+          "slug": "muted",
+          "name": "Texte discret",
+          "color": "#4c5a72"
+        },
+        {
+          "slug": "accent",
+          "name": "Accent (bleu outil)",
+          "color": "#0f6cbd"
+        },
+        {
+          "slug": "accent-contrast",
+          "name": "Texte sur accent (blanc)",
+          "color": "#ffffff"
+        }
+      ]
+    },
+    "custom": {
+      "identite": "atelier-bleu",
+      "carte": {
+        "mer": "#dce9f5",
+        "terre": "#f0f5fa",
+        "limite": "#cddceb",
+        "desservie": "#a9cdee"
+      },
+      "filet": "#dce5ef",
+      "accentClair": "#0f6cbd",
+      "etiquette": "#4c5a72",
+      "ciel": "#dce9f5",
+      "rouge": "#e5484d",
+      "rayon": "26px",
+      "carteFond": "#ffffff",
+      "claire": {
+        "fond": "#eef4fa",
+        "texte": "#1c2b4a",
+        "discret": "#4c5a72",
+        "accent": "#0f6cbd",
+        "filet": "#dce5ef"
+      },
+      "sombre": {
+        "fond": "#1c2b4a",
+        "texte": "#ffffff",
+        "discret": "#dce9f5",
+        "accent": "#dce9f5",
+        "filet": "#3a4a6d",
+        "carte": "#2a3a5c"
+      }
+    },
+    "typography": {
+      "fontFamilies": [
+        {
+          "slug": "texte",
+          "name": "Texte (Sofia Sans)",
+          "fontFamily": "\"Sofia Sans\", system-ui, -apple-system, \"Segoe UI\", Roboto, Arial, sans-serif",
+          "fontFace": [
+            {
+              "fontFamily": "Sofia Sans",
+              "fontStyle": "normal",
+              "fontWeight": "1 1000",
+              "fontDisplay": "swap",
+              "src": [
+                "file:./assets/fonts/sofia-sans.woff2"
+              ]
+            }
+          ]
+        },
+        {
+          "slug": "titres",
+          "name": "Titres (Sofia Sans)",
+          "fontFamily": "\"Sofia Sans\", system-ui, -apple-system, \"Segoe UI\", Roboto, Arial, sans-serif"
+        },
+        {
+          "slug": "technique",
+          "name": "Étiquettes (Sofia Sans)",
+          "fontFamily": "\"Sofia Sans\", system-ui, -apple-system, \"Segoe UI\", Roboto, Arial, sans-serif"
+        }
+      ]
+    }
+  },
+  "styles": {
+    "spacing": {
+      "padding": {
+        "left": "clamp(1.25rem, 4vw, 3.5rem)",
+        "right": "clamp(1.25rem, 4vw, 3.5rem)"
+      }
+    },
+    "typography": {
+      "fontFamily": "var:preset|font-family|texte",
+      "fontSize": "1.125rem",
+      "lineHeight": "1.55"
+    },
+    "elements": {
+      "heading": {
+        "typography": {
+          "fontFamily": "var:preset|font-family|titres",
+          "fontWeight": "660",
+          "lineHeight": "1.06",
+          "letterSpacing": "-0.032em"
+        },
+        "color": {
+          "text": "var:preset|color|contrast"
+        }
+      },
+      "h1": {
+        "typography": {
+          "fontSize": "clamp(2.5rem, 4.5vw, 4rem)",
+          "fontWeight": "660",
+          "lineHeight": "1.06",
+          "letterSpacing": "-0.032em"
+        }
+      },
+      "h2": {
+        "typography": {
+          "fontSize": "clamp(2.1rem, 3.7vw, 3.25rem)",
+          "fontWeight": "660"
+        }
+      },
+      "h3": {
+        "typography": {
+          "fontSize": "1.5625rem",
+          "fontWeight": "660",
+          "lineHeight": "1.15",
+          "letterSpacing": "-0.02em"
+        }
+      },
+      "link": {
+        "color": {
+          "text": "var:preset|color|accent"
+        },
+        ":hover": {
+          "color": {
+            "text": "var:preset|color|contrast"
+          }
+        }
+      },
+      "button": {
+        "border": {
+          "radius": "999px"
+        },
+        "typography": {
+          "fontFamily": "var:preset|font-family|texte",
+          "fontSize": "1.0625rem",
+          "fontWeight": "620",
+          "letterSpacing": "0",
+          "textTransform": "none"
+        },
+        "spacing": {
+          "padding": {
+            "top": "0.95rem",
+            "bottom": "0.95rem",
+            "left": "1.65rem",
+            "right": "1.65rem"
+          }
+        },
+        "color": {
+          "background": "var:preset|color|accent",
+          "text": "var:preset|color|accent-contrast"
+        },
+        ":hover": {
+          "color": {
+            "background": "#08528f",
+            "text": "#ffffff"
+          }
+        }
+      }
+    },
+    "blocks": {
+      "core/site-title": {
+        "typography": {
+          "fontFamily": "var:preset|font-family|titres",
+          "fontWeight": "700",
+          "fontSize": "1.85rem",
+          "textTransform": "none",
+          "letterSpacing": "-0.015em"
+        },
+        "elements": {
+          "link": {
+            "color": {
+              "text": "var:preset|color|contrast"
+            },
+            "typography": {
+              "textDecoration": "none"
+            }
+          }
+        }
+      },
+      "core/navigation": {
+        "typography": {
+          "fontFamily": "var:preset|font-family|texte",
+          "fontSize": "1.03rem",
+          "fontWeight": "560",
+          "letterSpacing": "0",
+          "textTransform": "none"
+        }
+      },
+      "core/button": {
+        "variations": {
+          "outline": {
+            "border": {
+              "color": "currentColor",
+              "width": "1.5px",
+              "style": "solid"
+            },
+            "color": {
+              "background": "transparent",
+              "text": "var:preset|color|contrast"
+            }
+          }
+        }
+      },
+      "core/separator": {
+        "color": {
+          "text": "var(--wp--custom--filet)"
+        }
+      }
+    },
+    "color": {
+      "background": "var:preset|color|base",
+      "text": "var:preset|color|muted"
+    }
+  }
+}
