@@ -1,14 +1,8 @@
 {
-	"douche-cuivre": {
-		"description": "douche à l’italienne en marbre blanc, robinetterie couleur cuivre",
-		"auteur": "Curtis Adams",
-		"lien_photo": "https://www.pexels.com/photo/photo-of-a-luxury-shower-19227207/",
-		"source": "Pexels"
-	},
-	"accroche": {
-		"description": "raccord de tuyau en cuivre serré dans un étau",
-		"auteur": "Yudi Ding",
-		"lien_photo": "https://www.pexels.com/photo/close-up-of-plumber-working-with-copper-pipe-39885416/",
+	"raccord": {
+		"description": "plombier en tenue bleu marine qui visse un raccord sur un radiateur",
+		"auteur": "Sergei Starostin",
+		"lien_photo": "https://www.pexels.com/photo/professional-plumber-installing-a-radiator-pipe-29226620/",
 		"source": "Pexels"
 	},
 	"pac": {
@@ -17,22 +11,28 @@
 		"lien_photo": "https://www.pexels.com/photo/trees-and-air-conditioner-by-building-wall-20046694/",
 		"source": "Pexels"
 	},
-	"douche": {
-		"description": "salle de bains avec douche à l’italienne",
-		"auteur": "Alexander F Ungerer",
-		"lien_photo": "https://www.pexels.com/photo/modern-minimalist-bathroom-with-walk-in-shower-31238728/",
-		"source": "Pexels"
-	},
-	"fuite": {
-		"description": "mains gantées qui serrent un raccord de canalisation",
-		"auteur": "Sergei Starostin",
-		"lien_photo": "https://www.pexels.com/photo/professional-plumber-installing-a-radiator-pipe-29226620/",
-		"source": "Pexels"
-	},
 	"ballon": {
 		"description": "chauffe-eau mural blanc dans une salle d’eau en marbre",
 		"auteur": "Max Vakhtbovych",
 		"lien_photo": "https://www.pexels.com/photo/white-washing-machine-in-the-bathroom-8142983/",
+		"source": "Pexels"
+	},
+	"cintrage": {
+		"description": "tube de cuivre travaillé dans un étau",
+		"auteur": "Yudi Ding",
+		"lien_photo": "https://www.pexels.com/photo/close-up-of-plumber-working-with-copper-pipe-39885416/",
+		"source": "Pexels"
+	},
+	"robinet": {
+		"description": "robinet mélangeur chromé au-dessus d’un lavabo blanc",
+		"auteur": "Miriam Alonso",
+		"lien_photo": "https://www.pexels.com/photo/person-washing-hands-on-washbasin-7622563/",
+		"source": "Pexels"
+	},
+	"chaudiere": {
+		"description": "mains gantées qui contrôlent le circulateur d’une chaudière",
+		"auteur": "Heiko Ruth",
+		"lien_photo": "https://www.pexels.com/photo/7859953/",
 		"source": "Pexels"
 	},
 	"chauffage": {
@@ -47,22 +47,42 @@
 		"lien_photo": "https://www.pexels.com/photo/steel-underground-heating-manifolds-7937299/",
 		"source": "Pexels"
 	},
-	"sdb-avant": {
-		"description": "salle de bains des années 70, baignoire et papier peint",
-		"auteur": "Alex Tyson",
-		"lien_photo": "https://www.pexels.com/photo/interior-of-bathroom-19980228/",
+	"douche": {
+		"description": "salle de bains avec douche à l’italienne",
+		"auteur": "Alexander F Ungerer",
+		"lien_photo": "https://www.pexels.com/photo/modern-minimalist-bathroom-with-walk-in-shower-31238728/",
 		"source": "Pexels"
 	},
-	"sdb-apres": {
-		"description": "salle de bains rénovée, meuble double vasque et baignoire carrelée",
-		"auteur": "William Lemmon",
-		"lien_photo": "https://www.pexels.com/photo/modern-renovated-bathroom-with-gray-vanity-41511229/",
-		"source": "Pexels"
+	"plouzane-avant": {
+		"description": "Image de synthèse : salle de bains ancienne, baignoire, faïence beige et lavabo sur colonne",
+		"source": "Illustration"
 	},
-	"sdb-marbre": {
-		"description": "salle de bains moderne en marbre blanc",
-		"auteur": "Max Vakhtbovych",
-		"lien_photo": "https://www.pexels.com/fr-fr/photo/lumineux-leger-creatif-mur-6980656/",
-		"source": "Pexels"
+	"plouzane-apres": {
+		"description": "Image de synthèse : la même pièce avec une douche à l’italienne, un meuble en chêne et une robinetterie cuivre",
+		"source": "Illustration"
+	},
+	"plouzane-douche": {
+		"description": "Image de synthèse : colonne de douche couleur cuivre sur carrelage bleu nuit",
+		"source": "Illustration"
+	},
+	"plouzane-vasque": {
+		"description": "Image de synthèse : vasque posée sur un meuble en chêne, miroir éclairé",
+		"source": "Illustration"
+	},
+	"landerneau-avant": {
+		"description": "Image de synthèse : petite salle de bains ancienne, sanitaires et faïence verts",
+		"source": "Illustration"
+	},
+	"landerneau-apres": {
+		"description": "Image de synthèse : la même pièce avec une baignoire encastrée, un WC suspendu et un meuble bleu nuit",
+		"source": "Illustration"
+	},
+	"landerneau-vasque": {
+		"description": "Image de synthèse : vasque blanche sur un plan en chêne, miroir rond et robinet noir",
+		"source": "Illustration"
+	},
+	"landerneau-bain": {
+		"description": "Image de synthèse : baignoire encastrée, tablier carrelé et panneau de tasseaux en bois",
+		"source": "Illustration"
 	}
 }
