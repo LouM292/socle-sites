@@ -22,15 +22,6 @@ $socle_page     = get_permalink();
 $socle_confid   = get_privacy_policy_url() ? get_privacy_policy_url() : home_url( '/confidentialite/' );
 $socle_envoye   = isset( $_GET['devis'] ) && 'merci' === $_GET['devis']; // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- simple affichage.
 
-// Demande préparée par un lien du site (?type=…&projet=…), par exemple depuis le composeur de salle de bains.
-// phpcs:disable WordPress.Security.NonceVerification.Recommended -- simple préremplissage, rien n'est enregistré.
-if ( ! $socle_valeurs && isset( $_GET['projet'] ) && is_string( $_GET['projet'] ) ) {
-	$socle_type_voulu         = isset( $_GET['type'] ) && is_string( $_GET['type'] ) ? sanitize_text_field( wp_unslash( $_GET['type'] ) ) : '';
-	$socle_valeurs['message'] = mb_substr( sanitize_text_field( wp_unslash( $_GET['projet'] ) ), 0, 300 );
-	$socle_valeurs['type']    = in_array( $socle_type_voulu, wp_list_pluck( $socle_types, 'nom' ), true ) ? $socle_type_voulu : '';
-}
-// phpcs:enable WordPress.Security.NonceVerification.Recommended
-
 /**
  * Valeur déjà saisie (après une erreur).
  *

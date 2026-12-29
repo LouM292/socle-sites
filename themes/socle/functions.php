@@ -143,16 +143,16 @@ add_action(
 	}
 );
 
-// Composeur (choix de matières) : seulement sur les pages qui en contiennent un.
+// Pièce à survoler (salle de bains illustrée) : seulement sur les pages qui en contiennent une.
 add_action(
 	'wp_enqueue_scripts',
 	static function () {
-		if ( ! is_singular() || ! str_contains( (string) get_post_field( 'post_content', get_queried_object_id() ), 'socle-composeur' ) ) {
+		if ( ! is_singular() || ! str_contains( (string) get_post_field( 'post_content', get_queried_object_id() ), 'socle-piece' ) ) {
 			return;
 		}
 		wp_enqueue_script(
-			'socle-composeur',
-			get_template_directory_uri() . '/assets/composeur.js',
+			'socle-piece',
+			get_template_directory_uri() . '/assets/piece.js',
 			array(),
 			wp_get_theme( 'socle' )->get( 'Version' ),
 			array(
@@ -160,36 +160,5 @@ add_action(
 				'strategy'  => 'defer',
 			)
 		);
-		wp_localize_script(
-			'socle-composeur',
-			'socleComposeur',
-			array(
-				/* translators: %s: matières choisies, par exemple « carrelage bleu nuit, robinetterie cuivre, meuble chêne ». */
-				'image'  => __( 'Image de synthèse : salle de bains, %s', 'socle' ),
-				/* translators: %s: matières choisies. */
-				'projet' => __( 'Salle de bains composée sur le site : %s.', 'socle' ),
-				'type'   => __( 'Salle de bains', 'socle' ),
-			)
-		);
 	}
-);
-
-// Précharge les polices du texte et des titres de l'identité active : texte affiché plus tôt, sans saut de mise en page.
-add_action(
-	'wp_head',
-	static function () {
-		$familles = wp_get_global_settings( array( 'typography', 'fontFamilies' ) );
-		foreach ( array_merge( ...array_values( array_filter( (array) $familles, 'is_array' ) ) ) as $famille ) {
-			if ( ! in_array( $famille['slug'] ?? '', array( 'texte', 'titres' ), true ) || empty( $famille['fontFace'][0]['src'] ) ) {
-				continue;
-			}
-			$src = (array) $famille['fontFace'][0]['src'];
-			$src = str_replace( 'file:./', get_stylesheet_directory_uri() . '/', (string) $src[0] );
-			if ( ! str_ends_with( $src, '.woff2' ) ) {
-				continue;
-			}
-			printf( '<link rel="preload" href="%s" as="font" type="font/woff2" crossorigin>' . "\n", esc_url( $src ) );
-		}
-	},
-	2
 );

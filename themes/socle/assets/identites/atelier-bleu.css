@@ -40,7 +40,7 @@ main h1, main .socle-accroche h1 { max-width: 20ch; }
 .socle-ab-ouverture:has(> :only-child) { display: block; }
 .socle-ab-ouverture + * { margin-top: 0; }
 /* Dans une grille, l'espace vient de la grille, pas de la marge entre blocs. */
-:is(.socle-ab-cartes, .socle-ab-inclus, .socle-ab-reperes, .socle-ab-ouverture, .socle-ab-duo, .socle-ab-methode, .socle-ab-service, .socle-ab-chantier, .socle-ab-details, .socle-ab-tete__cadre, .socle-ab-zone, .socle-composeur, .is-style-section-accent > .alignwide) > * { margin-block: 0 !important; }
+:is(.socle-ab-cartes, .socle-ab-inclus, .socle-ab-reperes, .socle-ab-ouverture, .socle-ab-duo, .socle-ab-methode, .socle-ab-service, .socle-ab-chantier, .socle-ab-details, .socle-ab-tete__cadre, .socle-ab-zone, .socle-piece, .is-style-section-accent > .alignwide) > * { margin-block: 0 !important; }
 * + .socle-mention, .alignwide:has(> .socle-mention:only-child) { margin-top: 1.75rem !important; }
 .socle-ab-duo { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: 3rem 5rem; align-items: start; }
 .socle-ab-duo .socle-chapeau { margin-top: 1.25rem; }
@@ -160,34 +160,62 @@ body .socle-bandeau-demo { background: var(--clair); color: var(--texte); }
 .socle-avant-apres.est-actif .socle-avant-apres__cadre:has(.socle-avant-apres__curseur:focus-visible) .socle-avant-apres__poignee::after { outline: 4px solid var(--bleu); }
 .socle-avant-apres figcaption { margin-top: .75rem; font-size: .95rem; opacity: 1; }
 
-/* ——— Composeur ——— */
-.socle-composeur { display: grid; grid-template-columns: minmax(0, 1fr) 380px; padding: 12px; border-radius: 32px; background: #fff; box-shadow: var(--ombre); }
-.socle-composeur__vue { position: relative; margin: 0; aspect-ratio: 4 / 3; overflow: hidden; border-radius: 22px; background: var(--clair); }
-.socle-composeur__vue img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-.socle-composeur__choix { display: flex; flex-direction: column; gap: 1.75rem; padding: 2.1rem 2.1rem 1.75rem; }
-.socle-composeur__choix > * { margin: 0; }
-.socle-composeur__choix > .wp-block-buttons { margin-top: auto; }
-.socle-composeur__choix .wp-block-button, .socle-composeur__choix .wp-element-button { width: 100%; box-sizing: border-box; }
-.socle-composeur :is(h2, h3) { margin-bottom: .85rem; font-size: 1.5rem; line-height: 1.1; letter-spacing: -.02em; }
-.socle-composeur__teintes { display: flex; flex-wrap: wrap; gap: .75rem; }
-.socle-composeur__teintes label { position: relative; display: block; width: 54px; height: 54px; cursor: pointer; }
-.socle-composeur__teintes input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
-.socle-composeur__teintes span, .socle-composeur li::before { display: block; width: 100%; height: 100%; border-radius: 50%; background: var(--teinte); box-shadow: inset 0 0 0 1px rgb(23 32 56 / .2); }
-.socle-composeur__teintes input:checked + span { box-shadow: 0 0 0 3px #fff, 0 0 0 6px var(--bleu); }
-.socle-composeur__teintes input:focus-visible + span { outline: 3px solid var(--marine); outline-offset: 8px; }
-.socle-composeur__nom { margin: .8rem 0 0 !important; line-height: 1.3; }
-.socle-composeur ul { display: flex; flex-wrap: wrap; gap: .5rem 1.1rem; margin: 0; padding: 0; list-style: none; }
-.socle-composeur li { display: flex; align-items: center; gap: .5rem; }
-.socle-composeur li::before { content: ""; width: 1.5rem; height: 1.5rem; }
-.socle-teinte-bleu { --teinte: #2f4f77; }
-.socle-teinte-blanc { --teinte: #f1f1ee; }
-.socle-teinte-vert { --teinte: #5f786a; }
-.socle-teinte-anthracite { --teinte: #3c4145; }
-.socle-teinte-cuivre { --teinte: linear-gradient(135deg, #e0b393, #b27a55 55%, #8e5a3a); }
-.socle-teinte-chrome { --teinte: linear-gradient(135deg, #f7f9fa, #b9c0c5 55%, #8c959b); }
-.socle-teinte-noir { --teinte: #1f2022; }
-.socle-teinte-chene { --teinte: #c19a6a; }
-.socle-teinte-noyer { --teinte: #6b4830; }
+/* ——— Pièce à survoler ——— */
+.socle-piece { display: grid; grid-template-columns: minmax(0, 1fr) 400px; padding: 12px; border-radius: 32px; background: #fff; box-shadow: var(--ombre); }
+.socle-piece > * { margin: 0; }
+.socle-piece__vue { align-self: center; }
+.socle-piece__cadre { position: relative; overflow: hidden; border-radius: 22px; background: var(--clair); }
+.socle-piece__cadre > img, .socle-piece__calque { display: block; width: 100%; height: auto; }
+.socle-piece__calque { position: absolute; inset: 0; }
+.socle-piece__point { position: absolute; display: grid; place-items: center; width: 38px; height: 38px; margin: -19px 0 0 -19px; border-radius: 50%; background: #fff; color: var(--marine); font-weight: 700; font-size: 1.05rem; box-shadow: 0 0 0 5px rgb(255 255 255 / .4), 0 6px 16px rgb(28 43 74 / .3); cursor: pointer; transition: opacity .25s, background-color .2s, color .2s, transform .25s; }
+.socle-piece__point.est-visible { background: var(--bleu); color: #fff; transform: scale(1.12); }
+.est-eclaire .socle-piece__point:not(.est-visible) { opacity: .55; }
+.socle-piece__note { display: flex; align-items: center; min-height: 3.5rem; margin: 0 !important; padding: .75rem 1rem .25rem; font-size: 1.125rem; font-weight: 600; line-height: 1.3; color: var(--marine); }
+.socle-piece:not(.est-actif) .socle-piece__note { display: none; }
+.socle-piece-suite { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1.25rem 3rem; margin-top: 2rem !important; }
+.socle-piece-suite p { max-width: 42rem; margin: 0; font-size: 1.25rem; line-height: 1.45; color: var(--marine); }
+.socle-piece-suite > * { margin-block: 0 !important; }
+/* Une zone éclairée : le reste pâlit, le contour se dessine, puis ce qui est caché apparaît. */
+.socle-piece__zone { opacity: 0; transition: opacity .3s; pointer-events: none; --chaud: #d93a40; --froid: var(--bleu); }
+.socle-piece__zone.est-visible { opacity: 1; }
+.socle-piece__zone path { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.socle-piece__zone .voile { fill: #fff; opacity: .72; }
+.socle-piece__zone .trait { stroke: var(--bleu); stroke-width: 4; }
+.socle-piece__zone :is(.chaud, .froid, .evac, .bord) { stroke-width: 9; stroke-dasharray: 1; }
+.socle-piece__zone .chaud { stroke: var(--chaud); }
+.socle-piece__zone :is(.froid, .bord) { stroke: var(--froid); }
+.socle-piece__zone .evac { stroke: var(--marine); stroke-width: 15; }
+.socle-piece__zone .chassis { stroke: var(--marine); stroke-width: 8; }
+.socle-piece__zone .cuve { stroke: var(--marine); stroke-width: 4; fill: rgb(15 108 189 / .28); }
+.socle-piece__zone .etanche { fill: url(#socle-piece-trame); opacity: .38; }
+.socle-piece__zone .eau { stroke: #8fc4ee; stroke-width: 4; stroke-dasharray: 26 34; }
+.socle-piece__zone .onde { stroke: var(--bleu); stroke-width: 3; opacity: .5; }
+.socle-piece__zone .chaleur { stroke: var(--chaud); stroke-width: 8; }
+.socle-piece__cibles path { fill: transparent; cursor: pointer; }
+.socle-piece__liste { display: flex; flex-direction: column; justify-content: center; gap: .15rem; margin: 0 !important; padding: .75rem .75rem .75rem 1.5rem; list-style: none; counter-reset: piece; }
+.socle-piece__liste li { position: relative; margin: 0; padding: .8rem 1rem .8rem 4rem; border-radius: 18px; line-height: 1.4; color: var(--texte); counter-increment: piece; transition: background-color .2s; }
+.socle-piece__liste li::before { content: counter(piece); position: absolute; left: .9rem; top: .95rem; display: grid; place-items: center; width: 2.1rem; height: 2.1rem; border-radius: 50%; background: var(--clair); color: var(--marine); font-weight: 700; transition: background-color .2s, color .2s; }
+.socle-piece__liste strong, .socle-piece__liste button { font: inherit; font-size: 1.3rem; font-weight: 700; line-height: 1.25; letter-spacing: -.015em; color: var(--marine); }
+.socle-piece__liste strong { display: block; }
+.socle-piece__liste em { display: block; font-style: normal; color: var(--marine); }
+.socle-piece__liste button { padding: 0; border: 0; background: none; text-align: left; cursor: pointer; }
+.socle-piece__liste button::after { content: ""; position: absolute; inset: 0; border-radius: inherit; }
+.est-actif .socle-piece__liste li { cursor: pointer; }
+.est-actif .socle-piece__liste em { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.socle-piece__liste li.est-visible { background: var(--clair); }
+.socle-piece__liste li.est-visible::before { background: var(--bleu); color: #fff; }
+@media (prefers-reduced-motion: no-preference) {
+	.est-visible :is(.chaud, .froid, .evac, .bord) { animation: socle-piece-trace .9s .1s ease-out both; }
+	.est-visible .eau { animation: socle-piece-eau .5s linear 12; }
+	.est-visible .onde { transform-box: fill-box; transform-origin: center; animation: socle-piece-onde 1.2s ease-out 5; }
+	.est-visible .chaleur { animation: socle-piece-chaleur 1.6s ease-in-out 4; }
+	.est-visible :is(.chassis, .cuve, .etanche) { animation: socle-piece-apparait .6s .15s ease-out backwards; }
+}
+@keyframes socle-piece-trace { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@keyframes socle-piece-eau { to { stroke-dashoffset: -60; } }
+@keyframes socle-piece-onde { from { transform: scale(.3); opacity: .9; } to { transform: scale(1.25); opacity: 0; } }
+@keyframes socle-piece-chaleur { 0%, 100% { opacity: .15; transform: translateY(16px); } 50% { opacity: 1; transform: translateY(-8px); } }
+@keyframes socle-piece-apparait { from { opacity: 0; } }
 
 /* ——— Méthode, étapes, prestations en alternance ——— */
 .socle-ab-methode { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4.5rem; align-items: center; }
@@ -332,9 +360,8 @@ body.page-template-default main > .wp-block-post-content h3 { margin-top: 1.75re
 	.socle-contact.is-style-section-accent { padding: 1.6rem; }
 	.socle-contact .socle-contact__lien:not(.socle-appel) .wp-element-button { font-size: 1rem; white-space: nowrap; }
 	.socle-ab-carte-zone .socle-zone { align-items: start; gap: .5rem 2rem; }
-	.socle-composeur { grid-template-columns: minmax(0, 1fr); }
-	.socle-composeur__choix { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); }
-	.socle-composeur__choix > .wp-block-buttons { align-self: end; }
+	.socle-piece { grid-template-columns: minmax(0, 1fr); }
+	.socle-piece__liste { display: grid; grid-template-columns: 1fr 1fr; padding: .5rem; }
 	.socle-ab-cartes, .socle-ab-inclus, .socle-ab-reperes { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 	.socle-ab-engagements { grid-template-columns: 1fr 1fr; }
 	.socle-ab-methode, .socle-ab-service, .socle-ab-duo, .socle-ab-tete__cadre { gap: 2.5rem; }
@@ -363,9 +390,13 @@ body.page-template-default main > .wp-block-post-content h3 { margin-top: 1.75re
 	.socle-ab-chantier__texte h3 { font-size: 1.75rem; }
 	.socle-avant-apres.est-actif .socle-avant-apres__cadre { border-radius: 24px; }
 	.socle-avant-apres .socle-avant-apres__libelle { font-size: 1.05rem; }
-	.socle-composeur { margin-inline: -.5rem !important; width: auto !important; padding: 8px; border-radius: 24px; }
-	.socle-composeur__vue { border-radius: 18px; }
-	.socle-composeur__choix { grid-template-columns: minmax(0, 1fr); padding: 1.6rem 1rem 1.1rem; }
+	.socle-piece { margin-inline: -.5rem !important; width: auto !important; padding: 8px; border-radius: 24px; }
+	/* L'image reste sous les yeux pendant qu'on touche la liste. */
+	.socle-piece__vue { position: sticky; top: 4.6rem; z-index: 1; align-self: start; background: #fff; border-radius: 18px; }
+	.socle-piece__cadre { border-radius: 18px; }
+	.socle-piece__point { width: 30px; height: 30px; margin: -15px 0 0 -15px; font-size: .95rem; box-shadow: 0 0 0 3px rgb(255 255 255 / .4), 0 4px 10px rgb(28 43 74 / .3); }
+	.socle-piece__note { min-height: 3.6rem; padding: .5rem .5rem .4rem; font-size: 1.05rem; }
+	.socle-piece__liste { grid-template-columns: minmax(0, 1fr); padding: .25rem 0; }
 	.socle-ab-methode > .socle-ab-photo { order: -1; }
 	.socle-ab-methode .socle-ab-photo img { height: 340px; }
 	.socle-ab-methode, .socle-ab-service, .socle-ab-duo { gap: 2rem; }

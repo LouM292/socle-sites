@@ -135,53 +135,52 @@ test.describe( 'Identité « Atelier bleu »', () => {
 	} );
 } );
 
-test.describe( 'Composeur de salle de bains', () => {
-	test( 'les 36 images existent', async ( { page, request } ) => {
-		await page.goto( '/salle-de-bains/' );
-		const depart = await page.locator( '.socle-composeur__vue img' ).getAttribute( 'src' );
-		const choix = await page.locator( '.socle-composeur__groupe' ).evaluateAll( ( gs ) => gs.map( ( g ) => [ ...g.querySelectorAll( 'input' ) ].map( ( i ) => i.value ) ) );
-		expect( choix.map( ( c ) => c.length ) ).toEqual( [ 4, 3, 3 ] );
-		for ( const a of choix[ 0 ] ) {
-			for ( const b of choix[ 1 ] ) {
-				for ( const c of choix[ 2 ] ) {
-					const reponse = await request.head( depart.replace( /[^/]+$/, `${ a }-${ b }-${ c }.webp` ) );
-					expect( reponse.status(), `${ a }-${ b }-${ c }` ).toBe( 200 );
-				}
-			}
-		}
-	} );
-
-	test( 'l’image suit les choix, à la souris et au clavier, et le projet part dans la demande de devis', async ( { page } ) => {
+test.describe( 'Salle de bains à survoler', () => {
+	test( 'survoler ou toucher un élément l’éclaire et dit ce qui se cache derrière', async ( { page, isMobile } ) => {
 		await page.goto( '/' );
-		const bloc = page.locator( '.socle-composeur' );
-		await bloc.getByRole( 'radio', { name: 'Vert sauge' } ).check();
-		await bloc.getByRole( 'radiogroup', { name: 'Robinetterie' } ).getByRole( 'radio', { name: 'Cuivre' } ).focus();
-		await page.keyboard.press( 'ArrowRight' );
-		await bloc.getByRole( 'radio', { name: 'Noyer' } ).check();
-		const image = bloc.locator( 'img' ).last();
-		await expect( image ).toHaveAttribute( 'src', /vert-chrome-noyer\.webp$/ );
-		await expect( image ).toHaveAttribute( 'alt', /carrelage vert sauge, robinetterie chrome, meuble noyer/ );
+		const bloc = page.locator( '.socle-piece' );
+		const lignes = bloc.locator( '.socle-piece__liste > li' );
+		await expect( lignes ).toHaveCount( 6 );
+		await expect( bloc.locator( '.socle-piece__point' ) ).toHaveCount( 6 );
+		await expect( bloc.locator( '.socle-piece__zone' ) ).toHaveCount( 6 );
+		await expect( bloc.locator( 'img' ) ).toHaveAttribute( 'alt', /Image de synthèse/ );
 
-		await bloc.getByRole( 'link', { name: 'Faire chiffrer ce projet' } ).click();
-		await expect( page.getByLabel( 'Salle de bains', { exact: true } ) ).toBeChecked();
-		await expect( page.getByLabel( 'Décrivez votre besoin *' ) ).toHaveValue( 'Salle de bains composée sur le site : carrelage vert sauge, robinetterie chrome, meuble noyer.' );
+		const choisir = ( element ) => ( isMobile ? element.tap() : element.hover() );
+		await choisir( lignes.nth( 3 ) );
+		await expect( bloc.locator( '.socle-piece__zone[data-zone="4"]' ) ).toHaveCSS( 'opacity', '1' );
+		await expect( bloc.locator( '.socle-piece__zone[data-zone="1"]' ) ).toHaveCSS( 'opacity', '0' );
+		await expect( bloc.locator( '.socle-piece__note' ) ).toContainText( 'le réservoir' );
+
+		await choisir( bloc.locator( '.socle-piece__point' ).nth( 4 ) );
+		await expect( lignes.nth( 4 ) ).toHaveClass( /est-visible/ );
+		await expect( lignes.nth( 3 ) ).not.toHaveClass( /est-visible/ );
 	} );
 
-	test( 'un lien piégé ne peut rien injecter dans le formulaire', async ( { page } ) => {
-		await page.goto( '/devis/?type=Inconnu&projet=' + encodeURIComponent( '</textarea><script>window.pirate=1</script>Bonjour' ) );
-		expect( await page.evaluate( () => window.pirate ) ).toBeUndefined();
-		await expect( page.locator( '#socle-message' ) ).not.toHaveValue( /script/ );
-		await expect( page.locator( 'input[name="type"]:checked' ) ).toHaveCount( 0 );
+	test( 'elle marche aussi au clavier', async ( { page } ) => {
+		await page.goto( '/salle-de-bains/' );
+		const bouton = page.getByRole( 'button', { name: 'Meuble et vasque' } );
+		await expect( bouton ).toHaveAttribute( 'aria-pressed', 'false' );
+		await bouton.focus();
+		await page.keyboard.press( 'Enter' );
+		await expect( bouton ).toHaveAttribute( 'aria-pressed', 'true' );
+		await page.keyboard.press( 'Escape' );
+		await expect( bouton ).toHaveAttribute( 'aria-pressed', 'false' );
 	} );
 
-	test( 'sans JavaScript, l’image, la liste des choix et le bouton restent là', async ( { browser } ) => {
+	test( 'elle mène à une demande de visite, sans promettre de prix à distance', async ( { page } ) => {
+		await page.goto( '/salle-de-bains/' );
+		await expect( page.locator( '.socle-piece-suite' ) ).toContainText( 'On vient mesurer' );
+		await expect( page.locator( '.socle-piece-suite' ).getByRole( 'link', { name: 'Demander une visite' } ) ).toHaveAttribute( 'href', /\/devis\/$/ );
+	} );
+
+	test( 'sans JavaScript, l’image et toute la liste restent là', async ( { browser } ) => {
 		const contexte = await browser.newContext( { javaScriptEnabled: false } );
 		const page = await contexte.newPage();
 		await page.goto( '/salle-de-bains/' );
-		const bloc = page.locator( '.socle-composeur' );
+		const bloc = page.locator( '.socle-piece' );
 		await expect( bloc.locator( 'img' ) ).toBeVisible();
-		await expect( bloc.getByText( 'Vert sauge' ) ).toBeVisible();
-		await expect( bloc.getByRole( 'link', { name: 'Faire chiffrer ce projet' } ) ).toHaveAttribute( 'href', /\/devis\/$/ );
+		await expect( bloc.getByText( 'WC suspendu' ) ).toBeVisible();
+		await expect( bloc.getByText( 'Derrière la cloison' ) ).toBeVisible();
 		await contexte.close();
 	} );
 } );

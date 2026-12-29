@@ -44,11 +44,11 @@ Les textes viennent de `plugins/socle-fonctions/demo/pages/*.html`, les photos d
 
 Les 9 photos sont des photos libres Pexels (usage commercial autorisé), marquées « Photo d'illustration » avec le nom de l'auteur ; la liste des crédits est dans `demo/images/credits.json` et s'affiche dans les mentions légales. Pour changer une photo : `python scripts/photos-demo.py pexels <nom> <numéro Pexels> "description" "Auteur" <adresse de la page>` (recadre, allège en WebP et met à jour les crédits), puis relancer `socle remplir-demo`, qui remplace l'image dans la médiathèque.
 
-Les salles de bains (deux avant / après, détails, 36 combinaisons du composeur) sont des images de synthèse faites pour la démo avec Blender : elles sont toujours signalées comme telles et portent `"source": "Illustration"` dans `credits.json`.
+Les salles de bains (deux avant / après, détails, pièce à survoler) sont des images de synthèse faites pour la démo avec Blender : elles sont toujours signalées comme telles et portent `"source": "Illustration"` dans `credits.json`.
 
 Identité « Atelier bleu » (`styles/atelier-bleu.json`, `assets/identites/atelier-bleu.css`) : blanc, bleu très pâle #EEF4FA, bleu outil #0F6CBD, bleu marine #1C2B4A, une petite étiquette rouge #E5484D sur la photo d'accueil, une seule police (Sofia Sans, libre, servie par le site). Grandes sections arrondies, cartes blanches, boutons en pastille. L'ancienne charte reste disponible : `socle remplir-demo --demo=cuivrance --identite=ciel-encre`.
 
-Composeur (composition `socle/composeur-salle-de-bains`, script `assets/composeur.js`) : des blocs ordinaires (une image, trois titres, trois listes, un bouton) que le script transforme en choix. Chaque élément de liste porte une classe `socle-teinte-<matière>` ; l'image affichée est `assets/composeur/<carrelage>-<robinetterie>-<meuble>.webp`. Le bouton ouvre `/devis/?type=…&projet=…`, que le formulaire de devis reprend dans ses champs. Sans JavaScript, l'image de départ, la liste des choix et le bouton restent visibles.
+Pièce à survoler (composition `socle/salle-de-bains-illustree`, script `assets/piece.js`) : un groupe `socle-piece` qui contient la composition et une liste numérotée `socle-piece__liste` de six éléments (titre en gras, une phrase, puis en italique ce qui ne se voit pas). Survoler, toucher ou atteindre au clavier un élément l'éclaire sur l'image et dessine ce qui est caché derrière (tuyaux, réservoir, étanchéité). L'image est `assets/illustrations/salle-de-bains.webp`, le calque dessiné par-dessus `salle-de-bains.svg` : les deux vont ensemble. Sans JavaScript, l'image et la liste complète restent visibles.
 
 ## Démo Feuillance (paysagiste)
 

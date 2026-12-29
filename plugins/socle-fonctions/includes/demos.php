@@ -100,7 +100,7 @@ function socle_demo_config( $demo = null ) {
 				array( 'confidentialite', 'Politique de confidentialité', '', 'Ce que deviennent les informations envoyées à ATENUMIS par le formulaire : usage, durée de conservation et droits. Aucun cookie publicitaire.' ),
 			),
 			'realisations'            => array(
-				array( 'Cuivrance, plombier-chauffagiste', 'Démo · Plombier-chauffagiste · 9 pages', 'cuivrance-accueil', 'Un site qui donne envie de lancer ses travaux : deux salles de bains en avant / après à faire glisser, un outil pour composer la sienne et l’envoyer avec sa demande de devis, une page par grand métier, la carte des communes et le numéro toujours à portée de main.', '', array( 'cuivrance-mobile', 'cuivrance-devis' ) ),
+				array( 'Cuivrance, plombier-chauffagiste', 'Démo · Plombier-chauffagiste · 9 pages', 'cuivrance-accueil', 'Un site qui donne envie de lancer ses travaux : deux salles de bains en avant / après à faire glisser, une pièce à survoler qui montre ce qu’on installe et ce qui se cache derrière, une page par grand métier, la carte des communes et le numéro toujours à portée de main.', '', array( 'cuivrance-mobile', 'cuivrance-devis' ) ),
 				array( 'Feuillance, paysagiste', 'Démo · Paysagiste · 7 pages', 'feuillance-accueil', 'Un site qui montre les jardins avant d’en parler : grandes photos, plan de jardin dessiné qui présente les six savoir-faire, réalisations récentes, calendrier des saisons pour l’entretien et formulaire de projet.', '', array( 'feuillance-mobile', 'feuillance-jardin' ) ),
 			),
 			'menu'                    => array(
@@ -197,7 +197,7 @@ function socle_demo_config( $demo = null ) {
 		'pages'                   => array(
 			array( 'accueil', 'Accueil', 'page-sans-titre', 'Cuivrance, plombier chauffagiste fictif à Brest et 20 km autour : salles de bains, chauffage, eau chaude, installation neuve et entretien. Site de démonstration.' ),
 			array( 'prestations', 'Nos métiers', 'page-sans-titre', 'Salle de bains, chauffage, eau chaude, installation neuve, robinetterie, entretien : les métiers de Cuivrance (entreprise fictive) autour de Brest.' ),
-			array( 'salle-de-bains', 'Salle de bains', 'page-sans-titre', 'Composez votre salle de bains en ligne et découvrez deux rénovations avant / après autour de Brest (démonstration, entreprise fictive).' ),
+			array( 'salle-de-bains', 'Salle de bains', 'page-sans-titre', 'Douche, vasque, WC suspendu, carrelage : ce qu’on peut faire dans votre salle de bains, et deux rénovations avant / après autour de Brest (démonstration, entreprise fictive).' ),
 			array( 'l-entreprise', 'L’entreprise', 'page-sans-titre', 'Cuivrance, artisan plombier chauffagiste du pays de Brest (entreprise fictive) : histoire, équipe, engagements.' ),
 			array( 'zone-d-intervention', 'Zone d’intervention', 'page-sans-titre', 'Plombier chauffagiste à Brest et dans un rayon de 20 km : Guipavas, Gouesnou, Plougastel-Daoulas, Plouzané, Landerneau…' ),
 			array( 'devis', 'Devis et contact', 'page-sans-titre', 'Demandez un devis en deux minutes : salle de bains, chauffage, eau chaude, installation neuve ou entretien, autour de Brest.' ),
